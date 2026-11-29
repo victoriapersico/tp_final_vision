@@ -697,6 +697,12 @@ def _nearest_distance(pc, e, chunk=4096):
     return torch.cat([torch.cdist(e[s:s + chunk], memory).min(1).values for s in range(0, len(e), chunk)]).numpy()
 
 
+def _patch_location(image_id, x0, y0, tile, i, j, gh, gw):
+    """Parche (fila i, columna j del mapa de características del tile en x0, y0) en px de la original."""
+    return {"image_id": int(image_id), "x": x0 + j * tile / gw, "y": y0 + i * tile / gh, "lado": tile / gw,
+            "fila": int(i), "columna": int(j), "tile": [int(x0), int(y0), int(tile)]}
+
+
 def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT_TOP, batch_size=32, seed=SEED):
     """Características de PatchCore (`ab.PatchCore._embed`, las que se comparan con el banco) y su distancia
     al vecino más cercano del banco, para cuatro grupos de parches:
@@ -708,7 +714,8 @@ def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT
       variante centrado en ella. Al ser un máximo, tiene ventaja sobre un parche sano al azar.
 
     Un parche es una posición del mapa de layer2: 8 px de la entrada, que son 8 px de la original en ×1 y
-    16 px en ×0,5. Devuelve ({grupo: {"vectores", "distancia"}}, resumen).
+    16 px en ×0,5. Devuelve ({grupo: {"vectores", "distancia"}}, resumen). Los grupos sanos_top y cajas traen
+    además "ubicacion": foto, esquina y lado del parche en la original, y su fila y columna en el tile.
     """
     import torch
 
@@ -722,7 +729,7 @@ def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT
     pick = np.sort(rng.choice(total, min(sizes["sanos"], total), replace=False))
     k_top = max(1, round(top * total))
     distances, sampled = np.empty(total, np.float32), []
-    top_d, top_e = torch.empty(0), None
+    top_d, top_e, top_i = torch.empty(0), None, torch.empty(0, dtype=torch.long)
     photo, current = None, None
     for start in range(0, len(rows), batch_size):  # sanos: una pasada, guardando sólo el 1 % más lejos
         arrays = []
@@ -735,14 +742,15 @@ def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT
         lo = start * gh * gw
         distances[lo:lo + len(d)] = d
         sampled.append(e[torch.from_numpy(pick[(pick >= lo) & (pick < lo + len(d))] - lo)].numpy())
-        d = torch.from_numpy(d)
+        d, index = torch.from_numpy(d), torch.arange(lo, lo + len(d))
         if len(top_d) == k_top:
             keep = d > top_d.min()
-            d, e = d[keep], e[keep]
+            d, e, index = d[keep], e[keep], index[keep]
         candidates_d = torch.cat([top_d, d])
         candidates_e = e if top_e is None else torch.cat([top_e, e])
+        candidates_i = torch.cat([top_i, index])
         order = torch.topk(candidates_d, min(k_top, len(candidates_d))).indices
-        top_d, top_e = candidates_d[order], candidates_e[order]
+        top_d, top_e, top_i = candidates_d[order], candidates_e[order], candidates_i[order]
     chosen_top = rng.choice(len(top_d), min(sizes["sanos_top"], len(top_d)), replace=False)
     memory = pc.state["memory"]
     bank = memory[rng.choice(len(memory), min(sizes["banco"], len(memory)), replace=False)]
@@ -750,7 +758,7 @@ def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT
     by_image = {}
     for a in gt["annotations"]:
         by_image.setdefault(a["image_id"], []).append(a)
-    box_vectors, box_distance, box_side = [], [], []
+    box_vectors, box_distance, box_side, box_where = [], [], [], []
     for image_id, annotations in by_image.items():  # cajas: el tile de la variante centrado en cada una
         image = images[image_id]
         photo = open_photo(dataset, image)
@@ -765,21 +773,31 @@ def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT
                 i1 = min(max(int((y - y0) * gh / tile), 0), gh - 1)
                 j2 = max(j1 + 1, min(gw, int(np.ceil((x + w - x0) * gw / tile))))
                 i2 = max(i1 + 1, min(gh, int(np.ceil((y + h - y0) * gh / tile))))
-                cells.append((i1, i2, j1, j2))
+                cells.append((i1, i2, j1, j2, x0, y0))
             e, (b, _, _) = pc._embed(np.stack(arrays))
             d = _nearest_distance(pc, e).reshape(b, gh, gw)
             e = e.reshape(b, gh, gw, -1)
-            for k, ((i1, i2, j1, j2), a) in enumerate(zip(cells, chunk)):
+            for k, ((i1, i2, j1, j2, x0, y0), a) in enumerate(zip(cells, chunk)):
                 region = d[k, i1:i2, j1:j2]
                 i, j = np.unravel_index(region.argmax(), region.shape)
                 box_vectors.append(e[k, i1 + i, j1 + j].numpy())
                 box_distance.append(float(region.max()))
                 box_side.append(float((a["bbox"][2] * a["bbox"][3]) ** 0.5))
+                box_where.append({**_patch_location(image_id, x0, y0, tile, i1 + i, j1 + j, gh, gw),
+                                  "caja": [float(v) for v in a["bbox"]]})
+
+    def top_location(k):  # índice global de un parche sano -> su ubicación
+        image_id, y0, x0 = rows[k // (gh * gw)]
+        return _patch_location(image_id, x0, y0, tile, *divmod(k % (gh * gw), gw), gh, gw)
 
     groups = {"banco": {"vectores": bank, "distancia": np.zeros(len(bank), np.float32)},
               "sanos": {"vectores": np.concatenate(sampled), "distancia": distances[pick]},
-              "sanos_top": {"vectores": top_e[chosen_top].numpy(), "distancia": top_d[chosen_top].numpy()},
-              "cajas": {"vectores": np.stack(box_vectors), "distancia": np.array(box_distance, np.float32)}}
+              "sanos_top": {"vectores": top_e[chosen_top].numpy(), "distancia": top_d[chosen_top].numpy(),
+                            "ubicacion": [top_location(int(top_i[k])) for k in chosen_top]},
+              "cajas": {"vectores": np.stack(box_vectors), "distancia": np.array(box_distance, np.float32),
+                        "ubicacion": box_where}}
+    cell = top_i % (gh * gw)
+    on_border = (cell // gw == 0) | (cell // gw == gh - 1) | (cell % gw == 0) | (cell % gw == gw - 1)
     cut, box_distance, box_side = float(top_d.min()), np.array(box_distance), np.array(box_side)
     bins = {"< 16 px": box_side < 16, "16–32 px": (box_side >= 16) & (box_side < 32), "≥ 32 px": box_side >= 32}
     summary = {
@@ -794,6 +812,9 @@ def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT
         "fraccion_de_cajas_sobre_el_corte_por_tamano": {k: float((box_distance[m] >= cut).mean())
                                                         for k, m in bins.items() if m.any()},
         "cajas_por_tamano": {k: int(m.sum()) for k, m in bins.items()},
+        # si el 1 % más lejos fuera un efecto del relleno de la CNN, se concentraría en el borde del tile
+        "fraccion_del_1_por_ciento_en_el_borde_del_tile": float(on_border.float().mean()),
+        "fraccion_de_posiciones_en_el_borde_del_tile": float(1 - (gh - 2) * (gw - 2) / (gh * gw)),
     }
     return groups, summary
 
@@ -877,4 +898,81 @@ def plot_latent_space(groups, summary, projection, title):
     fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8.5, frameon=False)
     fig.suptitle(title, fontsize=11)
     plt.tight_layout(rect=(0, 0.09, 1, 0.97))
+    return fig
+
+
+def _pick_per_photo(locations, n, per_photo, rng):
+    """Hasta `n` índices al azar, con como mucho `per_photo` de una misma foto."""
+    chosen, count = [], {}
+    for k in rng.permutation(len(locations)):
+        image_id = locations[k]["image_id"]
+        if count.get(image_id, 0) < per_photo:
+            chosen.append(int(k))
+            count[image_id] = count.get(image_id, 0) + 1
+            if len(chosen) == n:
+                break
+    return chosen
+
+
+def plot_patch_mosaic(dataset, gt, groups, variant, n=24, per_photo=2, context=64, n_cols=6, seed=SEED):
+    """Recortes de valid con `context` px de la original alrededor de cada parche. A la izquierda, `n` parches
+    al azar del 1 % de sanos más lejanos del banco (de los graficados en el espacio latente); a la derecha, `n`
+    de cajas reales (el parche más lejano de cada una). Como mucho `per_photo` por foto, con `seed`.
+
+    Recuadro amarillo: el parche. Celeste punteado: la caja real. Blanco punteado: el borde del tile procesado,
+    si cae dentro del recorte (ahí la CNN rellena con ceros)."""
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+
+    rng = np.random.default_rng(seed)
+    images = {im["id"]: im for im in gt["images"]}
+    blocks = {g: _pick_per_photo(groups[g]["ubicacion"], n, per_photo, rng) for g in ("sanos_top", "cajas")}
+    n_rows = -(-n // n_cols)
+    fig, axes = plt.subplots(n_rows, 2 * n_cols + 1, figsize=(1.55 * (2 * n_cols + 0.3), 1.75 * n_rows + 0.9),
+                             gridspec_kw={"width_ratios": [1] * n_cols + [0.3] + [1] * n_cols}, squeeze=False)
+    for ax in axes.flat:
+        ax.axis("off")
+    photos = {}
+    for block, (g, chosen) in enumerate(blocks.items()):
+        for number, k in enumerate(chosen):
+            where, distance = groups[g]["ubicacion"][k], float(groups[g]["distancia"][k])
+            image = images[where["image_id"]]
+            if where["image_id"] not in photos:
+                photos[where["image_id"]] = open_photo(dataset, image)
+            side = where["lado"]
+            width = int(round(side + 2 * context))
+            cx0 = int(min(max(where["x"] - context, 0), image["width"] - width))
+            cy0 = int(min(max(where["y"] - context, 0), image["height"] - width))
+            ax = axes[number // n_cols][number % n_cols + block * (n_cols + 1)]
+            ax.imshow(photos[where["image_id"]].crop((cx0, cy0, cx0 + width, cy0 + width)),
+                      extent=(cx0, cx0 + width, cy0 + width, cy0))
+            tx0, ty0, t = where["tile"]
+            for x in (tx0, tx0 + t):
+                if cx0 <= x <= cx0 + width:
+                    ax.axvline(x, color="white", ls=":", lw=1)
+            for y in (ty0, ty0 + t):
+                if cy0 <= y <= cy0 + width:
+                    ax.axhline(y, color="white", ls=":", lw=1)
+            if "caja" in where:
+                bx, by, bw, bh = where["caja"]
+                ax.add_patch(Rectangle((bx, by), bw, bh, fill=False, ec="#00e5ff", lw=1, ls="--"))
+            ax.add_patch(Rectangle((where["x"], where["y"]), side, side, fill=False, ec="#ffd400", lw=1.6))
+            ax.set_xlim(cx0, cx0 + width)
+            ax.set_ylim(cy0 + width, cy0)
+            label = f"#{number + 1}  d {distance:.2f}".replace(".", ",")
+            if "caja" in where:
+                label += f" · {(where['caja'][2] * where['caja'][3]) ** 0.5:.0f} px"
+            ax.set_title(label, fontsize=7)
+    patch = f"{int(groups['cajas']['ubicacion'][0]['lado'])} px" if groups["cajas"]["ubicacion"] else ""
+    titles = {"sanos_top": f"1 % de parches sanos más lejanos del banco ({len(blocks['sanos_top'])})",
+              "cajas": f"parche más lejano de cajas reales ({len(blocks['cajas'])})"}
+    plt.tight_layout(rect=(0, 0.04, 1, 0.95))
+    for block, g in enumerate(blocks):
+        left = axes[0][block * (n_cols + 1)].get_position()
+        right = axes[0][block * (n_cols + 1) + n_cols - 1].get_position()
+        fig.text((left.x0 + right.x1) / 2, 0.985, titles[g], ha="center", va="top", fontsize=10)
+    fig.text(0.5, 0.01, f"CISUTAC {dataset}, valid, PatchCore {variant}. Recuadro amarillo: el parche ({patch} de la "
+             f"original); celeste punteado: la caja real; blanco punteado: borde del tile procesado. {context} px de "
+             f"contexto; como mucho {per_photo} por foto; d = distancia al vecino más cercano del banco.",
+             ha="center", va="bottom", fontsize=8)
     return fig

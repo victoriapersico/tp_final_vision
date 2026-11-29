@@ -63,6 +63,22 @@ El mismo gráfico que en Spots. La proyección es sólo ilustrativa; el respaldo
 - **No alcanza para separarlos.** Sólo 6 de 71 agujeros pasan el corte del 1 % de sanos más lejanos, y ninguno de menos de 16 px. Ese 1 % queda todavía más lejos (mediana 3,16) y aparece en otra zona del espacio.
 - **Es coherente con los resultados de valid:** un AUROC por tile sobre el azar, pero ningún agujero encontrado por defecto.
 
+**Mosaico: qué son los parches sanos más lejanos del banco (sección 6 bis del notebook).**
+
+![Mosaico de parches en valid](mosaico_outliers_valid.png)
+
+A la izquierda, 24 parches al azar del 1 % de sanos más lejanos del banco; a la derecha, 24 parches de agujeros reales. Se toman como mucho 2 por foto. Contados a ojo, los de la izquierda son:
+- **unos 8 estampados de alto contraste:** rayas, lunares, un logo, dibujos geométricos y bloques de color;
+- **6 de la percha:** el gancho de metal, la barra rosa y una pinza;
+- **6 cierres o herrajes metálicos;**
+- **3 costuras, puños o dobladillos;**
+- **1 tela acanalada.**
+
+Cuellos, casi ninguno.
+- **El tope de 2 por foto subestima el estampado.** El 66 % del 1 % más lejano sale de una sola prenda, un pantalón con rayas finas rojas y blancas (image_id 11). Otro 10 % sale de un pantalón a lunares (image_id 4).
+- **No es un efecto del relleno de la CNN.** Sólo el 1,6 % del 1 % cae en el borde del tile, contra el 12 % de las posiciones.
+- **Los agujeros quedan por debajo.** A la derecha, el parche cae en el borde roto o deshilachado del agujero, con distancias de 2,3 a 2,8. Sólo 2 de 24 pasan el corte, y los dos están sobre tela estampada.
+
 ## Comparación con Spots (valid)
 
 | | Spots | Holes |
@@ -75,11 +91,11 @@ El mismo gráfico que en Spots. La proyección es sólo ilustrativa; el respaldo
 | Recall por defecto de PatchCore (cualquier IoU) | 0 | 0 |
 
 - **Los agujeros contrastan más que las manchas tenues.** Incluso los de menos de 16 px quedan, en mediana, en el percentil 89 del mapa de su prenda; las manchas de ese tamaño quedaban en el 61. Por eso, en Holes, los tiles con defecto puntúan más que los sanos y PatchCore queda **por encima del azar**: 0,592, con el IC entero sobre 0,5.
-- **Sigue lejos de YOLO**, con una brecha del mismo tamaño que en Spots (−0,285). Los agujeros contrastan, pero también contrastan los cuellos, costuras, pliegues y estampados de los tiles sanos.
+- **Sigue lejos de YOLO**, con una brecha del mismo tamaño que en Spots (−0,285). Los agujeros contrastan, pero los tiles sanos tienen cosas que se alejan todavía más del banco. Según el mosaico, son sobre todo estampados (rayas y lunares), la percha y los cierres; costuras y cuellos, pocos.
 - **Por defecto sigue sin encontrar ninguno.** El mapa es alto sobre los agujeros, pero no lo bastante como para separarlos en cajas de la estructura de la prenda con un mismo τ para todas las fotos.
 
 Son resultados de valid, con 43 fotos y 77 tiles con defecto: los intervalos son anchos. El número que vale es el de test, cuando se cierre el #7.
 
 ## Archivos
 
-Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png`, `ejemplos_valid.png` y `espacio_latente_valid.png`. Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.
+Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png`, `ejemplos_valid.png`, `espacio_latente_valid.png` y `mosaico_outliers_valid.png`. Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.

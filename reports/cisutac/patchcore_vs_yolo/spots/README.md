@@ -171,7 +171,7 @@ Un AUROC menor que 0,5 en valid podía indicar un error, por ejemplo un corrimie
 
 ![Ejemplos en valid](ejemplos_valid.png)
 
-*Arriba: cajas reales (verde) y de YOLO sobre su umbral (azul). Abajo: el mapa de PatchCore. Se encienden el cuello en V, la percha, los pliegues y las costuras; las manchas apenas.*
+*Arriba: cajas reales (verde) y de YOLO sobre su umbral (azul). Abajo: el mapa de PatchCore. En estos cuatro ejemplos se encienden el cuello en V, la percha, los pliegues y las costuras; las manchas apenas. Qué domina en general se ve en el mosaico de más abajo.*
 
 **Espacio latente (ilustrativo; sólo valid, ×0,5; sección 6 bis del notebook).**
 
@@ -179,12 +179,29 @@ Un AUROC menor que 0,5 en valid podía indicar un error, por ejemplo un corrimie
 
 Las características de PatchCore de cuatro grupos de parches, proyectadas con PCA y con UMAP. La proyección es sólo ilustrativa; el respaldo es el histograma de la distancia real al banco.
 - **Las manchas no se separan de los sanos.** El parche más lejano de cada mancha cae dentro de la nube de los sanos, a una distancia apenas mayor (mediana 2,32 contra 2,14), en el percentil 79 de los sanos.
-- **Lo más lejano del banco no son las manchas.** Sólo 7 de 284 manchas pasan el corte del 1 % de sanos más lejanos, y ese 1 % aparece en otra zona del espacio.
+- **Lo más lejano del banco no son las manchas.** Sólo 7 de 284 manchas pasan el corte del 1 % de sanos más lejanos, y ese 1 % aparece en otra zona del espacio. Qué es se ve en el mosaico de abajo.
+
+**Mosaico: qué son los parches sanos más lejanos del banco (sección 6 bis del notebook).**
+
+![Mosaico de parches en valid](mosaico_outliers_valid.png)
+
+A la izquierda, 24 parches al azar del 1 % de sanos más lejanos del banco; a la derecha, 24 parches de manchas reales. Se toman como mucho 2 por foto. Contados a ojo, los de la izquierda son:
+- **unos 11 estampados, bordados o parches:** letras, dibujos, un camuflado, lunares chicos;
+- **2 etiquetas;**
+- **4 herrajes:** botones, broches y un cordón;
+- **4 costuras, pliegues o bordes de la prenda;**
+- **3 texturas gruesas:** dos tejidos acolchados o gruesos y un cuello de piel.
+
+No aparece la percha, y el único cuello es el de piel.
+- **No es un efecto del relleno de la CNN.** Sólo el 1,4 % del 1 % cae en el borde del tile, contra el 12 % de las posiciones.
+- **El 1 % está repartido entre prendas.** La prenda que más aporta (13 %) es una blusa rosa con lunares chicos en toda la tela. La segunda (12 %) es un piloto con cuello de piel y forro escocés.
+- **Las manchas, en cambio, son marcas tenues sobre tela lisa.** Sólo 1 de las 24 de la derecha pasa el corte, y está sobre una tela a rayas.
 
 ## Interpretación
 
 - **El AUROC dentro de cada foto es prácticamente igual al global** (0,453 contra 0,490 en test; 0,457 contra 0,437 en valid). Por eso el problema no es sólo que cada prenda sea distinta y que el banco no haya visto esa tela, que era la hipótesis del notebook 05 para FabriD.
-- **Dentro de la misma prenda, la estructura gana.** Costuras, cuellos, pliegues, estampados, etiquetas y la percha puntúan más que las manchas tenues. Probablemente porque las manchas suelen estar en tela lisa, mientras que los tiles sanos tienen más estructura. Esto último no se midió directamente; lo sugieren los ejemplos y que los tiles con defecto puntúen menos que los sanos.
+- **Dentro de la misma prenda, gana lo que tiene dibujo propio, sobre todo los estampados.** En el mosaico de valid, más de la mitad del 1 % de parches sanos más lejanos del banco son estampados, bordados, parches o etiquetas. Le siguen botones y broches; costuras, pliegues, bordes y texturas gruesas son una minoría. Las manchas, en cambio, están casi siempre sobre tela lisa, lo que es coherente con que los tiles con defecto puntúen menos que los sanos.
+- **Esto corrige una lectura anterior.** Antes lo atribuíamos sobre todo a costuras, cuellos y la percha, a partir de los cuatro ejemplos de arriba, y el mosaico no lo confirma: la percha no aparece y el único cuello es uno de piel. El mosaico mira la distancia de cada parche, no el máximo del mapa suavizado de cada tile, pero los dos salen de la misma distancia al banco.
 - **YOLO aprende lo contrario.** Al entrenar con cajas de manchas, aprende a ignorar esa estructura y sólo así supera al azar: 0,75 por tile y 0,79 dentro de cada foto. Igual queda lejos de resolver la tarea, con un recall de 18 % a IoU 0,5.
 - **La escala no cambia nada.** ×1 y ×0,5 dan lo mismo (diferencia +0,013, IC −0,007 a +0,033). El límite no es la resolución sino qué considera "anómalo" un banco de características de ImageNet.
 
@@ -200,7 +217,7 @@ Las características de PatchCore de cuatro grupos de parches, proyectadas con P
 
 ## Qué probaríamos después (no se corrió)
 
-- **Características específicas de tela en lugar de ImageNet.** Las de ImageNet separan "objetos": un cuello o una costura es más distinto que una mancha gris tenue. Un backbone ajustado con tela, por ejemplo con aprendizaje autosupervisado sobre tiles de train de CISUTAC o sobre las normales de RAW-FABRID y FabriD, podría hacer que la estructura habitual de una prenda quede cerca en el espacio de características y que un cambio de color o de textura quede lejos. Habría que comprobar en valid que el disco sintético se siga detectando y que suba el AUROC dentro de cada foto.
+- **Características específicas de tela en lugar de ImageNet.** Las de ImageNet separan "objetos": un estampado, un logo o un botón es más distinto que una mancha gris tenue. Un backbone ajustado con tela, por ejemplo con aprendizaje autosupervisado sobre tiles de train de CISUTAC o sobre las normales de RAW-FABRID y FabriD, podría hacer que la estructura habitual de una prenda quede cerca en el espacio de características y que un cambio de color o de textura quede lejos. Habría que comprobar en valid que el disco sintético se siga detectando y que suba el AUROC dentro de cada foto.
 - **Banco de referencia de la misma prenda.** Puntuar cada tile contra los demás tiles de su propia foto, sin etiquetas, en lugar de contra prendas de train. El control 4 indica que esto solo no alcanzaría: los tiles sanos de prendas de train fuera del banco puntúan igual que los de prendas nuevas. Convendría combinarlo con el punto anterior y medirlo primero con el AUROC dentro de cada foto, que es justamente lo que tendría que mejorar.
 
 ## Cómo regenerar
@@ -222,5 +239,6 @@ Con `EVALUAR_TEST = False` sólo corre valid y comprueba que reproduce `configur
 | `control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png` | Máscara de tela, estado de los tiles, tiles del banco y tiles con defecto |
 | `roc_tiles_valid.png`, `roc_tiles_test.png`, `ejemplos_valid.png` | Curvas ROC por tile y ejemplos de mapas |
 | `espacio_latente_valid.png` | Espacio latente de PatchCore en valid (ilustrativo) y distancia real al banco |
+| `mosaico_outliers_valid.png` | Parches sanos más lejanos del banco y parches de manchas, en valid |
 
 No se versionan, porque están en `results/` y `data/`: los bancos (`results/cisutac/patchcore/spots/<escala>/banco.npz`), los mapas por foto y los recortes del banco (`data/derived/cisutac_spots_patchcore/`).
