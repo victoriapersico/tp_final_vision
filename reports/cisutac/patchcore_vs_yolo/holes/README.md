@@ -54,6 +54,15 @@ Están en [`controles_valid.json`](controles_valid.json) y en el notebook.
 
 En el rango de 25–60 % de tela hay sólo 3 tiles con defecto, así que ese AUROC no es confiable.
 
+**Espacio latente (ilustrativo; sólo valid, ×1; sección 6 bis del notebook).**
+
+![Espacio latente de PatchCore en valid](espacio_latente_valid.png)
+
+El mismo gráfico que en Spots. La proyección es sólo ilustrativa; el respaldo es el histograma de la distancia real al banco.
+- **Los agujeros se alejan más que las manchas.** El parche más lejano de cada agujero tiene una mediana de 2,56, contra 2,11 de un parche sano al azar, y queda en el percentil 96 de los sanos. En Spots, las manchas quedaban en el 79.
+- **No alcanza para separarlos.** Sólo 6 de 71 agujeros pasan el corte del 1 % de sanos más lejanos, y ninguno de menos de 16 px. Ese 1 % queda todavía más lejos (mediana 3,16) y aparece en otra zona del espacio.
+- **Es coherente con los resultados de valid:** un AUROC por tile sobre el azar, pero ningún agujero encontrado por defecto.
+
 ## Comparación con Spots (valid)
 
 | | Spots | Holes |
@@ -73,4 +82,4 @@ Son resultados de valid, con 43 fotos y 77 tiles con defecto: los intervalos son
 
 ## Archivos
 
-Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png` y `ejemplos_valid.png`. Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.
+Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png`, `ejemplos_valid.png` y `espacio_latente_valid.png`. Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.

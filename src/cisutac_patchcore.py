@@ -20,6 +20,8 @@ bloque A en reports/cisutac/predicciones_bloque_a/.
   tile. El de YOLO es la confianza máxima de sus cajas con centro en el tile, o 0 si no hay ninguna.
 - **Por defecto.** El mapa ≥ τ se separa en componentes conexas. Cada una es una caja, con el máximo del
   mapa como puntaje. Se evalúa con detection_eval en coordenadas de la original, igual que el E1.
+- **Espacio latente.** Figura ilustrativa, sólo de valid y con la variante congelada: las características
+  de PatchCore de cuatro grupos de parches, proyectadas a 2D, y su distancia real al banco. No elige nada.
 """
 
 from __future__ import annotations
@@ -669,4 +671,210 @@ def plot_examples(dataset, gt, folder, tau, yolo_predictions, yolo_threshold, n=
     fig.suptitle("Arriba: cajas reales (verde) y YOLO sobre su umbral (azul). Abajo: mapa de PatchCore y "
                  "contorno de τ (celeste)", fontsize=9)
     plt.tight_layout()
+    return fig
+
+
+# --------------------------------------------------------------------------------------------------
+# Espacio latente (figura ilustrativa: sólo valid, variante congelada; no cambia ningún resultado)
+# --------------------------------------------------------------------------------------------------
+
+LATENT_SIZES = {"banco": 1000, "sanos": 1500, "sanos_top": 500}  # puntos por grupo; de las cajas van todas
+LATENT_TOP = 0.01                                                # el 1 % de parches sanos más lejos del banco
+LATENT_STYLE = {  # nombre, color, marcador, tamaño. Los tres colores pasan el validador de daltonismo
+    "banco": ("banco (coreset)", "#9e9e9e", "o", 3),
+    "sanos": ("sanos de valid, al azar", "#257de0", "o", 5),
+    "sanos_top": ("sanos de valid, 1 % más lejos del banco", "#00b894", "^", 10),
+    "cajas": ("dentro de una caja real (el más lejos de cada caja)", "#ec4647", "D", 20),
+}
+
+
+def _nearest_distance(pc, e, chunk=4096):
+    """Distancia de cada vector al más cercano del banco, como en `ab.PatchCore.predict_batch`, pero por
+    posición del mapa de características: sin interpolar ni suavizar."""
+    import torch
+
+    memory = torch.from_numpy(pc.state["memory"])
+    return torch.cat([torch.cdist(e[s:s + chunk], memory).min(1).values for s in range(0, len(e), chunk)]).numpy()
+
+
+def latent_space(pc, dataset, gt, tiles, variant, sizes=LATENT_SIZES, top=LATENT_TOP, batch_size=32, seed=SEED):
+    """Características de PatchCore (`ab.PatchCore._embed`, las que se comparan con el banco) y su distancia
+    al vecino más cercano del banco, para cuatro grupos de parches:
+
+    - banco: vectores del coreset, al azar;
+    - sanos: parches al azar de todos los tiles sanos con tela de valid, en la grilla de la variante;
+    - sanos_top: parches al azar entre el `top` (1 %) de esos parches con mayor distancia;
+    - cajas: por cada caja real de valid, el parche de mayor distancia dentro de la caja, con el tile de la
+      variante centrado en ella. Al ser un máximo, tiene ventaja sobre un parche sano al azar.
+
+    Un parche es una posición del mapa de layer2: 8 px de la entrada, que son 8 px de la original en ×1 y
+    16 px en ×0,5. Devuelve ({grupo: {"vectores", "distancia"}}, resumen).
+    """
+    import torch
+
+    rng = np.random.default_rng(seed)
+    tile = VARIANTS[variant]
+    images = {im["id"]: im for im in gt["images"]}
+    healthy = tiles[(tiles.tile == tile) & (tiles.estado == "sano") & (tiles.tela >= MIN_FABRIC)]
+    rows = sorted((int(r.image_id), int(r.y0), int(r.x0)) for r in healthy.itertuples())
+    _, (_, gh, gw) = pc._embed(np.zeros((1, INPUT_SIZE, INPUT_SIZE, 3), np.uint8))
+    total = len(rows) * gh * gw
+    pick = np.sort(rng.choice(total, min(sizes["sanos"], total), replace=False))
+    k_top = max(1, round(top * total))
+    distances, sampled = np.empty(total, np.float32), []
+    top_d, top_e = torch.empty(0), None
+    photo, current = None, None
+    for start in range(0, len(rows), batch_size):  # sanos: una pasada, guardando sólo el 1 % más lejos
+        arrays = []
+        for image_id, y0, x0 in rows[start:start + batch_size]:
+            if image_id != current:
+                photo, current = open_photo(dataset, images[image_id]), image_id
+            arrays.append(np.asarray(crop(photo, x0, y0, tile)))
+        e, _ = pc._embed(np.stack(arrays))
+        d = _nearest_distance(pc, e)
+        lo = start * gh * gw
+        distances[lo:lo + len(d)] = d
+        sampled.append(e[torch.from_numpy(pick[(pick >= lo) & (pick < lo + len(d))] - lo)].numpy())
+        d = torch.from_numpy(d)
+        if len(top_d) == k_top:
+            keep = d > top_d.min()
+            d, e = d[keep], e[keep]
+        candidates_d = torch.cat([top_d, d])
+        candidates_e = e if top_e is None else torch.cat([top_e, e])
+        order = torch.topk(candidates_d, min(k_top, len(candidates_d))).indices
+        top_d, top_e = candidates_d[order], candidates_e[order]
+    chosen_top = rng.choice(len(top_d), min(sizes["sanos_top"], len(top_d)), replace=False)
+    memory = pc.state["memory"]
+    bank = memory[rng.choice(len(memory), min(sizes["banco"], len(memory)), replace=False)]
+
+    by_image = {}
+    for a in gt["annotations"]:
+        by_image.setdefault(a["image_id"], []).append(a)
+    box_vectors, box_distance, box_side = [], [], []
+    for image_id, annotations in by_image.items():  # cajas: el tile de la variante centrado en cada una
+        image = images[image_id]
+        photo = open_photo(dataset, image)
+        for start in range(0, len(annotations), batch_size):
+            chunk, arrays, cells = annotations[start:start + batch_size], [], []
+            for a in chunk:
+                x, y, w, h = a["bbox"]
+                x0 = int(min(max(x + w / 2 - tile / 2, 0), image["width"] - tile))
+                y0 = int(min(max(y + h / 2 - tile / 2, 0), image["height"] - tile))
+                arrays.append(np.asarray(crop(photo, x0, y0, tile)))
+                j1 = min(max(int((x - x0) * gw / tile), 0), gw - 1)
+                i1 = min(max(int((y - y0) * gh / tile), 0), gh - 1)
+                j2 = max(j1 + 1, min(gw, int(np.ceil((x + w - x0) * gw / tile))))
+                i2 = max(i1 + 1, min(gh, int(np.ceil((y + h - y0) * gh / tile))))
+                cells.append((i1, i2, j1, j2))
+            e, (b, _, _) = pc._embed(np.stack(arrays))
+            d = _nearest_distance(pc, e).reshape(b, gh, gw)
+            e = e.reshape(b, gh, gw, -1)
+            for k, ((i1, i2, j1, j2), a) in enumerate(zip(cells, chunk)):
+                region = d[k, i1:i2, j1:j2]
+                i, j = np.unravel_index(region.argmax(), region.shape)
+                box_vectors.append(e[k, i1 + i, j1 + j].numpy())
+                box_distance.append(float(region.max()))
+                box_side.append(float((a["bbox"][2] * a["bbox"][3]) ** 0.5))
+
+    groups = {"banco": {"vectores": bank, "distancia": np.zeros(len(bank), np.float32)},
+              "sanos": {"vectores": np.concatenate(sampled), "distancia": distances[pick]},
+              "sanos_top": {"vectores": top_e[chosen_top].numpy(), "distancia": top_d[chosen_top].numpy()},
+              "cajas": {"vectores": np.stack(box_vectors), "distancia": np.array(box_distance, np.float32)}}
+    cut, box_distance, box_side = float(top_d.min()), np.array(box_distance), np.array(box_side)
+    bins = {"< 16 px": box_side < 16, "16–32 px": (box_side >= 16) & (box_side < 32), "≥ 32 px": box_side >= 32}
+    summary = {
+        "variante": variant, "tiles_sanos": len(rows), "parches_sanos": total, "cajas": len(box_distance),
+        "puntos": {g: len(v["vectores"]) for g, v in groups.items()},
+        "corte_1_por_ciento": cut,
+        "mediana_distancia": {"sanos (todos)": float(np.median(distances)),
+                              "1 % más lejos (todos)": float(top_d.median()), "cajas": float(np.median(box_distance))},
+        "percentil_mediano_de_las_cajas_entre_los_sanos": float(
+            100 * np.median(np.searchsorted(np.sort(distances), box_distance) / total)),
+        "fraccion_de_cajas_sobre_el_corte": float((box_distance >= cut).mean()),
+        "fraccion_de_cajas_sobre_el_corte_por_tamano": {k: float((box_distance[m] >= cut).mean())
+                                                        for k, m in bins.items() if m.any()},
+        "cajas_por_tamano": {k: int(m.sum()) for k, m in bins.items()},
+    }
+    return groups, summary
+
+
+def project_latent(groups, seed=SEED):
+    """PCA de todos los puntos juntos, sin estandarizar (PatchCore compara distancias euclídeas). Sus dos
+    primeras componentes son el panel lineal, que conserva mejor las distancias; las 50 primeras van a UMAP
+    (t-SNE si no está umap-learn), que sólo sirve para mirar vecindades."""
+    from sklearn.decomposition import PCA
+
+    X = np.concatenate([g["vectores"] for g in groups.values()]).astype(np.float32)
+    pca = PCA(n_components=min(50, *X.shape), random_state=seed)
+    Z = pca.fit_transform(X)
+    try:
+        import inspect
+        import warnings
+
+        with warnings.catch_warnings():  # umap importa tqdm.auto, que avisa que no hay ipywidgets
+            warnings.simplefilter("ignore")
+            import umap
+        # el pipeline clásico de UMAP (el de 0.5.x); desde 0.6 hay que pedirlo explícitamente
+        legacy = {"compatibility_layout": True} if "compatibility_layout" in inspect.signature(umap.UMAP).parameters else {}
+        embedding = umap.UMAP(n_neighbors=15, min_dist=0.1, random_state=seed, n_jobs=1, **legacy).fit_transform(Z)
+        method = "UMAP"
+    except ImportError:
+        from sklearn.manifold import TSNE
+
+        embedding, method = TSNE(init="pca", perplexity=30, random_state=seed).fit_transform(Z), "t-SNE"
+    bounds = np.cumsum([0] + [len(g["vectores"]) for g in groups.values()])
+    split = lambda A: {name: A[a:b] for name, a, b in zip(groups, bounds[:-1], bounds[1:])}  # noqa: E731
+    return {"pca": split(Z[:, :2]), "no_lineal": split(embedding), "metodo": method,
+            "varianza_pca": pca.explained_variance_ratio_[:2].tolist()}
+
+
+def plot_latent_space(groups, summary, projection, title):
+    """PCA a 2D, PCA a 50 + UMAP y el histograma de la distancia real al banco (sanos, 1 % más lejos, cajas)."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    fmt = lambda n: f"{n:,}".replace(",", ".")  # noqa: E731
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5.4), gridspec_kw={"width_ratios": [1, 1, 1.15]})
+    for ax, key in zip(axes[:2], ("pca", "no_lineal")):
+        for g in ("banco", "sanos", "sanos_top", "cajas"):  # las cajas, encima de todo
+            _, color, marker, size = LATENT_STYLE[g]
+            P = projection[key][g]
+            ax.scatter(P[:, 0], P[:, 1], s=size, c=color, marker=marker, alpha=1 if g == "cajas" else 0.55,
+                       edgecolors="white" if g == "cajas" else "none", linewidths=0.6)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    v = projection["varianza_pca"]
+    axes[0].set_title("PCA a 2 dimensiones (conserva mejor las distancias)", fontsize=10)
+    axes[0].set_xlabel(f"componente 1 ({100 * v[0]:.0f} % de la varianza)", fontsize=9)
+    axes[0].set_ylabel(f"componente 2 ({100 * v[1]:.0f} %)", fontsize=9)
+    axes[1].set_title(f"PCA a 50 + {projection['metodo']} (ilustrativo: sus distancias no son fiables)", fontsize=10)
+
+    ax = axes[2]
+    data = {g: groups[g]["distancia"] for g in ("sanos", "sanos_top", "cajas")}
+    edges = np.linspace(min(d.min() for d in data.values()), max(d.max() for d in data.values()), 50)
+    for g, d in data.items():
+        _, color, _, _ = LATENT_STYLE[g]
+        ax.hist(d, bins=edges, density=True, histtype="stepfilled", color=color, alpha=0.15)
+        ax.hist(d, bins=edges, density=True, histtype="step", color=color, lw=1.8)
+    ax.axvline(summary["corte_1_por_ciento"], color="#444444", ls="--", lw=1)
+    above = int(round(summary["fraccion_de_cajas_sobre_el_corte"] * summary["cajas"]))
+    ax.set_title(f"Distancia real al vecino más cercano del banco\ncajas sobre el corte: {above} de "
+                 f"{summary['cajas']} ({100 * summary['fraccion_de_cajas_sobre_el_corte']:.0f} %); "
+                 "sanos: 1 % por definición", fontsize=10)
+    ax.set_xlabel("distancia (por parche, sin interpolar ni suavizar)", fontsize=9)
+    ax.set_ylabel("densidad", fontsize=9)
+    ax.grid(axis="y", color="#e6e6e6", lw=0.6)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+
+    handles = [Line2D([], [], marker=marker, ls="", color=color, markersize=6,
+                      label=f"{name} ({fmt(summary['puntos'][g])})")
+               for g, (name, color, marker, _) in LATENT_STYLE.items()]
+    handles.append(Line2D([], [], color="#444444", ls="--", lw=1, label="corte: 1 % de los sanos más lejos del banco"))
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8.5, frameon=False)
+    fig.suptitle(title, fontsize=11)
+    plt.tight_layout(rect=(0, 0.09, 1, 0.97))
     return fig

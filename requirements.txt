@@ -17,6 +17,7 @@ Pillow>=10,<12
 opencv-python>=4.8
 scipy>=1.11
 scikit-learn>=1.3
+umap-learn>=0.5           # espacio latente del E5 (notebook 06); si falta, se usa t-SNE
 
 # Deep learning
 torch>=2.2

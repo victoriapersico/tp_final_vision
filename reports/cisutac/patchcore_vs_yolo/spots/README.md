@@ -173,6 +173,14 @@ Un AUROC menor que 0,5 en valid podía indicar un error, por ejemplo un corrimie
 
 *Arriba: cajas reales (verde) y de YOLO sobre su umbral (azul). Abajo: el mapa de PatchCore. Se encienden el cuello en V, la percha, los pliegues y las costuras; las manchas apenas.*
 
+**Espacio latente (ilustrativo; sólo valid, ×0,5; sección 6 bis del notebook).**
+
+![Espacio latente de PatchCore en valid](espacio_latente_valid.png)
+
+Las características de PatchCore de cuatro grupos de parches, proyectadas con PCA y con UMAP. La proyección es sólo ilustrativa; el respaldo es el histograma de la distancia real al banco.
+- **Las manchas no se separan de los sanos.** El parche más lejano de cada mancha cae dentro de la nube de los sanos, a una distancia apenas mayor (mediana 2,32 contra 2,14), en el percentil 79 de los sanos.
+- **Lo más lejano del banco no son las manchas.** Sólo 7 de 284 manchas pasan el corte del 1 % de sanos más lejanos, y ese 1 % aparece en otra zona del espacio.
+
 ## Interpretación
 
 - **El AUROC dentro de cada foto es prácticamente igual al global** (0,453 contra 0,490 en test; 0,457 contra 0,437 en valid). Por eso el problema no es sólo que cada prenda sea distinta y que el banco no haya visto esa tela, que era la hipótesis del notebook 05 para FabriD.
@@ -213,5 +221,6 @@ Con `EVALUAR_TEST = False` sólo corre valid y comprueba que reproduce `configur
 | `predicciones_patchcore_test.json` | Cajas de PatchCore en test, en formato de resultados COCO y px de la original |
 | `control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png` | Máscara de tela, estado de los tiles, tiles del banco y tiles con defecto |
 | `roc_tiles_valid.png`, `roc_tiles_test.png`, `ejemplos_valid.png` | Curvas ROC por tile y ejemplos de mapas |
+| `espacio_latente_valid.png` | Espacio latente de PatchCore en valid (ilustrativo) y distancia real al banco |
 
 No se versionan, porque están en `results/` y `data/`: los bancos (`results/cisutac/patchcore/spots/<escala>/banco.npz`), los mapas por foto y los recortes del banco (`data/derived/cisutac_spots_patchcore/`).
