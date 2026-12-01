@@ -96,6 +96,22 @@ Cuellos, casi ninguno.
 
 Son resultados de valid, con 43 fotos y 77 tiles con defecto: los intervalos son anchos. El número que vale es el de test, cuando se cierre el #7.
 
+## Sugerencias del tutor (exploratorio, sólo valid)
+
+Son las mismas tres variantes y el mismo presupuesto que en Spots ([sección de Spots](../spots/README.md#sugerencias-del-tutor-exploratorio-sólo-valid)), ahora partiendo de la congelada de Holes (×1): **gris**, **HSV** (banco con 2 copias aumentadas por tile) y **banco de 3.000 tiles**. Se usó sólo valid; test sigue sin abrir y la configuración congelada no cambió.
+
+| Variante | AUROC por tile (IC 95 %) | Variante − congelada (IC 95 %) | AUROC dentro de cada foto (IC 95 %) | Disco sintético (AUROC) | Percentil mediano en las cajas: < 16 / 16–32 / 32–64 / ≥ 64 px |
+|---|---:|---:|---:|---:|---:|
+| **Congelada (×1)** | 0,592 (0,528–0,662) | — | 0,626 (0,557–0,695) | 0,992 | 89 / 96 / 94 / 99 |
+| Gris | 0,602 (0,536–0,673) | +0,011 (−0,006 a +0,027) | 0,627 (0,561–0,699) | 0,929 | 92 / 97 / 94 / 98 |
+| HSV | 0,584 (0,523–0,653) | −0,008 (−0,020 a +0,004) | 0,621 (0,560–0,689) | 0,991 | 90 / 97 / 95 / 99 |
+| Banco de 3.000 tiles | 0,582 (0,518–0,656) | −0,009 (−0,023 a +0,004) | 0,607 (0,541–0,682) | 0,998 | 88 / 95 / 95 / 99 |
+
+El **mAP no se calculó**, porque ninguna variante mejora de forma clara (IC de la diferencia entero sobre 0, criterio fijado antes de correr).
+
+- **Ninguna mueve el AUROC por tile.** Las diferencias son de ±0,01 y todos los IC cruzan el 0. Gris es la única positiva (+0,011), dentro del ruido, y a cambio detecta peor el disco sintético (0,93 contra 0,99).
+- **Los agujeros ya quedaban altos en el mapa de su prenda** (percentil 88 a 92 los de menos de 16 px) y siguen igual en las cuatro filas. Lo que impide separarlos es la estructura sana que queda todavía más alta (estampados, la percha, los cierres), y ni el color ni la cantidad de tiles la cambian.
+
 ## Archivos
 
-Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png`, `ejemplos_valid.png`, `espacio_latente_valid.png` y `mosaico_outliers_valid.png`. Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.
+Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png`, `ejemplos_valid.png`, `espacio_latente_valid.png` y `mosaico_outliers_valid.png`. Las sugerencias del tutor están en `sugerencias_tutor/`: un JSON por variante y `entradas_gris_hsv.png`. Se regeneran con `python scripts/e5_sugerencias_tutor.py holes gris` (o `hsv`, `banco3000`). Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.

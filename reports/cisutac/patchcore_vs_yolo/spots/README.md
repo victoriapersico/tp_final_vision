@@ -220,6 +220,29 @@ No aparece la percha, y el único cuello es el de piel.
 - **Características específicas de tela en lugar de ImageNet.** Las de ImageNet separan "objetos": un estampado, un logo o un botón es más distinto que una mancha gris tenue. Un backbone ajustado con tela, por ejemplo con aprendizaje autosupervisado sobre tiles de train de CISUTAC o sobre las normales de RAW-FABRID y FabriD, podría hacer que la estructura habitual de una prenda quede cerca en el espacio de características y que un cambio de color o de textura quede lejos. Habría que comprobar en valid que el disco sintético se siga detectando y que suba el AUROC dentro de cada foto.
 - **Banco de referencia de la misma prenda.** Puntuar cada tile contra los demás tiles de su propia foto, sin etiquetas, en lugar de contra prendas de train. El control 4 indica que esto solo no alcanzaría: los tiles sanos de prendas de train fuera del banco puntúan igual que los de prendas nuevas. Convendría combinarlo con el punto anterior y medirlo primero con el AUROC dentro de cada foto, que es justamente lo que tendría que mejorar.
 
+## Sugerencias del tutor (exploratorio, sólo valid)
+
+Después del test, el tutor sugirió tres cambios. Se probaron **sólo en valid**, sin tocar la configuración congelada ni volver a abrir test. Cada variante parte de la congelada (×0,5) y cambia una sola cosa:
+
+- **Gris:** tiles en escala de grises (0,299 R + 0,587 G + 0,114 B) replicada a 3 canales, en el banco y al evaluar.
+- **HSV:** el banco son los mismos 1.000 tiles más 2 copias de cada uno con jitter fuerte de brillo (×0,6–1,4), saturación (×0,2–1,8) y tono (vuelta completa), con semilla fija. Se evalúa sin aumentar. Muchas prendas son blancas, grises o negras, y en ellas el tono casi no cambia ([`entradas_gris_hsv.png`](sugerencias_tutor/entradas_gris_hsv.png)).
+- **Banco de 3.000 tiles:** 3.000 tiles sanos de train en lugar de 1.000; incluye a los 1.000 del congelado.
+
+**Presupuesto:** el coreset recibe siempre 1.024.000 vectores, como el congelado, y la memoria queda en 10.240. En HSV y en el banco de 3.000 son 1 de cada 3 posiciones, al azar. Con los 3.072.000 vectores y el coreset al 1 %, cada banco habría tardado cerca de una hora. Por eso el banco de 3.000 mide **más variedad de prendas con la misma memoria**, no una memoria más grande.
+
+| Variante | AUROC por tile (IC 95 %) | Variante − congelada (IC 95 %) | AUROC dentro de cada foto (IC 95 %) | Disco sintético (AUROC) | Percentil mediano en las cajas: < 16 / 16–32 / 32–64 / ≥ 64 px |
+|---|---:|---:|---:|---:|---:|
+| **Congelada (×0,5)** | 0,437 (0,380–0,493) | — | 0,457 (0,398–0,523) | 0,876 | 50 / 67 / 74 / 84 |
+| Gris | 0,428 (0,371–0,483) | −0,009 (−0,025 a +0,005) | 0,435 (0,377–0,494) | 0,729 | 59 / 68 / 73 / 87 |
+| HSV | 0,430 (0,372–0,484) | −0,008 (−0,016 a +0,002) | 0,456 (0,401–0,513) | 0,874 | 57 / 64 / 75 / 86 |
+| Banco de 3.000 tiles | 0,439 (0,384–0,490) | +0,002 (−0,010 a +0,014) | 0,448 (0,395–0,503) | 0,867 | 54 / 69 / 79 / 89 |
+
+Disco sintético y percentil en las cajas: los controles 2 y 3 de más arriba, con los mismos tiles y cajas. El **mAP no se calculó**: el criterio, fijado antes de correr, era que el IC de la diferencia quedara entero sobre 0, y ninguna variante lo cumple.
+
+- **Ninguna mueve el AUROC por tile:** las tres diferencias son menores que 0,01, todos los IC cruzan el 0, y Spots sigue por debajo del azar.
+- **El color no parece ser lo que confunde a PatchCore.** Con un banco que ya incluye las mismas telas en muchos colores da lo mismo. En gris tampoco cambia nada, y además detecta peor el disco sintético (0,73 contra 0,88). Es coherente con el mosaico: lo sano más lejano del banco son estampados, herrajes y costuras, que siguen ahí con cualquier color.
+- **Más tiles tampoco alcanza:** las manchas de 32 px o más suben unos 5 puntos de percentil, pero el máximo de cada tile lo siguen poniendo otras cosas. Apunta, como antes, a las características de ImageNet (ver «Qué probaríamos después»). Código: [`scripts/e5_sugerencias_tutor.py`](../../../../scripts/e5_sugerencias_tutor.py); un JSON por variante en [`sugerencias_tutor/`](sugerencias_tutor/).
+
 ## Cómo regenerar
 
 ```bash
@@ -240,5 +263,6 @@ Con `EVALUAR_TEST = False` sólo corre valid y comprueba que reproduce `configur
 | `roc_tiles_valid.png`, `roc_tiles_test.png`, `ejemplos_valid.png` | Curvas ROC por tile y ejemplos de mapas |
 | `espacio_latente_valid.png` | Espacio latente de PatchCore en valid (ilustrativo) y distancia real al banco |
 | `mosaico_outliers_valid.png` | Parches sanos más lejanos del banco y parches de manchas, en valid |
+| `sugerencias_tutor/` | Sugerencias del tutor (sólo valid): un JSON por variante y `entradas_gris_hsv.png`. Se regeneran con `python scripts/e5_sugerencias_tutor.py spots gris` (o `hsv`, `banco3000`), unos 10 min cada una |
 
 No se versionan, porque están en `results/` y `data/`: los bancos (`results/cisutac/patchcore/spots/<escala>/banco.npz`), los mapas por foto y los recortes del banco (`data/derived/cisutac_spots_patchcore/`).

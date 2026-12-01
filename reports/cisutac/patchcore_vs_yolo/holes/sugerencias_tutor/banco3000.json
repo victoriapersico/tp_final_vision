@@ -1,0 +1,148 @@
+{
+  "experimento": "E5 · sugerencias del tutor (exploratorio, sólo valid)",
+  "dataset": "holes",
+  "sugerencia": "banco3000",
+  "cambio": "banco con 3.000 tiles sanos de train en lugar de 1.000 (el mismo muestreo; contiene a los 1.000)",
+  "escala_congelada": "x1",
+  "modo_prueba": false,
+  "presupuesto": "el coreset (1 %) recibe siempre un pool de 1.024.000 vectores. como el banco congelado; si el banco tiene más tiles. el pool es un subconjunto al azar de todas sus posiciones (semilla 2027). Memoria: 10.240 vectores. igual que la congelada.",
+  "banco": {
+    "tiles_en_el_banco": 3000,
+    "tiles_distintos": 3000,
+    "fotos_en_el_banco": 300,
+    "pool": 1024000,
+    "tamano_memoria": 10240,
+    "segundos_caracteristicas": 60.1,
+    "segundos_ajuste": 452.6,
+    "sha256_banco": "fa323a9b348fb0d472daf72d79801084015c194339b0b34e19c446f9a21c3a26",
+    "contiene_el_banco_congelado": true
+  },
+  "tiles_evaluados": {
+    "sanos": 2886,
+    "con_defecto": 77
+  },
+  "auroc_por_tile": {
+    "congelada": {
+      "AUROC_tile": 0.5917010917010916,
+      "ic95_AUROC_tile": [
+        0.5281779861919057,
+        0.6624380626039146
+      ],
+      "AUROC_dentro_de_foto": 0.6256587399317787,
+      "ic95_dentro_de_foto": [
+        0.5574171317528623,
+        0.6949650361469953
+      ],
+      "fotos_con_ambas_clases": 43
+    },
+    "banco3000": {
+      "AUROC_tile": 0.5824828324828325,
+      "ic95_AUROC_tile": [
+        0.5175075415007718,
+        0.656028808215971
+      ],
+      "AUROC_dentro_de_foto": 0.606668476168808,
+      "ic95_dentro_de_foto": [
+        0.5405573477343981,
+        0.6822225485992712
+      ],
+      "fotos_con_ambas_clases": 43
+    }
+  },
+  "diferencia_sugerencia_menos_congelada": {
+    "valor": -0.00921825921825914,
+    "ic95": [
+      -0.02280181819407829,
+      0.0040586426701984535
+    ]
+  },
+  "criterio_mejora_clara": "IC 95 % de la diferencia pareada (sugerencia − congelada) entero sobre 0; sólo entonces se calcula mAP",
+  "mejora_clara": false,
+  "disco_sintetico": {
+    "sugerencia": {
+      "tiles": 60,
+      "diametro_px": 20,
+      "maximo_sin_disco": 2.5978524684906006,
+      "maximo_con_disco": 3.6347713470458984,
+      "AUROC_con_vs_sin": 0.9980555555555556
+    },
+    "congelada": {
+      "tiles": 60,
+      "diametro_px": 20,
+      "maximo_sin_disco": 2.5415196418762207,
+      "maximo_con_disco": 3.7349750995635986,
+      "AUROC_con_vs_sin": 0.9919444444444444
+    }
+  },
+  "percentil_cajas": {
+    "sugerencia": [
+      {
+        "tamaño": "< 16 px",
+        "count": 19.0,
+        "25%": 81.77192482438346,
+        "50%": 88.27915558212744,
+        "75%": 96.72977532970492
+      },
+      {
+        "tamaño": "16–32 px",
+        "count": 16.0,
+        "25%": 90.6584828313313,
+        "50%": 94.51040858828377,
+        "75%": 99.17511727141134
+      },
+      {
+        "tamaño": "32–64 px",
+        "count": 19.0,
+        "25%": 89.7623352355914,
+        "50%": 95.44881311129446,
+        "75%": 98.02643279644086
+      },
+      {
+        "tamaño": "≥ 64 px",
+        "count": 17.0,
+        "25%": 97.10121423444366,
+        "50%": 98.60715630786954,
+        "75%": 99.67602120155372
+      }
+    ],
+    "congelada": [
+      {
+        "tamaño": "< 16 px",
+        "count": 19.0,
+        "25%": 82.79983329629468,
+        "50%": 88.99122003874362,
+        "75%": 96.88402155625988
+      },
+      {
+        "tamaño": "16–32 px",
+        "count": 16.0,
+        "25%": 91.81566379304732,
+        "50%": 95.99672712431259,
+        "75%": 98.58392115318824
+      },
+      {
+        "tamaño": "32–64 px",
+        "count": 19.0,
+        "25%": 88.89264429289778,
+        "50%": 93.6362036929758,
+        "75%": 97.8352188395599
+      },
+      {
+        "tamaño": "≥ 64 px",
+        "count": 17.0,
+        "25%": 96.20698147263843,
+        "50%": 98.53473229803058,
+        "75%": 99.4361547462315
+      }
+    ]
+  },
+  "deteccion": "no calculada: la mejora por tile no es clara",
+  "costo": {
+    "minutos_estimados": 13.3,
+    "minutos_reales": 11.4,
+    "mapas_valid": {
+      "segundos_por_foto": 4.5600000000000005,
+      "tiles_por_foto": 112.30232558139535
+    }
+  }
+}

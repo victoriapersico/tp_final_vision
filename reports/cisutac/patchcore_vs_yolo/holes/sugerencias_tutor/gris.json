@@ -1,0 +1,147 @@
+{
+  "experimento": "E5 · sugerencias del tutor (exploratorio, sólo valid)",
+  "dataset": "holes",
+  "sugerencia": "gris",
+  "cambio": "tiles en escala de grises (0,299 R + 0,587 G + 0,114 B) replicada a 3 canales, en el banco y al evaluar",
+  "escala_congelada": "x1",
+  "modo_prueba": false,
+  "presupuesto": "el coreset (1 %) recibe siempre un pool de 1.024.000 vectores. como el banco congelado; si el banco tiene más tiles. el pool es un subconjunto al azar de todas sus posiciones (semilla 2027). Memoria: 10.240 vectores. igual que la congelada.",
+  "banco": {
+    "tiles_en_el_banco": 1000,
+    "tiles_distintos": 1000,
+    "fotos_en_el_banco": 300,
+    "pool": 1024000,
+    "tamano_memoria": 10240,
+    "segundos_caracteristicas": 20.5,
+    "segundos_ajuste": 404.3,
+    "sha256_banco": "b261ff1585134a9b10a1bc8eb2579ecd9043c9a08b1ae57949322f8e9a3abe41"
+  },
+  "tiles_evaluados": {
+    "sanos": 2886,
+    "con_defecto": 77
+  },
+  "auroc_por_tile": {
+    "congelada": {
+      "AUROC_tile": 0.5917010917010916,
+      "ic95_AUROC_tile": [
+        0.5281779861919057,
+        0.6624380626039146
+      ],
+      "AUROC_dentro_de_foto": 0.6256587399317787,
+      "ic95_dentro_de_foto": [
+        0.5574171317528623,
+        0.6949650361469953
+      ],
+      "fotos_con_ambas_clases": 43
+    },
+    "gris": {
+      "AUROC_tile": 0.6023548523548523,
+      "ic95_AUROC_tile": [
+        0.5360331088133635,
+        0.6734474069791883
+      ],
+      "AUROC_dentro_de_foto": 0.6267292789930974,
+      "ic95_dentro_de_foto": [
+        0.5614379439556078,
+        0.6987247915813249
+      ],
+      "fotos_con_ambas_clases": 43
+    }
+  },
+  "diferencia_sugerencia_menos_congelada": {
+    "valor": 0.010653760653760669,
+    "ic95": [
+      -0.005945645516567455,
+      0.026724529165863656
+    ]
+  },
+  "criterio_mejora_clara": "IC 95 % de la diferencia pareada (sugerencia − congelada) entero sobre 0; sólo entonces se calcula mAP",
+  "mejora_clara": false,
+  "disco_sintetico": {
+    "sugerencia": {
+      "tiles": 60,
+      "diametro_px": 20,
+      "maximo_sin_disco": 2.471982955932617,
+      "maximo_con_disco": 3.3392324447631836,
+      "AUROC_con_vs_sin": 0.9288888888888889
+    },
+    "congelada": {
+      "tiles": 60,
+      "diametro_px": 20,
+      "maximo_sin_disco": 2.5415196418762207,
+      "maximo_con_disco": 3.7349750995635986,
+      "AUROC_con_vs_sin": 0.9919444444444444
+    }
+  },
+  "percentil_cajas": {
+    "sugerencia": [
+      {
+        "tamaño": "< 16 px",
+        "count": 19.0,
+        "25%": 83.20724059127241,
+        "50%": 91.66643408108374,
+        "75%": 97.92077374180518
+      },
+      {
+        "tamaño": "16–32 px",
+        "count": 16.0,
+        "25%": 93.84760633578965,
+        "50%": 97.4361975464798,
+        "75%": 99.17160806260542
+      },
+      {
+        "tamaño": "32–64 px",
+        "count": 19.0,
+        "25%": 88.12322598582156,
+        "50%": 94.0027118758264,
+        "75%": 98.08221727792844
+      },
+      {
+        "tamaño": "≥ 64 px",
+        "count": 17.0,
+        "25%": 94.35304399535089,
+        "50%": 97.76630926878823,
+        "75%": 99.66773404688642
+      }
+    ],
+    "congelada": [
+      {
+        "tamaño": "< 16 px",
+        "count": 19.0,
+        "25%": 82.79983329629468,
+        "50%": 88.99122003874362,
+        "75%": 96.88402155625988
+      },
+      {
+        "tamaño": "16–32 px",
+        "count": 16.0,
+        "25%": 91.81566379304732,
+        "50%": 95.99672712431259,
+        "75%": 98.58392115318824
+      },
+      {
+        "tamaño": "32–64 px",
+        "count": 19.0,
+        "25%": 88.89264429289778,
+        "50%": 93.6362036929758,
+        "75%": 97.8352188395599
+      },
+      {
+        "tamaño": "≥ 64 px",
+        "count": 17.0,
+        "25%": 96.20698147263843,
+        "50%": 98.53473229803058,
+        "75%": 99.4361547462315
+      }
+    ]
+  },
+  "deteccion": "no calculada: la mejora por tile no es clara",
+  "costo": {
+    "minutos_estimados": 12.3,
+    "minutos_reales": 10.3,
+    "mapas_valid": {
+      "segundos_por_foto": 4.453255813953488,
+      "tiles_por_foto": 112.30232558139535
+    }
+  }
+}
