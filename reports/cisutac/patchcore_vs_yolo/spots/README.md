@@ -243,6 +243,18 @@ Disco sintético y percentil en las cajas: los controles 2 y 3 de más arriba, c
 - **El color no parece ser lo que confunde a PatchCore.** Con un banco que ya incluye las mismas telas en muchos colores da lo mismo. En gris tampoco cambia nada, y además detecta peor el disco sintético (0,73 contra 0,88). Es coherente con el mosaico: lo sano más lejano del banco son estampados, herrajes y costuras, que siguen ahí con cualquier color.
 - **Más tiles tampoco alcanza:** las manchas de 32 px o más suben unos 5 puntos de percentil, pero el máximo de cada tile lo siguen poniendo otras cosas. Apunta, como antes, a las características de ImageNet (ver «Qué probaríamos después»). Código: [`scripts/e5_sugerencias_tutor.py`](../../../../scripts/e5_sugerencias_tutor.py); un JSON por variante en [`sugerencias_tutor/`](sugerencias_tutor/).
 
+**¿Quedan más cerca los normales? ¿Se siguen distinguiendo los defectos?** Era la duda del tutor sobre el gris. La tabla da el puntaje mediano por tile en valid, que es la distancia al banco: más alto, más anómalo. Los datos están en [`puntaje_mediano.json`](sugerencias_tutor/puntaje_mediano.json).
+
+| Variante | Tiles sanos | Tiles con defecto | Con defecto − sanos | Disco: con − sin |
+|---|---:|---:|---:|---:|
+| Congelada (×0,5) | 2,53 | 2,48 | −0,05 | 0,36 |
+| Gris | 2,44 | 2,38 | −0,06 | 0,16 |
+| HSV | 2,59 | 2,52 | −0,07 | 0,35 |
+| Banco de 3.000 tiles | 2,60 | 2,56 | −0,04 | 0,31 |
+
+- **En gris, los sanos sí quedan más cerca del banco (−0,09), pero los defectos se acercan lo mismo.** La diferencia entre unos y otros no cambia, y el disco sintético sube la mitad que con color.
+- **HSV y el banco de 3.000 alejan un poco a los sanos (+0,05 a +0,07).** Con la misma memoria, el banco cubre el triple de variedad con menos detalle. Es un efecto del presupuesto, así que estas dos variantes no descartan del todo que falten imágenes. El control 4 sí va en contra de esa hipótesis: los tiles sanos de prendas de train fuera del banco ya puntuaban igual que los de prendas nuevas de valid.
+
 ## Cómo regenerar
 
 ```bash
@@ -263,6 +275,6 @@ Con `EVALUAR_TEST = False` sólo corre valid y comprueba que reproduce `configur
 | `roc_tiles_valid.png`, `roc_tiles_test.png`, `ejemplos_valid.png` | Curvas ROC por tile y ejemplos de mapas |
 | `espacio_latente_valid.png` | Espacio latente de PatchCore en valid (ilustrativo) y distancia real al banco |
 | `mosaico_outliers_valid.png` | Parches sanos más lejanos del banco y parches de manchas, en valid |
-| `sugerencias_tutor/` | Sugerencias del tutor (sólo valid): un JSON por variante y `entradas_gris_hsv.png`. Se regeneran con `python scripts/e5_sugerencias_tutor.py spots gris` (o `hsv`, `banco3000`), unos 10 min cada una |
+| `sugerencias_tutor/` | Sugerencias del tutor (sólo valid): un JSON por variante, `puntaje_mediano.json` y `entradas_gris_hsv.png`. Se regeneran con `python scripts/e5_sugerencias_tutor.py spots gris` (o `hsv`, `banco3000`), unos 10 min cada una, y después `spots medianas` |
 
 No se versionan, porque están en `results/` y `data/`: los bancos (`results/cisutac/patchcore/spots/<escala>/banco.npz`), los mapas por foto y los recortes del banco (`data/derived/cisutac_spots_patchcore/`).

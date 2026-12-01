@@ -19,6 +19,7 @@ configuracion_congelada.json ni resultados_test.json. Uso, desde la raíz del re
 
     python scripts/e5_sugerencias_tutor.py verificar            # el ajuste de este script = ab.PatchCore.fit
     python scripts/e5_sugerencias_tutor.py spots gris [--prueba]
+    python scripts/e5_sugerencias_tutor.py spots medianas       # después de las tres: puntaje_mediano.json
 """
 
 import argparse
@@ -320,13 +321,37 @@ def run(dataset, name, prueba=False):
           flush=True)
 
 
+def medians(dataset):
+    """Puntaje mediano por tile de los sanos y de los con defecto, y cuánto sube el máximo con el disco, en la
+    congelada y en cada sugerencia. Responde si los normales quedan más cerca del banco y si los defectos se
+    siguen distinguiendo. Usa los mapas y JSON ya calculados; escribe puntaje_mediano.json."""
+    variant = json.loads((cp.REPORTS / dataset / "configuracion_congelada.json").read_text())["congelado"]["variante"]
+    gt = cp.ground_truth(dataset, "valid")
+    maps = {"congelada": cp.RESULTS / dataset / variant / "mapas_valid",
+            **{n: cp.RESULTS / dataset / f"{variant}_{n}" / "mapas_valid" for n in SUGERENCIAS}}
+    scores = cp.tile_scores(cp.index_tiles(dataset, "valid", gt), maps, {})
+    report = cp.REPORTS / dataset / SALIDA
+    discs = {n: json.loads((report / f"{n}.json").read_text())["disco_sintetico"] for n in SUGERENCIAS}
+    discs = {"congelada": discs[SUGERENCIAS[0]]["congelada"], **{n: d["sugerencia"] for n, d in discs.items()}}
+    result = {}
+    for name in maps:
+        healthy, defect = (float(scores[scores.defecto == k][name].median()) for k in (0, 1))
+        result[name] = {"sanos": healthy, "con_defecto": defect, "con_defecto_menos_sanos": defect - healthy,
+                        "disco_con_menos_sin": discs[name]["maximo_con_disco"] - discs[name]["maximo_sin_disco"]}
+    (report / "puntaje_mediano.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    for name, r in result.items():
+        print(name, {k: round(v, 3) for k, v in r.items()})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="E5 · sugerencias del tutor para PatchCore (sólo valid)")
     parser.add_argument("dataset", choices=["spots", "holes", "verificar"])
-    parser.add_argument("sugerencia", nargs="?", choices=SUGERENCIAS)
+    parser.add_argument("sugerencia", nargs="?", choices=[*SUGERENCIAS, "medianas"])
     parser.add_argument("--prueba", action="store_true", help="pocas fotos y banco chico, para probar el pipeline")
     args = parser.parse_args()
     if args.dataset == "verificar":
         verificar()
+    elif args.sugerencia == "medianas":
+        medians(args.dataset)
     else:
         run(args.dataset, args.sugerencia, args.prueba)

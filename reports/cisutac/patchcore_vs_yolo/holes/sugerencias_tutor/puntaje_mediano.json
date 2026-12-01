@@ -1,0 +1,26 @@
+{
+  "congelada": {
+    "sanos": 2.5611196756362915,
+    "con_defecto": 2.665259838104248,
+    "con_defecto_menos_sanos": 0.10414016246795654,
+    "disco_con_menos_sin": 1.193455457687378
+  },
+  "gris": {
+    "sanos": 2.4558162689208984,
+    "con_defecto": 2.5628068447113037,
+    "con_defecto_menos_sanos": 0.10699057579040527,
+    "disco_con_menos_sin": 0.8672494888305664
+  },
+  "hsv": {
+    "sanos": 2.5969109535217285,
+    "con_defecto": 2.6730682849884033,
+    "con_defecto_menos_sanos": 0.0761573314666748,
+    "disco_con_menos_sin": 1.0969667434692383
+  },
+  "banco3000": {
+    "sanos": 2.6155524253845215,
+    "con_defecto": 2.7059271335601807,
+    "con_defecto_menos_sanos": 0.09037470817565918,
+    "disco_con_menos_sin": 1.0369188785552979
+  }
+}

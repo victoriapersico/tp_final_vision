@@ -112,6 +112,18 @@ El **mAP no se calculó**, porque ninguna variante mejora de forma clara (IC de 
 - **Ninguna mueve el AUROC por tile.** Las diferencias son de ±0,01 y todos los IC cruzan el 0. Gris es la única positiva (+0,011), dentro del ruido, y a cambio detecta peor el disco sintético (0,93 contra 0,99).
 - **Los agujeros ya quedaban altos en el mapa de su prenda** (percentil 88 a 92 los de menos de 16 px) y siguen igual en las cuatro filas. Lo que impide separarlos es la estructura sana que queda todavía más alta (estampados, la percha, los cierres), y ni el color ni la cantidad de tiles la cambian.
 
+**¿Quedan más cerca los normales? ¿Se siguen distinguiendo los defectos?** La tabla da el puntaje mediano por tile en valid (distancia al banco), como en Spots. Los datos están en [`puntaje_mediano.json`](sugerencias_tutor/puntaje_mediano.json).
+
+| Variante | Tiles sanos | Tiles con defecto | Con defecto − sanos | Disco: con − sin |
+|---|---:|---:|---:|---:|
+| Congelada (×1) | 2,56 | 2,67 | +0,10 | 1,19 |
+| Gris | 2,46 | 2,56 | +0,11 | 0,87 |
+| HSV | 2,60 | 2,67 | +0,08 | 1,10 |
+| Banco de 3.000 tiles | 2,62 | 2,71 | +0,09 | 1,04 |
+
+- **Pasa lo mismo que en Spots.** En gris, los sanos quedan más cerca del banco (−0,10), pero los agujeros también, y la diferencia no cambia.
+- **HSV y el banco de 3.000 alejan un poco a los sanos (+0,04 y +0,05).** Es el mismo efecto del presupuesto: la misma memoria cubre más variedad.
+
 ## Archivos
 
-Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png`, `ejemplos_valid.png`, `espacio_latente_valid.png` y `mosaico_outliers_valid.png`. Las sugerencias del tutor están en `sugerencias_tutor/`: un JSON por variante y `entradas_gris_hsv.png`. Se regeneran con `python scripts/e5_sugerencias_tutor.py holes gris` (o `hsv`, `banco3000`). Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.
+Los mismos que en Spots, sin los de test: configuración (con la parte de YOLO pendiente), resultados y controles de valid, figuras de control (`control_tiles.png`, `control_banco.png`, `control_tiles_con_defecto.png`), `roc_tiles_valid.png`, `ejemplos_valid.png`, `espacio_latente_valid.png` y `mosaico_outliers_valid.png`. Las sugerencias del tutor están en `sugerencias_tutor/`: un JSON por variante, `puntaje_mediano.json` y `entradas_gris_hsv.png`. Se regeneran con `python scripts/e5_sugerencias_tutor.py holes gris` (o `hsv`, `banco3000`) y después `holes medianas`. Los bancos y mapas quedan en `results/cisutac/patchcore/holes/`, sin versionar.
