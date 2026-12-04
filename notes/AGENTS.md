@@ -118,7 +118,7 @@ Estado actual: **CISUTAC, FabricSpotDefect, FabriD v3 y RAW-FABRID descargados/i
 - Informe **máximo 8 páginas A4** (la cátedra sugiere estilo IEEE); póster **A0 o A1 vertical** y defensa oral, según la consigna.
 - Conservar enlaces, atribuciones, versiones, hiperparámetros y semillas para que el trabajo sea reproducible.
 
-**Estado de ejecución actual: solo EDA y preparación de datos. No entrenar modelos hasta que el equipo indique comenzar la siguiente etapa.**
+**Estado de ejecución actual (4/12/2026): EDA, baselines y experimentos E1–E3 y E5–E7 corridos; falta cerrar el modelo final de Holes (issue #7), el informe y el póster. El estado de cada experimento está en `docs/mapa_entrega.md`. No lanzar entrenamientos nuevos sin acordarlo con el equipo.**
 
 ## 6. Métricas y validez experimental
 

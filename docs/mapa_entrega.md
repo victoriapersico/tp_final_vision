@@ -28,13 +28,13 @@
 
 - **Issue #7 (YOLO final de Holes):** define checkpoint, YOLO11n o YOLO26n y umbral. Bloquea el test de E5 Holes. Hay que decidir si se cierra antes de la entrega o si E5 Holes queda sólo en valid.
 - **YOLO11n vs. YOLO26n:** el 02 eligió las variantes con YOLO11n; 02c, 02d, 02e y 02f usan YOLO26n. El informe tiene que decir qué número sale de qué modelo.
-- **Tabla comparativa** (`reports/tabla_comparativa.md`): es del 26/11; hay que regenerarla con `scripts/generate_comparison_table.py` para incluir semillas, E5 y E6.
 - **Faltantes del bloque A:** las predicciones de la 02b no están en `reports/cisutac/predicciones_bloque_a/` (lo indica su README).
 - **Ramas sin integrar:** `e4-transferencia` (consultar a sus autoras). `Beresten` no se usa.
 
 ## 3. Orden y limpieza pendientes del repo
 
-- `README.md` desactualizado: dice que sólo está el EDA y que `results/` está vacío.
+- Los lanzadores de `kaggle/` apuntan a la rama `sofi` (`RAMA = "sofi"`): cambiarlos a `main` cuando `entrega` se integre.
+- Falta la versión ejecutada del notebook 05 (diagnóstico de PatchCore en FabriD) y `candidatos_train.csv` del 02f.
 - Lo que no entre en el informe puede ir a un anexo; el tag `antes-de-ordenar` guarda el estado previo.
 
 ## 4. Material para el informe y el póster
