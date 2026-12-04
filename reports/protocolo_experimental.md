@@ -30,6 +30,7 @@ Motivación: el diagnóstico del issue #5 mostró que la A3 ve casi todos los ag
 - **Puntaje:** `conf^0,5 · p^0,5` (α = 0,5, fijado antes de correr). Las cajas no cambian. El umbral de confianza se elige en valid con máximo F1, como en el E1.
 - **Ablaciones (sólo explican, no eligen):** α = 1, recorte ×1,25 (sin contexto) y objetivo binario (IoU ≥ 0,5).
 - **Criterio:** la variante principal mejora si el IC 95 % de la diferencia pareada de mAP@0.5 por foto en valid (1.000 remuestreos de fotos) queda entero sobre 0. Si se cumple, se congela y se evalúa en test una sola vez, junto con el YOLO final del issue #7. Si no, se informa como resultado negativo.
+- **Resultado (4/12/2026, Holes, valid):** no se cumple. La A3 + verificador pasa de 0,226 a 0,241 de mAP@0.5, con una diferencia pareada de +0,015 (IC 95 %: −0,033 a +0,067). Baja el Δ mAP por alucinaciones (0,158 → 0,078) pero sube el de localización (0,095 → 0,166). No se evalúa en test ni se corre Spots. Detalle en `notebooks/ejecutados/02e_verificador_cisutac_ejecutado_holes.ipynb` y `reports/cisutac/verificador/holes/`.
 
 Los manifiestos son `reports/cisutac/cis5_split_propuesto.csv` y `reports/fabrid/fab4_split_agrupado.csv`. Los originales y sus particiones oficiales no se modifican.
 

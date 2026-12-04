@@ -1,0 +1,101 @@
+{
+  "historial": [
+    {
+      "epoca": 1,
+      "perdida_train": 0.4319996562433056,
+      "ap_holdout": 0.3048161163539905,
+      "auroc_holdout": 0.709399979199477
+    },
+    {
+      "epoca": 2,
+      "perdida_train": 0.3302356518568655,
+      "ap_holdout": 0.2760727681134078,
+      "auroc_holdout": 0.679954238849434
+    },
+    {
+      "epoca": 3,
+      "perdida_train": 0.3009180828339636,
+      "ap_holdout": 0.35044672505132907,
+      "auroc_holdout": 0.771870264166642
+    },
+    {
+      "epoca": 4,
+      "perdida_train": 0.2756512393178447,
+      "ap_holdout": 0.3858832008713419,
+      "auroc_holdout": 0.7351090541705049
+    },
+    {
+      "epoca": 5,
+      "perdida_train": 0.25964005004577356,
+      "ap_holdout": 0.43049704703509617,
+      "auroc_holdout": 0.7635890559534068
+    },
+    {
+      "epoca": 6,
+      "perdida_train": 0.24140903960876184,
+      "ap_holdout": 0.3886899279262497,
+      "auroc_holdout": 0.7572058954625145
+    },
+    {
+      "epoca": 7,
+      "perdida_train": 0.2229999550279458,
+      "ap_holdout": 0.4254273895727986,
+      "auroc_holdout": 0.7774901197515823
+    },
+    {
+      "epoca": 8,
+      "perdida_train": 0.20373058595873905,
+      "ap_holdout": 0.40092209956071917,
+      "auroc_holdout": 0.7517439009895106
+    },
+    {
+      "epoca": 9,
+      "perdida_train": 0.19059460486395885,
+      "ap_holdout": 0.44903003348812687,
+      "auroc_holdout": 0.7924312096989866
+    },
+    {
+      "epoca": 10,
+      "perdida_train": 0.16916562167653204,
+      "ap_holdout": 0.42816507054486497,
+      "auroc_holdout": 0.7836931328559118
+    },
+    {
+      "epoca": 11,
+      "perdida_train": 0.15217824664415353,
+      "ap_holdout": 0.42252405962424,
+      "auroc_holdout": 0.7835891302409889
+    },
+    {
+      "epoca": 12,
+      "perdida_train": 0.13872822591826897,
+      "ap_holdout": 0.43778575763787286,
+      "auroc_holdout": 0.782740394615636
+    },
+    {
+      "epoca": 13,
+      "perdida_train": 0.128694708019767,
+      "ap_holdout": 0.4356777678993109,
+      "auroc_holdout": 0.7811134965679136
+    },
+    {
+      "epoca": 14,
+      "perdida_train": 0.12236167587621583,
+      "ap_holdout": 0.43922685077143175,
+      "auroc_holdout": 0.7795776008082489
+    },
+    {
+      "epoca": 15,
+      "perdida_train": 0.1192134670061632,
+      "ap_holdout": 0.43965401085628253,
+      "auroc_holdout": 0.7803167622500221
+    }
+  ],
+  "mejor_ap_holdout": 0.44903003348812687,
+  "fotos_holdout": 45,
+  "recortes_train": 11505,
+  "recortes_holdout": 2136,
+  "objetivo": "binario",
+  "minutos": 3.82,
+  "dispositivo": "cuda"
+}

@@ -1,0 +1,9 @@
+,"train, fuera de pliegue",valid (A3 completa)
+fotos,300.0,43.0
+cajas reales,589.0,71.0
+candidatas,29582.0,4300.0
+"% candidatas con IoU ≥ 0,5",1.227,1.395
+"% candidatas con IoU 0,1–0,5",4.543,4.977
+"% alucinaciones (IoU < 0,1)",94.23,93.628
+"recall a IoU 0,1 (top-100)",0.757,0.901
+"recall a IoU 0,5 (top-100)",0.458,0.62

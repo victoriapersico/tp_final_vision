@@ -1,0 +1,180 @@
+{
+  "dataset": "holes",
+  "modo_prueba": false,
+  "a3": "holes_A3_tiles640_neg1_yolo26n__valid_tiles640_o20",
+  "alfa": 0.5,
+  "configuraciones": {
+    "principal": {
+      "contexto": 3.0,
+      "objetivo": "iou"
+    },
+    "sin_contexto": {
+      "contexto": 1.25,
+      "objetivo": "iou"
+    },
+    "binario": {
+      "contexto": 3.0,
+      "objetivo": "binario"
+    }
+  },
+  "control_propuestas": {
+    "train, fuera de pliegue": {
+      "fotos": 300.0,
+      "cajas reales": 589.0,
+      "candidatas": 29582.0,
+      "% candidatas con IoU ≥ 0,5": 1.227,
+      "% candidatas con IoU 0,1–0,5": 4.543,
+      "% alucinaciones (IoU < 0,1)": 94.23,
+      "recall a IoU 0,1 (top-100)": 0.757,
+      "recall a IoU 0,5 (top-100)": 0.458
+    },
+    "valid (A3 completa)": {
+      "fotos": 43.0,
+      "cajas reales": 71.0,
+      "candidatas": 4300.0,
+      "% candidatas con IoU ≥ 0,5": 1.395,
+      "% candidatas con IoU 0,1–0,5": 4.977,
+      "% alucinaciones (IoU < 0,1)": 93.628,
+      "recall a IoU 0,1 (top-100)": 0.901,
+      "recall a IoU 0,5 (top-100)": 0.62
+    }
+  },
+  "separacion_candidatas_valid": {
+    "AUROC buenas vs. resto": {
+      "YOLO (A3)": 0.877,
+      "verificador principal": 0.837,
+      "verificador sin_contexto": 0.809,
+      "verificador binario": 0.807,
+      "fusión principal (α = 0,5)": 0.888
+    },
+    "AP buenas": {
+      "YOLO (A3)": 0.298,
+      "verificador principal": 0.172,
+      "verificador sin_contexto": 0.093,
+      "verificador binario": 0.109,
+      "fusión principal (α = 0,5)": 0.36
+    },
+    "AUROC alucinaciones vs. resto": {
+      "YOLO (A3)": 0.708,
+      "verificador principal": 0.846,
+      "verificador sin_contexto": 0.816,
+      "verificador binario": 0.763,
+      "fusión principal (α = 0,5)": 0.862
+    }
+  },
+  "metricas_valid": {
+    "A3": {
+      "mAP@0.5": 0.2255413150946964,
+      "mAP@0.5:0.95": 0.07104599198944739,
+      "AP_small": 0.06491195289420901,
+      "precision": 0.46511627906976744,
+      "recall": 0.28169014084507044,
+      "f1": 0.3508771929824561,
+      "umbral_confianza": 0.29
+    },
+    "A3 + verificador": {
+      "mAP@0.5": 0.24052692893491762,
+      "mAP@0.5:0.95": 0.07762494530097752,
+      "AP_small": 0.06514568287852372,
+      "precision": 0.4583333333333333,
+      "recall": 0.30985915492957744,
+      "f1": 0.3697478991596639,
+      "umbral_confianza": 0.25
+    },
+    "A3 + sólo verificador (α = 1)": {
+      "mAP@0.5": 0.10466542641821382,
+      "mAP@0.5:0.95": 0.027652969074481486,
+      "AP_small": 0.02978323855987949,
+      "precision": 0.208955223880597,
+      "recall": 0.19718309859154928,
+      "f1": 0.20289855072463767,
+      "umbral_confianza": 0.53
+    },
+    "A3 + verificador sin_contexto": {
+      "mAP@0.5": 0.2214476731655119,
+      "mAP@0.5:0.95": 0.07446479709741709,
+      "AP_small": 0.048535400670393705,
+      "precision": 0.37777777777777777,
+      "recall": 0.23943661971830985,
+      "f1": 0.29310344827586204,
+      "umbral_confianza": 0.24
+    },
+    "A3 + verificador binario": {
+      "mAP@0.5": 0.20716046875639038,
+      "mAP@0.5:0.95": 0.06097846787385622,
+      "AP_small": 0.036967235022227735,
+      "precision": 0.5,
+      "recall": 0.19718309859154928,
+      "f1": 0.2828282828282828,
+      "umbral_confianza": 0.3
+    }
+  },
+  "diferencia_pareada_valid": {
+    "A3 + verificador": {
+      "diferencia": 0.014985613840221207,
+      "ic95": [
+        -0.0334060632350493,
+        0.06718315873462563
+      ],
+      "remuestreos": 1000,
+      "fraccion_mayor_a_0": 0.709
+    },
+    "A3 + sólo verificador (α = 1)": {
+      "diferencia": -0.12087588867648259,
+      "ic95": [
+        -0.22319117532221563,
+        -0.02994646802641704
+      ],
+      "remuestreos": 1000,
+      "fraccion_mayor_a_0": 0.004
+    },
+    "A3 + verificador sin_contexto": {
+      "diferencia": -0.004093641929184516,
+      "ic95": [
+        -0.07334517298156432,
+        0.05295391403113564
+      ],
+      "remuestreos": 1000,
+      "fraccion_mayor_a_0": 0.389
+    },
+    "A3 + verificador binario": {
+      "diferencia": -0.01838084633830603,
+      "ic95": [
+        -0.08946432869697246,
+        0.03879066597172118
+      ],
+      "remuestreos": 1000,
+      "fraccion_mayor_a_0": 0.267
+    }
+  },
+  "verificadores": {
+    "principal": {
+      "mejor_ap_holdout": 0.43089085655763876,
+      "fotos_holdout": 45,
+      "recortes_train": 11505,
+      "recortes_holdout": 2136,
+      "objetivo": "iou",
+      "minutos": 3.83,
+      "dispositivo": "cuda"
+    },
+    "sin_contexto": {
+      "mejor_ap_holdout": 0.4139070273151016,
+      "fotos_holdout": 45,
+      "recortes_train": 11505,
+      "recortes_holdout": 2136,
+      "objetivo": "iou",
+      "minutos": 3.82,
+      "dispositivo": "cuda"
+    },
+    "binario": {
+      "mejor_ap_holdout": 0.44903003348812687,
+      "fotos_holdout": 45,
+      "recortes_train": 11505,
+      "recortes_holdout": 2136,
+      "objetivo": "binario",
+      "minutos": 3.82,
+      "dispositivo": "cuda"
+    }
+  },
+  "criterio_cumplido": false
+}

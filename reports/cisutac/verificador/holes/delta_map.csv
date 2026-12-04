@@ -1,0 +1,6 @@
+corrida,mAP@0.5,delta_localizacion,delta_duplicados,delta_alucinaciones,delta_no_detectados
+holes_A3_tiles640_neg1_yolo26n__valid_tiles640_o20__top100,0.226,0.095,0.001,0.158,0.027
+holes_A3_tiles640_neg1_yolo26n__valid_tiles640_o20__ver_principal_a0.5,0.241,0.166,0.008,0.078,0.021
+holes_A3_tiles640_neg1_yolo26n__valid_tiles640_o20__ver_principal_a1,0.105,0.107,0.002,0.08,0.009
+holes_A3_tiles640_neg1_yolo26n__valid_tiles640_o20__ver_sin_contexto_a0.5,0.221,0.138,0.003,0.082,0.022
+holes_A3_tiles640_neg1_yolo26n__valid_tiles640_o20__ver_binario_a0.5,0.207,0.144,0.005,0.09,0.019
