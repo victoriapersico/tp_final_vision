@@ -21,7 +21,7 @@ from pathlib import Path
 
 from detection_eval import (SIZE_LABELS, best_f1_threshold, bootstrap_interval, coco_ap, match_detections,
                             summarize, xywh_to_xyxy)
-from eda_utils import tile_starts
+from eda_utils import box_iou, tile_starts
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get("REWEAR_DATA_DIR", ROOT / "data")).expanduser().resolve()
@@ -105,7 +105,8 @@ def classify_tiles(gt, tile, overlap, min_visible=0.5):
 
 
 def build_tile_dataset(dataset, tile=640, overlap=0.2, neg_per_pos=1.0, seed=0, min_visible=0.5,
-                       max_images=None, hard_scores=None, hard_fraction=0.0, train_files=None, train_tag=""):
+                       max_images=None, hard_scores=None, hard_fraction=0.0,
+                       train_files=None, train_tag="", excluded_keys=None, selection_tag=""):
     """Arma (o reutiliza) un dataset de tiles para Ultralytics y devuelve (data.yaml, estadísticas).
 
     - Train y valid salen de los mismos splits que la foto completa (valid sólo se usa para elegir la época).
@@ -115,6 +116,8 @@ def build_tile_dataset(dataset, tile=640, overlap=0.2, neg_per_pos=1.0, seed=0, 
     - `hard_scores` y `hard_fraction` (negativos difíciles, sólo en train): de los tiles sin defecto que se
       usan, la fracción `hard_fraction` son los de mayor puntaje en `hard_scores` (ver `score_negative_tiles`)
       y el resto se sortea entre los demás. La cantidad total de negativos no cambia. Valid queda igual.
+    - `excluded_keys` aparta tiles dudosos sólo de train; `selection_tag` da una lista propia a una selección
+      distinta, sin sobrescribir la del experimento anterior.
     - Los recortes se guardan una sola vez en data/derived/cisutac_<dataset>_tiles/t<tile>_o<overlap>/ y
       cada configuración sólo escribe una lista de archivos, así distintas proporciones comparten recortes.
     """
@@ -125,6 +128,11 @@ def build_tile_dataset(dataset, tile=640, overlap=0.2, neg_per_pos=1.0, seed=0, 
     if hard_scores is not None and hard_fraction > 0:
         tag += f"_dificiles{hard_fraction:g}"
     tag += train_tag
+    if selection_tag:
+        if not selection_tag.replace("_", "").isalnum():
+            raise ValueError("selection_tag sólo admite letras, números y guiones bajos")
+        tag += f"_{selection_tag}"
+    excluded_keys = set(excluded_keys or ())
     stats = {}
     lists = {}
     for split in ("train", "valid"):
@@ -134,6 +142,9 @@ def build_tile_dataset(dataset, tile=640, overlap=0.2, neg_per_pos=1.0, seed=0, 
         if max_images:
             gt = {**gt, "images": gt["images"][:max_images]}
         positives, negatives, discarded = classify_tiles(gt, tile, overlap, min_visible)
+        if split == "train" and excluded_keys:
+            negatives = [e for e in negatives
+                         if (e["image"]["file_name"], e["x0"], e["y0"]) not in excluded_keys]
         rng = random.Random(seed)
         if neg_per_pos is None:
             chosen_neg = negatives
@@ -213,6 +224,55 @@ def score_negative_tiles(dataset, weights, tile=640, overlap=0.2, min_visible=0.
                 confs = result.boxes.conf.tolist()
                 scores[(file_name, x0, y0)] = max(confs) if confs else 0.0
     return scores
+
+
+def mine_negative_tiles_from_photo_predictions(gt, predictions, tile=640, overlap=0.2,
+                                               min_visible=0.5, max_gt_iou=0.1):
+    """Asocia falsas alarmas de SAHI sobre fotos de train con tiles sin caja anotada.
+
+    `predictions` usa el formato de evaluate (image_id, bbox xywh y score en la foto original).
+    Se apartan las cajas cercanas a un defecto anotado, incluso si fallan el IoU 0,5: son posibles
+    errores de localización. Cada tile recibe la confianza máxima de sus falsas alarmas.
+    Devuelve filas ordenadas, con un ID estable para revisar visualmente y excluir tiles dudosos.
+    """
+    from collections import defaultdict
+
+    _, negatives, _ = classify_tiles(gt, tile, overlap, min_visible)
+    by_image = defaultdict(list)
+    for e in negatives:
+        by_image[e["image"]["id"]].append(e)
+    annotations = defaultdict(list)
+    for a in gt["annotations"]:
+        annotations[a["image_id"]].append(xywh_to_xyxy(a["bbox"]))
+    images = {image["id"]: image for image in gt["images"]}
+    selected = {}
+    for p in sorted(predictions, key=lambda p: -p["score"]):
+        image_id = p["image_id"]
+        if image_id not in images:
+            raise ValueError(f"Predicción de una imagen ajena a train: {image_id}")
+        box = xywh_to_xyxy(p["bbox"])
+        nearest = max((box_iou(box, a) for a in annotations[image_id]), default=0.0)
+        if nearest >= max_gt_iou:
+            continue
+        cx = (box[0] + box[2]) / 2
+        cy = (box[1] + box[3]) / 2
+        candidates = [e for e in by_image[image_id]
+                      if e["x0"] <= cx < e["x0"] + tile and e["y0"] <= cy < e["y0"] + tile]
+        if not candidates:
+            continue
+        entry = max(candidates, key=lambda e: (min(cx - e["x0"], e["x0"] + tile - cx,
+                                                  cy - e["y0"], e["y0"] + tile - cy),
+                                                -e["x0"], -e["y0"]))
+        key = (images[image_id]["file_name"], entry["x0"], entry["y0"])
+        if key not in selected:
+            selected[key] = {"archivo": key[0], "x0": key[1], "y0": key[2],
+                             "puntaje": p["score"], "bbox_x": p["bbox"][0],
+                             "bbox_y": p["bbox"][1], "bbox_w": p["bbox"][2],
+                             "bbox_h": p["bbox"][3], "iou_max": nearest}
+    rows = sorted(selected.values(), key=lambda r: (-r["puntaje"], r["archivo"], r["x0"], r["y0"]))
+    for n, row in enumerate(rows, start=1):
+        row["id"] = n
+    return rows
 
 
 def equivalent_epochs(epochs_full, n_full_images, n_training_images, minimum=10):

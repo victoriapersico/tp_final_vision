@@ -44,6 +44,27 @@ import urllib.request; exec(urllib.request.urlopen('https://raw.githubuserconten
 - Guardar los notebooks ejecutados en `notebooks/ejecutados/` y commitearlos.
 - Las tablas resumen quedan en `results/cisutac/bloque_a/semillas/` (02c) y `results/cisutac/bloque_a/mejora_a3/holes/` (02d); conviene copiar los CSV chicos a `reports/cisutac/` para versionarlos.
 
+## Prueba interactiva: falsas alarmas por foto en Holes (02f)
+
+El notebook [`notebooks/02f_mineria_falsas_alarmas_holes.ipynb`](../notebooks/02f_mineria_falsas_alarmas_holes.ipynb)
+es una alternativa **exploratoria** al 02d. Usa las predicciones fusionadas de A3 sobre las fotos de **train**
+para proponer negativos difíciles; compara sólo en **valid** y nunca abre test. No es un lanzador para
+ejecutar de una vez antes de revisar candidatos.
+
+1. Descargar ese `.ipynb` desde GitHub e importarlo en un notebook nuevo de Kaggle; GPU T4 x2 e Internet On.
+2. Opcional: en *Add Input*, agregar el Output anterior con `results_mejora_a3_holes.zip` (también sirve
+   `results_semillas_holes.zip` o `results_bloque_a_holes.zip`). Recupera los pesos de A3 para evitar
+   reentrenarla; si no está, el notebook entrena la misma referencia.
+3. Ejecutar en orden hasta **Revisión visual**. En `contacto_*.png`, la caja roja marca la detección
+   que cayó en un tile sin caja anotada. Revisar los candidatos que se usarían como negativos difíciles.
+4. En **Decisión humana**, escribir los ID dudosos en `DESCARTAR_IDS` y poner `REVISION_CONFIRMADA = True`.
+   Ejecutar esa celda y la última. Guardar la versión final para conservar el notebook ejecutado.
+5. Descargar `results_mineria_fotos_holes.zip`, `metricas_valid.csv`, `delta_map_valid.csv`,
+   `candidatos_train.csv` y el notebook ejecutado desde *Output*.
+
+Revisar un candidato no cambia sus etiquetas; los ID descartados se excluyen únicamente del entrenamiento
+de esta prueba. Si los resultados de valid mejoran, repetir con más semillas antes de decidir sobre test.
+
 ## Problemas conocidos
 
 - **Corrida en "Queued" durante horas.** Nos pasó al lanzar desde la cuenta de Sofía el 26–27/11: varias versiones quedaron en *Queued* y, al cancelarlas, en *Cancelling…* por horas, mientras una sesión interactiva con GPU arrancaba en segundos. No encontramos la causa (la cuenta tiene el teléfono verificado y cuota libre). Si pasa, probar desde otra cuenta.
