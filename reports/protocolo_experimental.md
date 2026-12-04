@@ -20,6 +20,7 @@
 | E4 | Transferencia a prendas, sin ajuste | Modelo industrial ya entrenado | Test congelado de CISUTAC | Salida convertida a cajas si corresponde | Mismas métricas de detección antes y después del cambio de dominio |
 | E5 | PatchCore vs. YOLO por tiles, CISUTAC Spots (Holes después del issue #7) | PatchCore: 1.000 tiles sanos de fotos de train. YOLO: el del E1-S, sin reentrenar | valid 59 (escala, τ y umbral de PatchCore); test 66, una vez | Puntaje por tile de 256 px y cajas por defecto | AUROC por tile y dentro de cada foto; mAP@0.5, AP_small y recall por tamaño a IoU 0,1/0,3/0,5 |
 | E6 | Verificador de segunda etapa sobre la A3, CISUTAC Holes y Spots | Candidatas de train fuera de pliegue (2 pliegues por fecha) | valid para el criterio; test una vez, junto con el issue #7 | Cajas por captura y por defecto (las de la A3, repuntuadas) | Diferencia pareada de mAP@0.5 contra la A3; AP_small, recall por tamaño y Δ mAP por tipo de error |
+| E7 | Alerta «posible defecto: revisar imagen», CISUTAC (y FabriD) | Ninguno: se reusan predicciones y umbrales ya elegidos en valid | CISUTAC valid (Holes y Spots) y test de Spots; FabriD test cuando se exporten los puntajes por imagen | Una alerta por imagen | Proporción de imágenes con alerta y con el defecto encontrado (IoU ≥ 0,1), por tamaño del defecto; imágenes sanas con alerta en FabriD |
 
 Los manifiestos son `reports/cisutac/cis5_split_propuesto.csv` y `reports/fabrid/fab4_split_agrupado.csv`. Los originales y sus particiones oficiales no se modifican.
 
@@ -57,6 +58,20 @@ Motivación: el diagnóstico del issue #5 mostró que la A3 ve casi todos los ag
 - **Ablaciones (sólo explican, no eligen):** α = 1, recorte ×1,25 (sin contexto) y objetivo binario (IoU ≥ 0,5).
 - **Criterio:** la variante principal mejora si el IC 95 % de la diferencia pareada de mAP@0.5 por foto en valid (1.000 remuestreos de fotos) queda entero sobre 0. Si se cumple, se congela y se evalúa en test una sola vez, junto con el YOLO final del issue #7. Si no, se informa como resultado negativo.
 - **Resultado (4/12/2026, Holes, valid):** no se cumple. La A3 + verificador pasa de 0,226 a 0,241 de mAP@0.5, con una diferencia pareada de +0,015 (IC 95 %: −0,033 a +0,067). Baja el Δ mAP por alucinaciones (0,158 → 0,078) pero sube el de localización (0,095 → 0,166). No se evalúa en test ni se corre Spots. Detalle en `notebooks/ejecutados/02e_verificador_cisutac_ejecutado_holes.ipynb` y `reports/cisutac/verificador/holes/`.
+
+### E7 — Alerta por imagen (agregado el 4/12/2026, antes de calcularlo)
+
+Análisis adicional, sin reentrenar ni volver a inferir. Pregunta: si el sistema sólo dijera «posible defecto: revisar imagen», ¿en cuántas fotos con defecto avisaría y en cuántas lo haría por el defecto correcto? No se afirma que clasifique el estado de prendas usadas ni que sea un producto listo para usar. Código en `scripts/alerta_por_imagen.py`; resultados en `reports/cisutac/alerta_por_imagen/`.
+
+- **Regla de alerta:** una imagen recibe alerta si alguna de sus predicciones tiene confianza ≥ τ. Sólo usa la salida del modelo; sirve para una foto nueva sin anotaciones.
+- **Umbral τ:** el `umbral_confianza` que cada corrida ya eligió en valid en el E1 (F1 máximo por caja a IoU 0,5). No se elige un umbral nuevo. Motivo: en CISUTAC todas las imágenes tienen defectos, así que un criterio por imagen elegido en valid llevaría τ a 0 (alertar siempre). La curva de alertas en función de τ se muestra sólo en valid y sólo como descripción.
+- **Defecto encontrado:** la imagen tiene alerta y al menos una predicción con confianza ≥ τ tiene IoU ≥ 0,1 con alguna caja anotada. IoU 0,1 es el criterio de «toca el defecto» del análisis de errores (issue #5) y del E5: tolera cajas corridas en defectos de pocos píxeles, pero una caja mucho más grande que el defecto no llega a 0,1. Se reporta también IoU ≥ 0,5 como referencia.
+- **Medida principal:** proporción de imágenes con defecto en las que se encontró al menos uno, con IC 95 % por bootstrap de imágenes (1.000 remuestreos, semilla 0). Las anotaciones sólo se usan para evaluar.
+- **Ruido de la alerta:** como CISUTAC no tiene imágenes sanas, no se puede medir la tasa de alertas erróneas. En su lugar se informa, por imagen, cuántas predicciones ≥ τ no tocan ningún defecto (IoU < 0,1 con todas las cajas).
+- **Tamaño:** se agrupa cada imagen por el lado equivalente √(área) de su defecto más grande: < 16 px, 16–32 px y > 32 px (grupos de la sección 4).
+- **Modelos:** las corridas del bloque A con predicciones guardadas en `reports/cisutac/predicciones_bloque_a/` (YOLO11n): A3 elegida en valid (Holes tiles640 neg1, Spots tiles640 neg0) y A0 (foto completa a 640) como referencia. Holes queda sólo en valid porque no hay predicciones de test guardadas (issue #7). En Spots, el test ya se abrió en el E1; la regla queda fijada acá antes de contar alertas sobre él.
+- **FabriD:** misma regla con los puntajes por imagen de YOLO11n-seg y PatchCore del 04b y sus umbrales de valid; imágenes sanas de test con alerta, y defecto encontrado si la máscara predicha tiene IoU ≥ 0,1 con la anotada. Requiere exportar esos puntajes y máscaras desde Kaggle; no están en el repo.
+- **Prenda extendida y fondo simple:** no se evalúa dentro de CISUTAC. Todas sus fotos tienen el fondo difuminado artificialmente (`nobg` en el nombre) y la prenda colgada en una percha, así que no hay variación que comparar, y separar fotos a mano crearía etiquetas nuevas, fuera del alcance del TP. Se muestran sólo ejemplos cualitativos de aciertos y fallos en valid.
 
 ## 3. Comparación principal de resolución
 
