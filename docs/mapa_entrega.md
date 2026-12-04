@@ -22,7 +22,7 @@
 | E4 | Transferencia FabriD → CISUTAC sin ajuste | `04_transferencia_fabrid_cisutac` (sólo en la rama `e4-transferencia`) | — | `reports/integracion/` (factibilidad) | *A confirmar* si sigue en el plan; no está integrado en `entrega` | — | |
 | E5 | PatchCore vs. YOLO por tiles en CISUTAC (propuesta del tutor) | `06_patchcore_cisutac` | `06_ejecutado_patchcore_spots`, `06_ejecutado_patchcore_holes` | `reports/cisutac/patchcore_vs_yolo/` | Spots: terminado, valid y test. Holes: sólo valid (test espera al issue #7) | Negativo para PatchCore. Spots test, AUROC por tile: PatchCore 0,490; YOLO A3 0,752 | |
 | E6 | Verificador de segunda etapa sobre la A3 | `02e_verificador_cisutac` | `02e_verificador_cisutac_ejecutado_holes` | `reports/cisutac/verificador/` | Terminado en Holes, sólo valid; no cumple el criterio; Spots no se corre | 0,226 → 0,241 de mAP@0.5, diferencia +0,015 (IC −0,033 a +0,067) | |
-| Nuevo | Alerta «posible defecto: revisar imagen» por imagen | — | — | — | Por hacer (análisis adicional, sin reentrenar) | — | |
+| E7 | Alerta «posible defecto: revisar imagen» por imagen | `scripts/alerta_por_imagen.py` | — | `reports/cisutac/alerta_por_imagen/` | CISUTAC hecho (Holes valid, Spots valid y test, YOLO11n); FabriD pendiente de exportar puntajes del 04b | Alerta sobre el defecto: Holes valid 47 %, Spots test 55 % con la A3; 28 % y 18 % con la A0 | |
 
 ## 2. Cosas abiertas que afectan la entrega
 
@@ -41,6 +41,8 @@
 - Lo que no entre en el informe puede ir a un anexo; el tag `antes-de-ordenar` guarda el estado previo.
 
 ## 4. Material para el informe y el póster
+
+- `reports/resultados_preliminares.md`: resultados preliminares para el tutor, con la estructura del informe.
 
 - `reports/cisutac/borrador_informe_cisutac.md`: borrador de la sección de datos y resultados de CISUTAC.
 - `docs/guia_conceptual.md`: explicaciones de YOLO, tiles, métricas, anomalías y preguntas probables del oral.
