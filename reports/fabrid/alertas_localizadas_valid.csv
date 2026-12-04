@@ -1,0 +1,11 @@
+metodo,corte,umbral,normales,sanas_alertadas,defectuosas,defectuosas_con_alguna_marca,localizadas_iou_025,localizadas_iou_010
+YOLO11n_seg,Dice previo,0.16507037775591019,93,10,282,246,198,227
+YOLO11n_seg,hasta 0% sanas,0.6266409158706665,93,0,282,67,62,64
+YOLO11n_seg,hasta 5% sanas,0.3019629716873169,93,4,282,179,153,164
+YOLO11n_seg,hasta 10% sanas,0.19231513142585754,93,9,282,235,190,213
+YOLO11n_seg,hasta 20% sanas,0.08571086823940277,93,18,282,267,212,243
+PatchCore,Dice previo,2.6693658772855997,93,64,282,245,43,96
+PatchCore,hasta 0% sanas,3.884401321411133,93,0,282,1,0,0
+PatchCore,hasta 5% sanas,3.4382073879241943,93,4,282,23,1,1
+PatchCore,hasta 10% sanas,3.1769649982452393,93,9,282,64,9,14
+PatchCore,hasta 20% sanas,3.0766100883483887,93,18,282,91,19,27
