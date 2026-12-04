@@ -11,9 +11,9 @@
 | EDA | Qué datos hay y qué riesgos tienen | `01_eda_datasets_rewear_ai` | — (el propio 01) | `reports/eda_*`, `reports/dataset_audit.md`, `reports/*/eda_*.md` | Terminado | Defectos de mediana 25 px (agujeros) y 18 px (manchas) en la foto original; a 640 px quedan en 4,2 y 3,0 px | |
 | E1 | ¿Foto reducida, más resolución o tiles? (CISUTAC, YOLO) | `02_baseline_supervisado_cisutac` | `02_ejecutado_holes`, `02_ejecutado_spots` | `reports/cisutac/predicciones_bloque_a/` | Terminado con YOLO11n; elige A3 (tiles 640) en valid | Holes A3 valid 0,131 de mAP@0.5 (YOLO11n) | |
 | E1 · 02b | ¿La A3 mejora con más épocas? (Holes) | `02b_a3_presupuesto_extendido_holes` | `02b_ejecutado_a3_extendida_holes` | Sólo en el notebook ejecutado | Terminado, sólo valid | No: 0,107 con hasta 100 épocas contra 0,131 con 26 | |
-| E1 · 02c | ¿La ventaja de A3 se sostiene con 3 semillas? (YOLO26n) | `02c_semillas_cisutac` | `02c_semillas_cisutac_ejecutado_holes`, `..._spots` | `reports/cisutac/semillas/` | Terminado, **valid y test**. Las conclusiones del notebook están sin escribir | A3 gana en las 3 semillas. Test, media ± desvío: Holes A3 0,135 ± 0,016 (A1 0,083; A0 0,043); Spots A3 0,109 ± 0,002 (A1 0,060; A0 0,027) | |
+| E1 · 02c | ¿La ventaja de A3 se sostiene con 3 semillas? (YOLO26n) | `02c_semillas_cisutac` | `02c_semillas_cisutac_ejecutado_holes`, `..._spots` | `reports/cisutac/semillas/` | Terminado, **valid y test** | A3 gana en las 3 semillas. Test, media ± desvío: Holes A3 0,135 ± 0,016 (A1 0,083; A0 0,043); Spots A3 0,109 ± 0,002 (A1 0,060; A0 0,027) | |
 | Errores | ¿Por qué el mAP de la A3 es bajo? (issue #5) | — (scripts) | — | `reports/cisutac/errores/` | Terminado, sólo valid | El modelo ve el 87 % de los agujeros entre sus 100 candidatas; el problema son las alucinaciones y las cajas mal encuadradas | |
-| E1 · 02d | ¿Negativos difíciles (por tile) mejoran la A3? (Holes) | `02d_mejora_a3_cisutac` | `02d_mejora_a3_cisutac_ejecutado_holes` | Sólo en el notebook ejecutado | Terminado, sólo valid. Conclusiones sin escribir | No: A3 0,226; 100 % difíciles 0,134; 50 % difíciles 0,163 | |
+| E1 · 02d | ¿Negativos difíciles (por tile) mejoran la A3? (Holes) | `02d_mejora_a3_cisutac` | `02d_mejora_a3_cisutac_ejecutado_holes` | Sólo en el notebook ejecutado | Terminado, sólo valid | No: A3 0,226; 100 % difíciles 0,134; 50 % difíciles 0,163 | |
 | E1 · 02f | ¿Negativos difíciles desde falsas alarmas por foto? (Holes) | `02f_mineria_falsas_alarmas_holes` | **Falta** | — | Pendiente: requiere revisión manual de candidatos en Kaggle | — | |
 | Checkpoint | Elegir checkpoint por mAP por foto en valid | `scripts/select_checkpoint.py` (sólo en la rama `seleccion-checkpoint`) | — | — | *A confirmar* si sigue en uso; el 02d lo menciona como paso siguiente | — | |
 | E2 | Anomalías en RAW-FABRID (clásico, PaDiM, PatchCore) | `03_anomalias_raw_fabrid` | `03_anomalias_raw_fabrid_resultados` | `reports/raw_fabrid/` | Terminado, valid y test | AUROC por patch en test: PatchCore 0,902; PaDiM 0,864; clásico 0,596 | |
@@ -28,7 +28,6 @@
 
 - **Issue #7 (YOLO final de Holes):** define checkpoint, YOLO11n o YOLO26n y umbral. Bloquea el test de E5 Holes. Hay que decidir si se cierra antes de la entrega o si E5 Holes queda sólo en valid.
 - **YOLO11n vs. YOLO26n:** el 02 eligió las variantes con YOLO11n; 02c, 02d, 02e y 02f usan YOLO26n. El informe tiene que decir qué número sale de qué modelo.
-- **Conclusiones sin escribir** en los notebooks ejecutados 02c y 02d.
 - **Tabla comparativa** (`reports/tabla_comparativa.md`): es del 26/11; hay que regenerarla con `scripts/generate_comparison_table.py` para incluir semillas, E5 y E6.
 - **Faltantes del bloque A:** las predicciones de la 02b no están en `reports/cisutac/predicciones_bloque_a/` (lo indica su README).
 - **Ramas sin integrar:** `seleccion-checkpoint` y `e4-transferencia` (consultar a sus autoras). `Beresten` no se usa.
