@@ -105,10 +105,12 @@ def classify_tiles(gt, tile, overlap, min_visible=0.5):
 
 
 def build_tile_dataset(dataset, tile=640, overlap=0.2, neg_per_pos=1.0, seed=0, min_visible=0.5,
-                       max_images=None, hard_scores=None, hard_fraction=0.0):
+                       max_images=None, hard_scores=None, hard_fraction=0.0, train_files=None, train_tag=""):
     """Arma (o reutiliza) un dataset de tiles para Ultralytics y devuelve (data.yaml, estadísticas).
 
     - Train y valid salen de los mismos splits que la foto completa (valid sólo se usa para elegir la época).
+    - `train_files` (opcional): sólo esas fotos de train (`file_name`), por ejemplo una mitad para predecir
+      sobre la otra sin haberla visto (verificador, notebook 02e). `train_tag` se agrega al nombre de la lista.
     - `neg_per_pos`: tiles sin defectos por cada tile con defectos (None = todos). Se muestrean con `seed`.
     - `hard_scores` y `hard_fraction` (negativos difíciles, sólo en train): de los tiles sin defecto que se
       usan, la fracción `hard_fraction` son los de mayor puntaje en `hard_scores` (ver `score_negative_tiles`)
@@ -122,10 +124,13 @@ def build_tile_dataset(dataset, tile=640, overlap=0.2, neg_per_pos=1.0, seed=0, 
     tag = f"neg{'todos' if neg_per_pos is None else f'{neg_per_pos:g}'}_s{seed}"
     if hard_scores is not None and hard_fraction > 0:
         tag += f"_dificiles{hard_fraction:g}"
+    tag += train_tag
     stats = {}
     lists = {}
     for split in ("train", "valid"):
         gt = load_ground_truth(dataset, split)
+        if split == "train" and train_files is not None:
+            gt = {**gt, "images": [im for im in gt["images"] if im["file_name"] in set(train_files)]}
         if max_images:
             gt = {**gt, "images": gt["images"][:max_images]}
         positives, negatives, discarded = classify_tiles(gt, tile, overlap, min_visible)

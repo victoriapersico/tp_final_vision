@@ -11,8 +11,10 @@ Corren en este orden de prioridad. Kaggle permite **2 sesiones con GPU a la vez*
 | 1 | `kaggle_semillas_holes.ipynb` | `notebooks/02c_semillas_cisutac.ipynb` con Holes | A0, A1 (1280) y A3 con semillas 0, 1 y 2, en valid y **test** (incluye el test de Holes que faltaba) | ~1–1,5 h |
 | 2 | `kaggle_semillas_spots.ipynb` | lo mismo con Spots | ídem | ~1–1,5 h |
 | 3 | `kaggle_mejora_a3_holes.ipynb` | `notebooks/02d_mejora_a3_cisutac.ipynb` con Holes | A3 con negativos sorteados vs. negativos difíciles (100 % y 50 %), sólo valid | < 1 h |
+| 4 | `kaggle_verificador_holes.ipynb` | `notebooks/02e_verificador_cisutac.ipynb` con Holes | Verificador de segunda etapa sobre la A3 (E6): dos A3 por pliegue, verificador y ablaciones, sólo valid | ~1–1,5 h |
+| 5 | `kaggle_verificador_spots.ipynb` | lo mismo con Spots | ídem | ~1–1,5 h |
 
-Los tres ya tienen `MODO_PRUEBA = False` y `RAMA = "sofi"`: no hay que tocar nada.
+Todos ya tienen `MODO_PRUEBA = False` y `RAMA = "sofi"`: no hay que tocar nada.
 
 ## Cómo lanzarlos
 
@@ -30,7 +32,9 @@ Los tres ya tienen `MODO_PRUEBA = False` y `RAMA = "sofi"`: no hay que tocar nad
 import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/sofi/kaggle/kaggle_semillas_holes.py').read().decode())
 ```
 
-(cambiar `kaggle_semillas_holes.py` por `kaggle_semillas_spots.py` o `kaggle_mejora_a3_holes.py`). Después seguir desde el paso 3.
+(cambiar `kaggle_semillas_holes.py` por `kaggle_semillas_spots.py`, `kaggle_mejora_a3_holes.py` o `kaggle_verificador_<dataset>.py`). Después seguir desde el paso 3.
+
+**Opcional, verificador sin reentrenar la A3:** si se agrega con *Add Input* el Output del 02 (`results_bloque_a_<dataset>.zip`), del 02c (`results_semillas_<dataset>.zip`, su semilla 0 es la misma A3) o del 02d (`results_mejora_a3_holes.zip`), el 02e reutiliza la A3 de referencia y sólo entrena las dos A3 por pliegue.
 
 **Opcional, semilla 0 sin reentrenar:** si alguien tiene el Output de la corrida YOLO26 del notebook 02 (la de Pepo, `results_bloque_a_<dataset>.zip`), agregarlo con *Add Input* antes de lanzar 1 y 2. La semilla 0 reutiliza esos pesos; si no está, se reentrena con la misma semilla.
 

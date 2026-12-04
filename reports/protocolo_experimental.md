@@ -18,6 +18,18 @@
 | E2 | Anomalías, RAW-FABRID | 14.196 patches `train/good` | 4.969 `test/good` + 687 `test/defect` | Puntaje por patch y mapa por píxel | AUROC patch, AUROC píxel y AUPRO |
 | E3 | Segmentación vs. anomalías, FabriD | Split agrupado; sólo 607 normales concordantes para PatchCore | Test común: 85 normales + 278 defectuosas | Puntaje por imagen y mapa binario por píxel | AUROC imagen/píxel, AUPRO, IoU y Dice binarios; métricas por clase sólo para el segmentador |
 | E4 | Transferencia a prendas, sin ajuste | Modelo industrial ya entrenado | Test congelado de CISUTAC | Salida convertida a cajas si corresponde | Mismas métricas de detección antes y después del cambio de dominio |
+| E6 | Verificador de segunda etapa sobre la A3, CISUTAC Holes y Spots | Candidatas de train fuera de pliegue (2 pliegues por fecha) | valid para el criterio; test una vez, junto con el issue #7 | Cajas por captura y por defecto (las de la A3, repuntuadas) | Diferencia pareada de mAP@0.5 contra la A3; AP_small, recall por tamaño y Δ mAP por tipo de error |
+
+### E6 — Verificador de segunda etapa (agregado el 3/12/2026, antes de correrlo)
+
+Motivación: el diagnóstico del issue #5 mostró que la A3 ve casi todos los agujeros entre sus candidatas, pero su confianza no separa aciertos de alucinaciones ni de cajas mal encuadradas. Código en `src/verificador.py` y `notebooks/02e_verificador_cisutac.ipynb`.
+
+- **Primera etapa:** la A3 (YOLO26n, tiles de 640, 20 % de solapamiento; neg 1 en Holes, neg 0 en Spots). Se repuntúan sus 100 candidatas más confiables por foto, las mismas que cuenta el mAP.
+- **Segunda etapa:** ResNet18 de ImageNet con un 4.º canal que marca la caja. Ve un recorte de la original de 3 veces el lado de la caja (mínimo 16 px), llevado a 128 px, y estima el IoU de la caja con el defecto más cercano.
+- **Datos del verificador:** train se parte en 2 pliegues sin cortar fechas; una A3 por pliegue propone sobre el otro. La época se elige con el 15 % de las fotos de train que quedan afuera. Valid no se usa para entrenarlo.
+- **Puntaje:** `conf^0,5 · p^0,5` (α = 0,5, fijado antes de correr). Las cajas no cambian. El umbral de confianza se elige en valid con máximo F1, como en el E1.
+- **Ablaciones (sólo explican, no eligen):** α = 1, recorte ×1,25 (sin contexto) y objetivo binario (IoU ≥ 0,5).
+- **Criterio:** la variante principal mejora si el IC 95 % de la diferencia pareada de mAP@0.5 por foto en valid (1.000 remuestreos de fotos) queda entero sobre 0. Si se cumple, se congela y se evalúa en test una sola vez, junto con el YOLO final del issue #7. Si no, se informa como resultado negativo.
 
 Los manifiestos son `reports/cisutac/cis5_split_propuesto.csv` y `reports/fabrid/fab4_split_agrupado.csv`. Los originales y sus particiones oficiales no se modifican.
 
