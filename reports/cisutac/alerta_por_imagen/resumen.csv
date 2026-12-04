@@ -1,0 +1,7 @@
+dataset,split,variante,corrida,umbral,imagenes,alerta,alerta_ic_inf,alerta_ic_sup,encontrado_iou01,encontrado_iou01_ic_inf,encontrado_iou01_ic_sup,encontrado_iou05,encontrado_iou05_ic_inf,encontrado_iou05_ic_sup,mediana_marcas_sobre_umbral,mediana_marcas_sin_defecto,imagenes_con_marcas_sin_defecto
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,43,0.651,0.512,0.791,0.465,0.326,0.605,0.349,0.209,0.488,1.0,0.0,0.326
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,43,0.512,0.372,0.651,0.279,0.163,0.395,0.14,0.047,0.256,1.0,0.0,0.302
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,59,0.864,0.763,0.932,0.441,0.322,0.576,0.339,0.22,0.458,3.0,2.0,0.814
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,59,0.39,0.271,0.525,0.085,0.017,0.169,0.051,0.0,0.119,0.0,0.0,0.373
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,66,0.909,0.833,0.97,0.545,0.424,0.667,0.455,0.333,0.576,4.0,2.0,0.848
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,66,0.545,0.424,0.667,0.182,0.091,0.273,0.045,0.0,0.106,1.0,0.0,0.439

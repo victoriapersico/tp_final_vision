@@ -1,0 +1,19 @@
+dataset,split,variante,corrida,umbral,grupo_tamano,imagenes,encontrado_iou01,ic_inf,ic_sup
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,< 16 px,4,0.75,0.25,1.0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,16–32 px,9,0.556,0.222,0.889
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,> 32 px,30,0.4,0.233,0.567
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,< 16 px,4,0.0,0.0,0.0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,16–32 px,9,0.222,0.0,0.444
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,> 32 px,30,0.333,0.167,0.5
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,< 16 px,7,0.0,0.0,0.0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,16–32 px,18,0.444,0.222,0.667
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,> 32 px,34,0.529,0.353,0.676
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,< 16 px,7,0.0,0.0,0.0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,16–32 px,18,0.0,0.0,0.0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,> 32 px,34,0.147,0.029,0.265
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,< 16 px,8,0.5,0.125,0.875
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,16–32 px,15,0.533,0.267,0.8
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,> 32 px,43,0.558,0.419,0.698
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,< 16 px,8,0.0,0.0,0.0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,16–32 px,15,0.133,0.0,0.333
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,> 32 px,43,0.233,0.116,0.349

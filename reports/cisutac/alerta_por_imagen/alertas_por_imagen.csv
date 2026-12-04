@@ -1,0 +1,337 @@
+dataset,split,variante,corrida,umbral,image_id,archivo,defectos,lado_max_px,grupo_tamano,conf_max,alerta,encontrado_iou01,encontrado_iou05,marcas_sobre_umbral,marcas_sin_defecto
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,1,train/images/20260225_155245_872f4696_front_nobg_png.rf.05955997f4ee03c02c977ffd86c0fd8f.jpg,2,59.3,> 32 px,0.2971,1,1,1,3,1
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,2,train/images/20260225_155503_11001e9d_front_nobg_png.rf.3be43de1f8830c52f2fa31f7a0440451.jpg,1,27.9,16–32 px,0.4806,1,1,1,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,3,train/images/20260304_105259_44bbbfc4_front_nobg_png.rf.75a1c819052e0c8e98e114913fd091b7.jpg,1,29.6,16–32 px,0.1117,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,4,train/images/20260304_131441_389fdf78_front_nobg_png.rf.3e3e21a1e002fcaa9dc81cac97a4f171.jpg,1,9.5,< 16 px,0.114,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,5,train/images/20260304_131725_799e834f_front_nobg_png.rf.c262b42d738628722464db832507797f.jpg,1,9.1,< 16 px,0.4126,1,1,0,2,1
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,6,train/images/20260304_131907_e25b5e2b_front_nobg_png.rf.a2d0e0df66d8989ea2ee173c76526ea3.jpg,1,14.5,< 16 px,0.336,1,1,1,2,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,7,train/images/20260304_132105_41626fd4_front_nobg_png.rf.d13362cfc9be5a0cbb98eff0e83a0466.jpg,1,46.2,> 32 px,0.1778,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,8,train/images/20260304_132217_d96bf8a6_front_nobg_png.rf.5a72dbfc73b88a6d76d1a0958e8bf8a3.jpg,3,19.8,16–32 px,0.4896,1,1,0,2,1
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,9,train/images/20260304_132352_26ba99d3_front_nobg_png.rf.5795eb0a57f0f81184b264a87bd47e70.jpg,1,33.5,> 32 px,0.0735,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,10,valid/images/20260304_132531_b2b5ea30_front_nobg_png.rf.9469b19a8ece685aba8c13e7c315480e.jpg,1,50.3,> 32 px,0.3175,1,0,0,5,5
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,11,train/images/20260304_132743_d2a75020_front_nobg_png.rf.1c6cb18389bb8b243b4b5544ef8c9527.jpg,1,35.5,> 32 px,0.1029,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,12,train/images/20260304_132854_22076d59_front_nobg_png.rf.59bf04e7c79db42bf4389532053a99c8.jpg,1,12.5,< 16 px,0.2416,1,1,0,2,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,13,train/images/20260304_133027_833f13c7_front_nobg_png.rf.2d9d61961422c6c51f9652a64fc1e6cb.jpg,1,16.1,16–32 px,0.2121,1,1,1,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,14,train/images/20260304_133212_673abe47_front_nobg_png.rf.167a6a4ef5a26bea10c4e2748a053ac6.jpg,1,23.3,16–32 px,0.4749,1,1,1,4,2
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,15,train/images/20260304_133445_9c93d4b8_front_nobg_png.rf.74b7817aefad2da986a42a7379f27e2b.jpg,1,115.9,> 32 px,0.2527,1,1,0,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,16,train/images/20260304_133610_8caca3de_front_nobg_png.rf.eab6b2f0adc13eeff867f842796f19ad.jpg,2,34.3,> 32 px,0.3241,1,0,0,2,2
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,17,train/images/20260304_143816_ccbf098d_front_nobg_png.rf.666d3fffbf16798a927e4cbe3bb751c8.jpg,1,22.1,16–32 px,0.1088,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,18,train/images/20260330_073439_798c413a_front_nobg_png.rf.94f8f0b4e54ce4d825beb61d4df5ae18.jpg,1,126.2,> 32 px,0.2102,1,1,1,2,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,19,train/images/20260330_073913_8e1295db_front_nobg_png.rf.41954d44899549ec60038be54468089a.jpg,4,25.6,16–32 px,0.1718,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,20,train/images/20260330_074356_6e6cc9e0_front_nobg_png.rf.24828185b09bbee4dbdfc4530a104193.jpg,5,76.6,> 32 px,0.2006,1,1,1,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,21,train/images/20260330_074655_96243dd6_front_nobg_png.rf.6764efd6dfbb3fbc995d3be3119700bd.jpg,7,25.0,16–32 px,0.2573,1,1,1,4,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,22,train/images/20260330_074938_912443ef_front_nobg_png.rf.874b131bafe70b063770d4569a2e7712.jpg,1,63.5,> 32 px,0.2433,1,1,1,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,23,train/images/20260330_075322_fab53ac9_front_nobg_png.rf.c89f805fbab88b12ed0dbce2989a0f02.jpg,2,56.0,> 32 px,0.154,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,24,train/images/20260330_080838_1ccb302b_front_nobg_png.rf.c8a0fbf2f131009d8e78eef36a322782.jpg,1,86.6,> 32 px,0.0913,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,25,train/images/20260330_081121_605fd4df_front_nobg_png.rf.40aa1a82c747eae6771ba01684d71a28.jpg,1,77.4,> 32 px,0.2806,1,0,0,1,1
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,26,train/images/20260330_081408_a1a18948_front_nobg_png.rf.38134363044c8acd0deef6ff0ca42b21.jpg,1,165.9,> 32 px,0.1097,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,27,train/images/20260330_081620_59967af2_front_nobg_png.rf.0e73e73f9fc8b1d6304955fdb4a2cd17.jpg,2,122.1,> 32 px,0.1192,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,28,train/images/20260330_081946_ebb77896_front_nobg_png.rf.f2b54a4509400b408a98858879acd741.jpg,1,158.0,> 32 px,0.2058,1,0,0,2,2
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,29,train/images/20260330_082203_c0c8fbae_front_nobg_png.rf.e72573b5277b8dead93c9681e4e6b522.jpg,1,103.1,> 32 px,0.0514,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,30,train/images/20260330_083158_abefc262_front_nobg_png.rf.22f2673ff6069153f389f33474efa968.jpg,1,84.8,> 32 px,0.1344,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,31,train/images/20260330_083359_b5c1e86c_front_nobg_png.rf.0bbe481e47fad1a481934c64ecbdafdb.jpg,1,79.1,> 32 px,0.5306,1,1,1,2,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,32,train/images/20260330_083749_e69670ee_front_nobg_png.rf.370972d7a81b8544b7f38ba05c4ad3f8.jpg,1,65.2,> 32 px,0.1978,1,1,1,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,33,valid/images/20260330_084035_d4c00d5b_front_nobg_png.rf.057e9b1d278b9dede98e45c79990c334.jpg,3,33.1,> 32 px,0.3159,1,0,0,3,3
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,34,train/images/20260330_084334_eabb530d_front_nobg_png.rf.15b911e1aa6be63baf568f41110bb01b.jpg,2,35.3,> 32 px,0.3401,1,1,1,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,35,train/images/20260330_084532_3c275970_front_nobg_png.rf.e8632b4ae8961cdbd99e481d65c7083e.jpg,2,56.5,> 32 px,0.1965,1,1,1,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,36,train/images/20260330_085805_3f06e850_front_nobg_png.rf.630da50413db6fc5f56d702d7350155b.jpg,3,46.8,> 32 px,0.2149,1,1,1,4,1
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,37,train/images/20260330_090053_154c1a63_front_nobg_png.rf.cbbff7507a5a21afb0be30a70d62fa97.jpg,1,92.3,> 32 px,0.1112,0,0,0,0,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,38,train/images/20260330_093943_5eb9cbad_front_nobg_png.rf.4a8556f9d8f8f28071b7f1320e07566d.jpg,3,26.1,16–32 px,0.2118,1,0,0,1,1
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,39,train/images/20260330_094159_5ed0b89d_front_nobg_png.rf.08d77e426f5a8193a0b94854f09f6bd8.jpg,1,57.9,> 32 px,0.2031,1,0,0,3,3
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,40,train/images/20260330_094728_048a35cf_front_nobg_png.rf.b718eb0089984e6527b70fdb09d15149.jpg,1,37.4,> 32 px,0.1816,1,0,0,1,1
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,41,train/images/20260330_094938_e9e84bec_front_nobg_png.rf.3b9a3cb7c7111d5f4a25f50d79d533dd.jpg,1,57.1,> 32 px,0.3101,1,1,0,1,0
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,42,train/images/20260330_100322_ce6cbff2_front_nobg_png.rf.e73e5eb343f238adf71c481f017017a3.jpg,1,86.9,> 32 px,0.2295,1,1,1,4,2
+holes,valid,A3,holes_A3_tiles640_neg1__valid_tiles640_o20,0.18,43,train/images/20260330_100512_29f97029_front_nobg_png.rf.30b8e07adaab86dda03619d32f585176.jpg,2,166.8,> 32 px,0.0491,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,1,train/images/20260225_155245_872f4696_front_nobg_png.rf.05955997f4ee03c02c977ffd86c0fd8f.jpg,2,59.3,> 32 px,0.1579,1,0,0,1,1
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,2,train/images/20260225_155503_11001e9d_front_nobg_png.rf.3be43de1f8830c52f2fa31f7a0440451.jpg,1,27.9,16–32 px,0.0136,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,3,train/images/20260304_105259_44bbbfc4_front_nobg_png.rf.75a1c819052e0c8e98e114913fd091b7.jpg,1,29.6,16–32 px,0.0138,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,4,train/images/20260304_131441_389fdf78_front_nobg_png.rf.3e3e21a1e002fcaa9dc81cac97a4f171.jpg,1,9.5,< 16 px,0.0047,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,5,train/images/20260304_131725_799e834f_front_nobg_png.rf.c262b42d738628722464db832507797f.jpg,1,9.1,< 16 px,0.0389,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,6,train/images/20260304_131907_e25b5e2b_front_nobg_png.rf.a2d0e0df66d8989ea2ee173c76526ea3.jpg,1,14.5,< 16 px,0.0408,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,7,train/images/20260304_132105_41626fd4_front_nobg_png.rf.d13362cfc9be5a0cbb98eff0e83a0466.jpg,1,46.2,> 32 px,0.0989,1,0,0,2,2
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,8,train/images/20260304_132217_d96bf8a6_front_nobg_png.rf.5a72dbfc73b88a6d76d1a0958e8bf8a3.jpg,3,19.8,16–32 px,0.1742,1,1,0,2,1
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,9,train/images/20260304_132352_26ba99d3_front_nobg_png.rf.5795eb0a57f0f81184b264a87bd47e70.jpg,1,33.5,> 32 px,0.0048,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,10,valid/images/20260304_132531_b2b5ea30_front_nobg_png.rf.9469b19a8ece685aba8c13e7c315480e.jpg,1,50.3,> 32 px,0.0236,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,11,train/images/20260304_132743_d2a75020_front_nobg_png.rf.1c6cb18389bb8b243b4b5544ef8c9527.jpg,1,35.5,> 32 px,0.0029,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,12,train/images/20260304_132854_22076d59_front_nobg_png.rf.59bf04e7c79db42bf4389532053a99c8.jpg,1,12.5,< 16 px,0.0391,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,13,train/images/20260304_133027_833f13c7_front_nobg_png.rf.2d9d61961422c6c51f9652a64fc1e6cb.jpg,1,16.1,16–32 px,0.0361,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,14,train/images/20260304_133212_673abe47_front_nobg_png.rf.167a6a4ef5a26bea10c4e2748a053ac6.jpg,1,23.3,16–32 px,0.0452,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,15,train/images/20260304_133445_9c93d4b8_front_nobg_png.rf.74b7817aefad2da986a42a7379f27e2b.jpg,1,115.9,> 32 px,0.0753,1,0,0,2,2
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,16,train/images/20260304_133610_8caca3de_front_nobg_png.rf.eab6b2f0adc13eeff867f842796f19ad.jpg,2,34.3,> 32 px,0.2101,1,1,0,1,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,17,train/images/20260304_143816_ccbf098d_front_nobg_png.rf.666d3fffbf16798a927e4cbe3bb751c8.jpg,1,22.1,16–32 px,0.0376,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,18,train/images/20260330_073439_798c413a_front_nobg_png.rf.94f8f0b4e54ce4d825beb61d4df5ae18.jpg,1,126.2,> 32 px,0.1371,1,1,0,2,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,19,train/images/20260330_073913_8e1295db_front_nobg_png.rf.41954d44899549ec60038be54468089a.jpg,4,25.6,16–32 px,0.0254,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,20,train/images/20260330_074356_6e6cc9e0_front_nobg_png.rf.24828185b09bbee4dbdfc4530a104193.jpg,5,76.6,> 32 px,0.1472,1,1,0,1,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,21,train/images/20260330_074655_96243dd6_front_nobg_png.rf.6764efd6dfbb3fbc995d3be3119700bd.jpg,7,25.0,16–32 px,0.1414,1,1,0,2,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,22,train/images/20260330_074938_912443ef_front_nobg_png.rf.874b131bafe70b063770d4569a2e7712.jpg,1,63.5,> 32 px,0.1004,1,1,1,1,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,23,train/images/20260330_075322_fab53ac9_front_nobg_png.rf.c89f805fbab88b12ed0dbce2989a0f02.jpg,2,56.0,> 32 px,0.0515,1,0,0,1,1
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,24,train/images/20260330_080838_1ccb302b_front_nobg_png.rf.c8a0fbf2f131009d8e78eef36a322782.jpg,1,86.6,> 32 px,0.0146,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,25,train/images/20260330_081121_605fd4df_front_nobg_png.rf.40aa1a82c747eae6771ba01684d71a28.jpg,1,77.4,> 32 px,0.2603,1,1,1,3,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,26,train/images/20260330_081408_a1a18948_front_nobg_png.rf.38134363044c8acd0deef6ff0ca42b21.jpg,1,165.9,> 32 px,0.0306,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,27,train/images/20260330_081620_59967af2_front_nobg_png.rf.0e73e73f9fc8b1d6304955fdb4a2cd17.jpg,2,122.1,> 32 px,0.0539,1,0,0,1,1
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,28,train/images/20260330_081946_ebb77896_front_nobg_png.rf.f2b54a4509400b408a98858879acd741.jpg,1,158.0,> 32 px,0.0428,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,29,train/images/20260330_082203_c0c8fbae_front_nobg_png.rf.e72573b5277b8dead93c9681e4e6b522.jpg,1,103.1,> 32 px,0.1122,1,0,0,2,2
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,30,train/images/20260330_083158_abefc262_front_nobg_png.rf.22f2673ff6069153f389f33474efa968.jpg,1,84.8,> 32 px,0.0831,1,0,0,2,2
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,31,train/images/20260330_083359_b5c1e86c_front_nobg_png.rf.0bbe481e47fad1a481934c64ecbdafdb.jpg,1,79.1,> 32 px,0.3052,1,1,1,2,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,32,train/images/20260330_083749_e69670ee_front_nobg_png.rf.370972d7a81b8544b7f38ba05c4ad3f8.jpg,1,65.2,> 32 px,0.0823,1,1,1,2,1
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,33,valid/images/20260330_084035_d4c00d5b_front_nobg_png.rf.057e9b1d278b9dede98e45c79990c334.jpg,3,33.1,> 32 px,0.0399,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,34,train/images/20260330_084334_eabb530d_front_nobg_png.rf.15b911e1aa6be63baf568f41110bb01b.jpg,2,35.3,> 32 px,0.1918,1,0,0,4,4
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,35,train/images/20260330_084532_3c275970_front_nobg_png.rf.e8632b4ae8961cdbd99e481d65c7083e.jpg,2,56.5,> 32 px,0.0233,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,36,train/images/20260330_085805_3f06e850_front_nobg_png.rf.630da50413db6fc5f56d702d7350155b.jpg,3,46.8,> 32 px,0.0567,1,1,1,1,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,37,train/images/20260330_090053_154c1a63_front_nobg_png.rf.cbbff7507a5a21afb0be30a70d62fa97.jpg,1,92.3,> 32 px,0.0268,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,38,train/images/20260330_093943_5eb9cbad_front_nobg_png.rf.4a8556f9d8f8f28071b7f1320e07566d.jpg,3,26.1,16–32 px,0.0542,1,0,0,1,1
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,39,train/images/20260330_094159_5ed0b89d_front_nobg_png.rf.08d77e426f5a8193a0b94854f09f6bd8.jpg,1,57.9,> 32 px,0.1799,1,1,0,8,7
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,40,train/images/20260330_094728_048a35cf_front_nobg_png.rf.b718eb0089984e6527b70fdb09d15149.jpg,1,37.4,> 32 px,0.0345,0,0,0,0,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,41,train/images/20260330_094938_e9e84bec_front_nobg_png.rf.3b9a3cb7c7111d5f4a25f50d79d533dd.jpg,1,57.1,> 32 px,0.0968,1,1,1,2,0
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,42,train/images/20260330_100322_ce6cbff2_front_nobg_png.rf.e73e5eb343f238adf71c481f017017a3.jpg,1,86.9,> 32 px,0.0797,1,0,0,2,2
+holes,valid,A0,holes_A0_completa640__valid_completa640,0.05,43,train/images/20260330_100512_29f97029_front_nobg_png.rf.30b8e07adaab86dda03619d32f585176.jpg,2,166.8,> 32 px,0.0457,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,1,train/images/20250707_094410_67946a1b_back_nobg_png.rf.70650b28af103fa97905e9a78f772d3c.jpg,2,16.1,16–32 px,0.1106,1,0,0,1,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,2,train/images/20250707_111255_95e0a962_back_nobg_png.rf.e23d016709c6301d96b360f331bfc7ad.jpg,3,70.9,> 32 px,0.1398,1,1,1,2,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,3,train/images/20260218_102423_0dbca48c_front_nobg_png.rf.8c58ac15a0114a9a6b99a555edb902c9.jpg,1,12.1,< 16 px,0.2883,1,0,0,4,4
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,4,train/images/20260218_103730_d1b4c5d2_front_nobg_png.rf.d4c03eba5c8c22792718d0d34c7ccdb0.jpg,1,149.1,> 32 px,0.1673,1,1,1,5,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,5,train/images/20260218_103939_3a73ce0c_front_nobg_png.rf.7978a2a6b43b038bce2045e08d21f2f7.jpg,18,127.4,> 32 px,0.3161,1,1,1,13,5
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,6,train/images/20260218_104041_8e94e4c6_front_nobg_png.rf.2110a6b6cc2cf22c157d37ce53b8b1ff.jpg,18,18.5,16–32 px,0.2428,1,1,1,5,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,7,train/images/20260218_104732_256973a4_front_nobg_png.rf.78cfbcbb55c2b154583301c70f54f717.jpg,5,116.2,> 32 px,0.0579,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,8,train/images/20260218_104835_894f5485_front_nobg_png.rf.14d2f9919096a2cfd1d4c1852284d896.jpg,23,27.9,16–32 px,0.3134,1,1,1,7,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,9,train/images/20260218_104944_e98d976c_front_nobg_png.rf.312f49ed6049d7efccb56a712b4d8cd7.jpg,4,51.7,> 32 px,0.16,1,0,0,1,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,10,train/images/20260218_105126_06b6a93b_front_nobg_png.rf.aa149cf1863b6d70eb67d2de0ae8eaa6.jpg,1,21.6,16–32 px,0.0865,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,11,train/images/20260218_105202_50cf9d9c_front_nobg_png.rf.05256b63b2429bfbbc61e39d85414e95.jpg,6,168.8,> 32 px,0.1839,1,1,0,2,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,12,valid/images/20260218_112127_bfba047d_front_nobg_png.rf.099c5e7fef82cc5d25a5ddeac8389d6f.jpg,1,38.0,> 32 px,0.0793,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,13,train/images/20260218_112226_3c5452e4_front_nobg_png.rf.4ad8a00a7f6c4dda69901a6bb5396e9b.jpg,1,23.4,16–32 px,0.1219,1,0,0,1,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,14,train/images/20260218_112627_fb6b83dc_front_nobg_png.rf.ea64c081bf9bf68eb9ed157b63adc557.jpg,1,12.6,< 16 px,0.1461,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,15,train/images/20260218_112732_99018a49_front_nobg_png.rf.cd94a437a26356ebe596d1528fcb88ee.jpg,5,10.8,< 16 px,0.2256,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,16,train/images/20260218_112828_95dcc980_front_nobg_png.rf.2764a88764927e966e74d51d427b0162.jpg,1,5.8,< 16 px,0.1291,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,17,train/images/20260218_112947_d6ab90f5_front_nobg_png.rf.6e18a8563afde56c40951e3cd43a1d71.jpg,4,73.9,> 32 px,0.0594,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,18,train/images/20260218_113143_40bbd8c3_front_nobg_png.rf.e178e0bedb43960c1374a14734a58d9a.jpg,1,8.7,< 16 px,0.1824,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,19,valid/images/20260218_113253_ddcee7bd_front_nobg_png.rf.249a14253f5c409bcf465e731a433bf3.jpg,2,11.0,< 16 px,0.1664,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,20,train/images/20260218_113430_65e7b876_front_nobg_png.rf.878a8ab35115528fb449b0e50cdcb480.jpg,1,95.9,> 32 px,0.2071,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,21,train/images/20260218_120753_1b2c2cbb_front_nobg_png.rf.f0864c0b6ac02c7a331f07dd87b20a0d.jpg,1,19.8,16–32 px,0.088,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,22,train/images/20260218_121038_73c70413_front_nobg_png.rf.d89219f32c615f711d486a83f1d7b46e.jpg,5,61.0,> 32 px,0.3012,1,1,1,12,11
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,23,train/images/20260218_121357_2d924420_front_nobg_png.rf.bb19877cf67b259f2f99504c27b34cee.jpg,5,24.9,16–32 px,0.1609,1,0,0,3,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,24,valid/images/20260218_121551_8eeaed7e_front_nobg_png.rf.fafcbf1af3ffdb810a4ad681fd6731f1.jpg,18,24.3,16–32 px,0.1959,1,1,1,10,5
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,25,train/images/20260218_121734_f645be23_front_nobg_png.rf.1f51422c7b8314cb17fd6f66f251980c.jpg,7,23.5,16–32 px,0.3147,1,1,1,7,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,26,train/images/20260218_124540_2ce7ed90_front_nobg_png.rf.1984ed04e2249cc600b0607099bb69a6.jpg,3,40.5,> 32 px,0.3952,1,1,1,6,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,27,train/images/20260218_124714_41514704_front_nobg_png.rf.f646b476f59aa9c2ae6ffc7156426201.jpg,8,77.7,> 32 px,0.2239,1,1,1,7,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,28,train/images/20260218_124903_fdd92280_front_nobg_png.rf.bb8a3632e2a5925a8045263caaaa218c.jpg,6,24.4,16–32 px,0.2592,1,1,1,4,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,29,valid/images/20260218_125042_bc04c938_front_nobg_png.rf.ae463c358e0fcdb4b766cca7e4942b1b.jpg,5,22.5,16–32 px,0.474,1,1,1,8,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,30,train/images/20260218_132034_3b807f1c_front_nobg_png.rf.74c86c1ed5c8dfd1693b6db5fbff74bd.jpg,3,46.8,> 32 px,0.4382,1,1,1,3,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,31,train/images/20260218_132311_5c7668fa_front_nobg_png.rf.7399b93e98a783e7b038076122e732d9.jpg,2,28.9,16–32 px,0.1118,1,0,0,3,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,32,train/images/20260218_132819_f308d381_front_nobg_png.rf.7d05901a6a5d4becb7b286addb8621aa.jpg,4,20.0,16–32 px,0.1953,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,33,train/images/20260218_132949_67cccb3b_front_nobg_png.rf.1f92377ae3783f8d371b8ddea11391d9.jpg,10,58.3,> 32 px,0.2892,1,1,1,8,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,34,train/images/20260218_134527_3948173e_front_nobg_png.rf.c448a0dab8ce1d732e6fc4dfe605d3a3.jpg,19,311.1,> 32 px,0.1679,1,0,0,4,4
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,35,train/images/20260218_134746_1af9d240_front_nobg_png.rf.8bd77963bbddddb31510968d10c2b674.jpg,12,104.8,> 32 px,0.1713,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,36,train/images/20260218_135009_0b4ff70e_front_nobg_png.rf.53f282d70b9928fd6613ca5066acfc23.jpg,2,7.6,< 16 px,0.1366,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,37,train/images/20260218_135251_870a979d_front_nobg_png.rf.070d7d2aebfe0bf6f4220527cc94f072.jpg,3,44.8,> 32 px,0.1659,1,1,1,7,6
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,38,train/images/20260218_135516_c62dbd99_front_nobg_png.rf.19024c3a15b6aadd2bc7c0790649622b.jpg,1,25.0,16–32 px,0.1793,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,39,train/images/20260218_135741_646f2a58_front_nobg_png.rf.482e7be8af06ae21e6227b87a3f412e3.jpg,1,45.1,> 32 px,0.3141,1,0,0,8,8
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,40,train/images/20260227_123841_d8b18ae5_front_nobg_png.rf.bb75af44b2cefdf35ea668b10fde4a17.jpg,2,23.1,16–32 px,0.2399,1,1,1,8,5
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,41,train/images/20260227_125739_389fb503_front_nobg_png.rf.9c5315e85d18916e33783be20a10e9aa.jpg,3,16.4,16–32 px,0.0832,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,42,train/images/20260227_125941_ea45a7ad_front_nobg_png.rf.033dfe8490d31f73b6cb2099af0cebff.jpg,2,160.3,> 32 px,0.0377,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,43,train/images/20260504_152047_5106411a_front_nobg_png.rf.b077b229f2ea6220c2873a8a36cf1b2a.jpg,1,30.7,16–32 px,0.3395,1,1,0,3,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,44,train/images/20260504_152503_1c1b2fbc_front_nobg_png.rf.325a07f6e07667681c2c5e5adb737d62.jpg,1,194.5,> 32 px,0.2357,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,45,train/images/20260504_153001_f3e13030_front_nobg_png.rf.3159072054f11200628b49acf175ee24.jpg,7,267.7,> 32 px,0.3746,1,1,1,30,27
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,46,train/images/20260504_153121_75c9d7b0_front_nobg_png.rf.0d0ad7a7551a7e5efa713ffe9ceaab15.jpg,3,188.8,> 32 px,0.3285,1,0,0,10,10
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,47,train/images/20260504_153301_df4ad0a9_front_nobg_png.rf.3f0a3d519b54107082301f68ff34d7fe.jpg,5,100.4,> 32 px,0.1167,1,0,0,1,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,48,train/images/20260504_153424_aecff39e_front_nobg_png.rf.15a7a00025f177b0442e00fcfc12e05c.jpg,4,312.1,> 32 px,0.1439,1,0,0,6,6
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,49,train/images/20260504_153615_4c7b38d7_front_nobg_png.rf.919d1eabe6a09546afc372341652307b.jpg,3,67.4,> 32 px,0.1133,1,1,0,2,1
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,50,train/images/20260504_153721_bfa1fe50_front_nobg_png.rf.842e419869e965f7ae33d8145ec39c6a.jpg,7,625.7,> 32 px,0.2389,1,1,1,15,13
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,51,train/images/20260504_154022_3fc0cb12_front_nobg_png.rf.f9dff30b8d4dc82a12091d0b074498f5.jpg,12,114.2,> 32 px,0.3376,1,1,1,8,5
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,52,train/images/20260504_154147_85e1d8ee_front_nobg_png.rf.c1612d0920a4445bd86a71abb30f3bb3.jpg,1,168.1,> 32 px,0.2003,1,1,0,6,5
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,53,train/images/20260504_154303_94b48f72_front_nobg_png.rf.86e28c22312b22041bfc6391af71866a.jpg,1,31.0,16–32 px,0.1113,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,54,train/images/20260504_154433_ac07f5e5_front_nobg_png.rf.493feccb8d563d6bebdcd85612261686.jpg,1,74.8,> 32 px,0.2367,1,1,1,6,4
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,55,train/images/20260504_154632_07997715_front_nobg_png.rf.d49524ae59b59aecd5980c0882586183.jpg,1,83.9,> 32 px,0.0279,0,0,0,0,0
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,56,train/images/20260504_154807_1a017957_front_nobg_png.rf.e1e4a6db8e13785f4a9ee7eb51f16d61.jpg,4,230.0,> 32 px,0.2099,1,1,0,4,3
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,57,train/images/20260504_154931_cd18fdb6_front_nobg_png.rf.f28027fe45795756dbec74c2ddf4006c.jpg,2,63.2,> 32 px,0.276,1,0,0,4,4
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,58,train/images/20260504_155124_aacf9509_front_nobg_png.rf.137abb8d034a1109fdbbf28e28f95e24.jpg,8,68.2,> 32 px,0.2236,1,0,0,2,2
+spots,valid,A3,spots_A3_tiles640_neg0__valid_tiles640_o20,0.09,59,train/images/20260504_155248_3e49575e_front_nobg_png.rf.6d19e26893d51cf03b15d38884c1ec23.jpg,2,73.0,> 32 px,0.4229,1,1,0,11,8
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,1,train/images/20250707_094410_67946a1b_back_nobg_png.rf.70650b28af103fa97905e9a78f772d3c.jpg,2,16.1,16–32 px,0.003,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,2,train/images/20250707_111255_95e0a962_back_nobg_png.rf.e23d016709c6301d96b360f331bfc7ad.jpg,3,70.9,> 32 px,0.0026,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,3,train/images/20260218_102423_0dbca48c_front_nobg_png.rf.8c58ac15a0114a9a6b99a555edb902c9.jpg,1,12.1,< 16 px,0.0382,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,4,train/images/20260218_103730_d1b4c5d2_front_nobg_png.rf.d4c03eba5c8c22792718d0d34c7ccdb0.jpg,1,149.1,> 32 px,0.0194,1,0,0,3,3
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,5,train/images/20260218_103939_3a73ce0c_front_nobg_png.rf.7978a2a6b43b038bce2045e08d21f2f7.jpg,18,127.4,> 32 px,0.0396,1,1,0,7,6
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,6,train/images/20260218_104041_8e94e4c6_front_nobg_png.rf.2110a6b6cc2cf22c157d37ce53b8b1ff.jpg,18,18.5,16–32 px,0.0258,1,0,0,7,7
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,7,train/images/20260218_104732_256973a4_front_nobg_png.rf.78cfbcbb55c2b154583301c70f54f717.jpg,5,116.2,> 32 px,0.0,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,8,train/images/20260218_104835_894f5485_front_nobg_png.rf.14d2f9919096a2cfd1d4c1852284d896.jpg,23,27.9,16–32 px,0.006,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,9,train/images/20260218_104944_e98d976c_front_nobg_png.rf.312f49ed6049d7efccb56a712b4d8cd7.jpg,4,51.7,> 32 px,0.0038,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,10,train/images/20260218_105126_06b6a93b_front_nobg_png.rf.aa149cf1863b6d70eb67d2de0ae8eaa6.jpg,1,21.6,16–32 px,0.0073,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,11,train/images/20260218_105202_50cf9d9c_front_nobg_png.rf.05256b63b2429bfbbc61e39d85414e95.jpg,6,168.8,> 32 px,0.0055,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,12,valid/images/20260218_112127_bfba047d_front_nobg_png.rf.099c5e7fef82cc5d25a5ddeac8389d6f.jpg,1,38.0,> 32 px,0.0027,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,13,train/images/20260218_112226_3c5452e4_front_nobg_png.rf.4ad8a00a7f6c4dda69901a6bb5396e9b.jpg,1,23.4,16–32 px,0.001,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,14,train/images/20260218_112627_fb6b83dc_front_nobg_png.rf.ea64c081bf9bf68eb9ed157b63adc557.jpg,1,12.6,< 16 px,0.0136,1,0,0,3,3
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,15,train/images/20260218_112732_99018a49_front_nobg_png.rf.cd94a437a26356ebe596d1528fcb88ee.jpg,5,10.8,< 16 px,0.0099,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,16,train/images/20260218_112828_95dcc980_front_nobg_png.rf.2764a88764927e966e74d51d427b0162.jpg,1,5.8,< 16 px,0.0011,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,17,train/images/20260218_112947_d6ab90f5_front_nobg_png.rf.6e18a8563afde56c40951e3cd43a1d71.jpg,4,73.9,> 32 px,0.0087,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,18,train/images/20260218_113143_40bbd8c3_front_nobg_png.rf.e178e0bedb43960c1374a14734a58d9a.jpg,1,8.7,< 16 px,0.0028,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,19,valid/images/20260218_113253_ddcee7bd_front_nobg_png.rf.249a14253f5c409bcf465e731a433bf3.jpg,2,11.0,< 16 px,0.0011,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,20,train/images/20260218_113430_65e7b876_front_nobg_png.rf.878a8ab35115528fb449b0e50cdcb480.jpg,1,95.9,> 32 px,0.0117,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,21,train/images/20260218_120753_1b2c2cbb_front_nobg_png.rf.f0864c0b6ac02c7a331f07dd87b20a0d.jpg,1,19.8,16–32 px,0.0011,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,22,train/images/20260218_121038_73c70413_front_nobg_png.rf.d89219f32c615f711d486a83f1d7b46e.jpg,5,61.0,> 32 px,0.0235,1,0,0,9,9
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,23,train/images/20260218_121357_2d924420_front_nobg_png.rf.bb19877cf67b259f2f99504c27b34cee.jpg,5,24.9,16–32 px,0.0103,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,24,valid/images/20260218_121551_8eeaed7e_front_nobg_png.rf.fafcbf1af3ffdb810a4ad681fd6731f1.jpg,18,24.3,16–32 px,0.0108,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,25,train/images/20260218_121734_f645be23_front_nobg_png.rf.1f51422c7b8314cb17fd6f66f251980c.jpg,7,23.5,16–32 px,0.0184,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,26,train/images/20260218_124540_2ce7ed90_front_nobg_png.rf.1984ed04e2249cc600b0607099bb69a6.jpg,3,40.5,> 32 px,0.0057,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,27,train/images/20260218_124714_41514704_front_nobg_png.rf.f646b476f59aa9c2ae6ffc7156426201.jpg,8,77.7,> 32 px,0.0109,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,28,train/images/20260218_124903_fdd92280_front_nobg_png.rf.bb8a3632e2a5925a8045263caaaa218c.jpg,6,24.4,16–32 px,0.0241,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,29,valid/images/20260218_125042_bc04c938_front_nobg_png.rf.ae463c358e0fcdb4b766cca7e4942b1b.jpg,5,22.5,16–32 px,0.0098,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,30,train/images/20260218_132034_3b807f1c_front_nobg_png.rf.74c86c1ed5c8dfd1693b6db5fbff74bd.jpg,3,46.8,> 32 px,0.0917,1,1,1,3,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,31,train/images/20260218_132311_5c7668fa_front_nobg_png.rf.7399b93e98a783e7b038076122e732d9.jpg,2,28.9,16–32 px,0.0257,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,32,train/images/20260218_132819_f308d381_front_nobg_png.rf.7d05901a6a5d4becb7b286addb8621aa.jpg,4,20.0,16–32 px,0.0328,1,0,0,4,4
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,33,train/images/20260218_132949_67cccb3b_front_nobg_png.rf.1f92377ae3783f8d371b8ddea11391d9.jpg,10,58.3,> 32 px,0.0214,1,1,1,4,2
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,34,train/images/20260218_134527_3948173e_front_nobg_png.rf.c448a0dab8ce1d732e6fc4dfe605d3a3.jpg,19,311.1,> 32 px,0.0024,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,35,train/images/20260218_134746_1af9d240_front_nobg_png.rf.8bd77963bbddddb31510968d10c2b674.jpg,12,104.8,> 32 px,0.0018,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,36,train/images/20260218_135009_0b4ff70e_front_nobg_png.rf.53f282d70b9928fd6613ca5066acfc23.jpg,2,7.6,< 16 px,0.0038,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,37,train/images/20260218_135251_870a979d_front_nobg_png.rf.070d7d2aebfe0bf6f4220527cc94f072.jpg,3,44.8,> 32 px,0.0074,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,38,train/images/20260218_135516_c62dbd99_front_nobg_png.rf.19024c3a15b6aadd2bc7c0790649622b.jpg,1,25.0,16–32 px,0.0056,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,39,train/images/20260218_135741_646f2a58_front_nobg_png.rf.482e7be8af06ae21e6227b87a3f412e3.jpg,1,45.1,> 32 px,0.0064,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,40,train/images/20260227_123841_d8b18ae5_front_nobg_png.rf.bb75af44b2cefdf35ea668b10fde4a17.jpg,2,23.1,16–32 px,0.0101,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,41,train/images/20260227_125739_389fb503_front_nobg_png.rf.9c5315e85d18916e33783be20a10e9aa.jpg,3,16.4,16–32 px,0.0011,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,42,train/images/20260227_125941_ea45a7ad_front_nobg_png.rf.033dfe8490d31f73b6cb2099af0cebff.jpg,2,160.3,> 32 px,0.0052,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,43,train/images/20260504_152047_5106411a_front_nobg_png.rf.b077b229f2ea6220c2873a8a36cf1b2a.jpg,1,30.7,16–32 px,0.01,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,44,train/images/20260504_152503_1c1b2fbc_front_nobg_png.rf.325a07f6e07667681c2c5e5adb737d62.jpg,1,194.5,> 32 px,0.0021,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,45,train/images/20260504_153001_f3e13030_front_nobg_png.rf.3159072054f11200628b49acf175ee24.jpg,7,267.7,> 32 px,0.0598,1,1,0,9,4
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,46,train/images/20260504_153121_75c9d7b0_front_nobg_png.rf.0d0ad7a7551a7e5efa713ffe9ceaab15.jpg,3,188.8,> 32 px,0.0098,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,47,train/images/20260504_153301_df4ad0a9_front_nobg_png.rf.3f0a3d519b54107082301f68ff34d7fe.jpg,5,100.4,> 32 px,0.0082,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,48,train/images/20260504_153424_aecff39e_front_nobg_png.rf.15a7a00025f177b0442e00fcfc12e05c.jpg,4,312.1,> 32 px,0.0045,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,49,train/images/20260504_153615_4c7b38d7_front_nobg_png.rf.919d1eabe6a09546afc372341652307b.jpg,3,67.4,> 32 px,0.0013,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,50,train/images/20260504_153721_bfa1fe50_front_nobg_png.rf.842e419869e965f7ae33d8145ec39c6a.jpg,7,625.7,> 32 px,0.0164,1,0,0,5,5
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,51,train/images/20260504_154022_3fc0cb12_front_nobg_png.rf.f9dff30b8d4dc82a12091d0b074498f5.jpg,12,114.2,> 32 px,0.0057,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,52,train/images/20260504_154147_85e1d8ee_front_nobg_png.rf.c1612d0920a4445bd86a71abb30f3bb3.jpg,1,168.1,> 32 px,0.0102,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,53,train/images/20260504_154303_94b48f72_front_nobg_png.rf.86e28c22312b22041bfc6391af71866a.jpg,1,31.0,16–32 px,0.0049,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,54,train/images/20260504_154433_ac07f5e5_front_nobg_png.rf.493feccb8d563d6bebdcd85612261686.jpg,1,74.8,> 32 px,0.0548,1,1,1,1,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,55,train/images/20260504_154632_07997715_front_nobg_png.rf.d49524ae59b59aecd5980c0882586183.jpg,1,83.9,> 32 px,0.0034,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,56,train/images/20260504_154807_1a017957_front_nobg_png.rf.e1e4a6db8e13785f4a9ee7eb51f16d61.jpg,4,230.0,> 32 px,0.0131,1,0,0,1,1
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,57,train/images/20260504_154931_cd18fdb6_front_nobg_png.rf.f28027fe45795756dbec74c2ddf4006c.jpg,2,63.2,> 32 px,0.0088,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,58,train/images/20260504_155124_aacf9509_front_nobg_png.rf.137abb8d034a1109fdbbf28e28f95e24.jpg,8,68.2,> 32 px,0.0062,0,0,0,0,0
+spots,valid,A0,spots_A0_completa640__valid_completa640,0.01,59,train/images/20260504_155248_3e49575e_front_nobg_png.rf.6d19e26893d51cf03b15d38884c1ec23.jpg,2,73.0,> 32 px,0.0023,0,0,0,0,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,1,train/images/20260223_121612_971d6486_front_nobg_png.rf.b7ad1442c034234cc06361e869a29d18.jpg,7,73.5,> 32 px,0.501,1,1,1,10,7
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,2,train/images/20260223_121809_cd6f4e2b_front_nobg_png.rf.5e11e023159fb0d475cd2099f386a1e2.jpg,2,164.0,> 32 px,0.1685,1,1,1,5,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,3,train/images/20260223_122115_eaf61cad_front_nobg_png.rf.23ea5cdf1a71bbeccfc42414e38e18f3.jpg,14,15.3,< 16 px,0.2153,1,1,1,6,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,4,train/images/20260223_122322_ffe2e279_front_nobg_png.rf.d6727aa4e345ee7b6c67b4f6bd08b252.jpg,1,11.6,< 16 px,0.161,1,1,1,3,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,5,train/images/20260223_122549_0ee0737a_front_nobg_png.rf.b85329ebb46388961442dbc86f448a41.jpg,3,349.1,> 32 px,0.0981,1,1,0,1,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,6,train/images/20260223_124727_9a0e95db_front_nobg_png.rf.0f07df3490cbdfe5f887c865bde7fc47.jpg,4,12.5,< 16 px,0.1166,1,0,0,2,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,7,train/images/20260223_125031_5fdf423e_front_nobg_png.rf.ca001f3350ac77d0c73d366daa03e2b2.jpg,20,110.1,> 32 px,0.3857,1,1,1,8,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,8,train/images/20260223_125420_cc1d2c2b_front_nobg_png.rf.baf0b05e90bac6d1e5e781511bb84a3b.jpg,3,308.6,> 32 px,0.2254,1,1,0,8,5
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,9,train/images/20260223_125656_9ed07aab_front_nobg_png.rf.416ffa5d18e09f5a07c8233c335a0fd0.jpg,6,127.2,> 32 px,0.5843,1,1,1,10,6
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,10,train/images/20260223_130328_94c32531_front_nobg_png.rf.556a90a811b83d16dfe0d31c72e025c3.jpg,1,29.5,16–32 px,0.4911,1,1,1,15,14
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,11,train/images/20260223_133159_8a82c59f_front_nobg_png.rf.269bb75ae8cf23e46fa974f02c3218ec.jpg,4,158.0,> 32 px,0.2679,1,1,1,6,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,12,train/images/20260223_133430_bf870a4e_front_nobg_png.rf.2173c833adc0812df0e08d14fdc449ef.jpg,2,340.2,> 32 px,0.1668,1,0,0,1,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,13,train/images/20260223_133830_95af6fc0_front_nobg_png.rf.b38845064022e9d68a0e0305a2b6ff26.jpg,1,24.8,16–32 px,0.2788,1,1,1,8,7
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,14,train/images/20260223_140028_7ec913b4_front_nobg_png.rf.c8ad838749c293d3095fb57de58e054a.jpg,1,56.5,> 32 px,0.3207,1,1,1,4,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,15,train/images/20260223_140250_1265a291_front_nobg_png.rf.96dd25d2e372fd5d6be6b8d44c266eff.jpg,4,32.5,> 32 px,0.2573,1,0,0,4,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,16,train/images/20260223_141709_3df62190_front_nobg_png.rf.2f5a755cad85c5f1b4ae0586b59e42dd.jpg,16,63.8,> 32 px,0.3462,1,1,1,30,23
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,17,train/images/20260223_141900_91e147f9_front_nobg_png.rf.6288174a41c736aaaedc8736effbd001.jpg,2,21.7,16–32 px,0.5904,1,1,1,2,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,18,train/images/20260223_142309_55bbdecf_front_nobg_png.rf.6650a963e7594e33d675bd2567d5cf58.jpg,2,340.4,> 32 px,0.3175,1,1,0,5,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,19,train/images/20260223_142603_42f40d3d_front_nobg_png.rf.a6796831ea833eed86492b6bebf9ac14.jpg,3,401.2,> 32 px,0.6447,1,1,1,6,5
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,20,train/images/20260223_142755_a5f0a1c3_front_nobg_png.rf.20a29fc933004b539450264c3c3fcc50.jpg,1,619.8,> 32 px,0.2107,1,0,0,6,6
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,21,train/images/20260223_142936_95a2fc6d_front_nobg_png.rf.5cbbb4dc31f60d4b8d6ac24204ec08d9.jpg,9,226.8,> 32 px,0.2598,1,0,0,5,5
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,22,train/images/20260223_143309_78865461_front_nobg_png.rf.32106b432bcd1f4e92ece3fad807e686.jpg,1,47.9,> 32 px,0.0469,0,0,0,0,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,23,valid/images/20260225_121234_b9b9b0f7_front_nobg_png.rf.132e3a768fc506d3d08517a4640695ed.jpg,6,13.4,< 16 px,0.288,1,1,1,9,6
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,24,train/images/20260225_122417_0ce23ccc_front_nobg_png.rf.7f7bf0246493726716ff3bfecfb985dd.jpg,2,226.7,> 32 px,0.2477,1,0,0,5,5
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,25,train/images/20260225_122645_65e04b38_front_nobg_png.rf.b91df21c5b160c7a44ef437e4f2880bf.jpg,2,8.7,< 16 px,0.1132,1,0,0,2,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,26,train/images/20260225_123012_a01b2691_front_nobg_png.rf.b3391447f217ed07fc1346cbfe53cdbe.jpg,3,21.7,16–32 px,0.214,1,0,0,2,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,27,train/images/20260225_123304_92ec6924_front_nobg_png.rf.f803e343586aae267bffe3a30de87e77.jpg,7,17.4,16–32 px,0.3189,1,1,1,11,8
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,28,train/images/20260225_123445_fad5f6c0_front_nobg_png.rf.b4a1c2366736bd89a9abb2fb577b7415.jpg,11,55.5,> 32 px,0.3031,1,1,1,18,7
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,29,train/images/20260225_124303_f5066cea_front_nobg_png.rf.da3f5877ba5529b33efa01e58be3f7af.jpg,24,145.0,> 32 px,0.222,1,1,0,2,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,30,train/images/20260225_124534_9efb193f_front_nobg_png.rf.b69f83760fcf7a4a169102539c4dc8a4.jpg,3,84.3,> 32 px,0.2395,1,0,0,3,3
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,31,train/images/20260225_134127_8d09e884_front_nobg_png.rf.714de3e4ce3fc5064d6468fa57aa09b2.jpg,7,24.4,16–32 px,0.3929,1,1,1,25,22
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,32,train/images/20260225_140051_f7cbf65e_front_nobg_png.rf.9b1f9e4a784f0258b06e04fdb287c0eb.jpg,1,91.7,> 32 px,0.0726,0,0,0,0,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,33,train/images/20260225_140516_13b24674_front_nobg_png.rf.7aac8e70f1b29bb71ab9972572390119.jpg,1,42.9,> 32 px,0.5107,1,1,1,2,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,34,train/images/20260225_140815_0923de8f_front_nobg_png.rf.e1852311efb19287cd18abcc3a2cc997.jpg,11,72.4,> 32 px,0.1893,1,1,1,8,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,35,train/images/20260225_141111_89a45196_front_nobg_png.rf.5151cea0583c21c578fcb5c5cc71ce77.jpg,1,29.8,16–32 px,0.1194,1,0,0,1,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,36,train/images/20260225_141602_602ed994_front_nobg_png.rf.b50df8bfce11c54beb97fbca41304e57.jpg,1,12.2,< 16 px,0.03,0,0,0,0,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,37,train/images/20260225_141742_a2aba1d6_front_nobg_png.rf.cb00d33e6e2e31dbb79b3902c8ca85da.jpg,1,6.4,< 16 px,0.0694,0,0,0,0,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,38,valid/images/20260225_142033_fc08de99_front_nobg_png.rf.8f86cc95aab30a3f94cea3f9d66fafc9.jpg,12,136.7,> 32 px,0.1686,1,0,0,1,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,39,train/images/20260225_142511_ff9853ca_front_nobg_png.rf.f5fb3b58e1960a0de11a58a7284e2eaf.jpg,3,472.2,> 32 px,0.3098,1,1,1,6,3
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,40,train/images/20260302_080321_d76ff524_front_nobg_png.rf.137f04f026da60efaf4fe3eed5890096.jpg,3,58.5,> 32 px,0.3212,1,1,0,2,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,41,train/images/20260302_080554_d8ce22df_front_nobg_png.rf.0ec4123c044fab740525e61d59d98ee1.jpg,2,23.8,16–32 px,0.1982,1,1,1,2,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,42,train/images/20260302_080808_79dd1714_front_nobg_png.rf.6039e5e5de6bbf0f01a0d84c7fbe39d5.jpg,1,68.2,> 32 px,0.3517,1,0,0,2,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,43,train/images/20260302_100014_9f671845_front_nobg_png.rf.0bfbd302bfed7856ec18ebae0d38147a.jpg,2,21.9,16–32 px,0.3109,1,0,0,4,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,44,train/images/20260302_123431_cce35b7e_front_nobg_png.rf.4525c44d50fddd2d909b3c7d81c86992.jpg,4,203.2,> 32 px,0.2118,1,1,1,5,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,45,train/images/20260302_123848_15296a19_front_nobg_png.rf.e125dc12457d7e2c8b5db15b59a27c22.jpg,2,31.2,16–32 px,0.0652,0,0,0,0,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,46,valid/images/20260302_124043_e2857f8f_front_nobg_png.rf.7031bbaa26ac8692d54b20ac3a3fa28c.jpg,8,37.6,> 32 px,0.4672,1,1,1,4,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,47,train/images/20260302_124408_6c7c7dfe_front_nobg_png.rf.bc07f319cc77e149fae9ce8210864e86.jpg,2,173.3,> 32 px,0.3387,1,0,0,16,16
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,48,train/images/20260302_124926_1743705d_front_nobg_png.rf.9b8a49c5b28753d37cdc12bcbfc9deec.jpg,8,161.4,> 32 px,0.2753,1,0,0,3,3
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,49,train/images/20260302_125853_1dd7717a_front_nobg_png.rf.ac075511d4e86a441851246e63af7cbe.jpg,1,69.3,> 32 px,0.2211,1,0,0,2,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,50,train/images/20260302_141323_05dbba62_front_nobg_png.rf.227209c0c6969f954ea23a5c6bf3a753.jpg,2,29.4,16–32 px,0.1502,1,0,0,4,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,51,train/images/20260302_141910_4c48ab4d_front_nobg_png.rf.6eb491b5d7746f884f6f7c08ff2ee97f.jpg,1,25.2,16–32 px,0.5068,1,1,1,8,7
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,52,train/images/20260302_142233_30636ed3_front_nobg_png.rf.a0e2ed27aec1cf3c612c31087fca75c7.jpg,6,17.4,16–32 px,0.2609,1,1,0,4,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,53,train/images/20260302_142559_2ad14b34_front_nobg_png.rf.564db9d41b3b9e93f4e7209a4a11812a.jpg,12,61.9,> 32 px,0.2541,1,1,1,7,5
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,54,train/images/20260302_153811_988cd35a_front_nobg_png.rf.dd7f1105a7f8e615783e986344fac9d6.jpg,6,52.4,> 32 px,0.2901,1,1,1,8,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,55,valid/images/20260302_154139_20ef016a_front_nobg_png.rf.e6a3ef08c9ff77642e26848bc11c2df5.jpg,1,384.8,> 32 px,0.0991,1,0,0,1,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,56,train/images/20260302_154417_6141a475_front_nobg_png.rf.d8b467502cc75b79aba7257d3f5efa5d.jpg,1,25.2,16–32 px,0.099,1,0,0,1,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,57,train/images/20260302_154735_654cb03f_front_nobg_png.rf.9dbc78fe768f6768b4b0d857415c5e01.jpg,1,27.7,16–32 px,0.0931,1,0,0,1,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,58,train/images/20260302_155018_d581be1e_front_nobg_png.rf.4712926e5b5cb51d8b48ad790693a037.jpg,11,74.7,> 32 px,0.1924,1,0,0,2,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,59,train/images/20260302_155205_17ad674e_front_nobg_png.rf.134e75e5d72b3a8bb00f4423d88453ac.jpg,12,48.7,> 32 px,0.0933,1,0,0,1,1
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,60,train/images/20260302_155410_7c59e3ab_front_nobg_png.rf.ca2d25788bf246fb7f10832444863794.jpg,5,290.6,> 32 px,0.3759,1,1,1,4,2
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,61,train/images/20260302_155611_35fbcce6_front_nobg_png.rf.a9590fc0a795fe88625b69b83262464e.jpg,1,379.5,> 32 px,0.1318,1,0,0,4,4
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,62,train/images/20260310_140636_a52a50ce_front_nobg_png.rf.c12fa60f48a7407c3a0bbced068b79e1.jpg,2,343.4,> 32 px,0.2604,1,1,1,4,3
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,63,train/images/20260310_141043_22092bd3_front_nobg_png.rf.3a5e9da2f341dbf5b356e86d41cdff4c.jpg,7,32.6,> 32 px,0.2561,1,1,1,3,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,64,train/images/20260310_141328_2434f571_front_nobg_png.rf.48e5c1c620c078a4c31f11f6704df033.jpg,1,232.8,> 32 px,0.0487,0,0,0,0,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,65,train/images/20260310_141522_64d75636_front_nobg_png.rf.e8bf8ef0bb98f2e0ed91aa2f42c6eba8.jpg,4,13.3,< 16 px,0.1691,1,1,1,1,0
+spots,test,A3,spots_A3_tiles640_neg0__test_tiles640_o20,0.09,66,train/images/20260310_141654_df2aad25_front_nobg_png.rf.dc302751b2df5ca5a0e7f21503a46259.jpg,2,114.7,> 32 px,0.3283,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,1,train/images/20260223_121612_971d6486_front_nobg_png.rf.b7ad1442c034234cc06361e869a29d18.jpg,7,73.5,> 32 px,0.0056,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,2,train/images/20260223_121809_cd6f4e2b_front_nobg_png.rf.5e11e023159fb0d475cd2099f386a1e2.jpg,2,164.0,> 32 px,0.0121,1,1,1,1,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,3,train/images/20260223_122115_eaf61cad_front_nobg_png.rf.23ea5cdf1a71bbeccfc42414e38e18f3.jpg,14,15.3,< 16 px,0.0255,1,0,0,3,3
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,4,train/images/20260223_122322_ffe2e279_front_nobg_png.rf.d6727aa4e345ee7b6c67b4f6bd08b252.jpg,1,11.6,< 16 px,0.0178,1,0,0,4,4
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,5,train/images/20260223_122549_0ee0737a_front_nobg_png.rf.b85329ebb46388961442dbc86f448a41.jpg,3,349.1,> 32 px,0.0383,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,6,train/images/20260223_124727_9a0e95db_front_nobg_png.rf.0f07df3490cbdfe5f887c865bde7fc47.jpg,4,12.5,< 16 px,0.0,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,7,train/images/20260223_125031_5fdf423e_front_nobg_png.rf.ca001f3350ac77d0c73d366daa03e2b2.jpg,20,110.1,> 32 px,0.0294,1,1,0,2,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,8,train/images/20260223_125420_cc1d2c2b_front_nobg_png.rf.baf0b05e90bac6d1e5e781511bb84a3b.jpg,3,308.6,> 32 px,0.0331,1,1,0,1,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,9,train/images/20260223_125656_9ed07aab_front_nobg_png.rf.416ffa5d18e09f5a07c8233c335a0fd0.jpg,6,127.2,> 32 px,0.0258,1,1,0,2,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,10,train/images/20260223_130328_94c32531_front_nobg_png.rf.556a90a811b83d16dfe0d31c72e025c3.jpg,1,29.5,16–32 px,0.021,1,1,1,5,3
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,11,train/images/20260223_133159_8a82c59f_front_nobg_png.rf.269bb75ae8cf23e46fa974f02c3218ec.jpg,4,158.0,> 32 px,0.02,1,1,0,1,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,12,train/images/20260223_133430_bf870a4e_front_nobg_png.rf.2173c833adc0812df0e08d14fdc449ef.jpg,2,340.2,> 32 px,0.0218,1,1,0,1,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,13,train/images/20260223_133830_95af6fc0_front_nobg_png.rf.b38845064022e9d68a0e0305a2b6ff26.jpg,1,24.8,16–32 px,0.034,1,0,0,2,2
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,14,train/images/20260223_140028_7ec913b4_front_nobg_png.rf.c8ad838749c293d3095fb57de58e054a.jpg,1,56.5,> 32 px,0.0028,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,15,train/images/20260223_140250_1265a291_front_nobg_png.rf.96dd25d2e372fd5d6be6b8d44c266eff.jpg,4,32.5,> 32 px,0.0082,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,16,train/images/20260223_141709_3df62190_front_nobg_png.rf.2f5a755cad85c5f1b4ae0586b59e42dd.jpg,16,63.8,> 32 px,0.0147,1,1,0,1,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,17,train/images/20260223_141900_91e147f9_front_nobg_png.rf.6288174a41c736aaaedc8736effbd001.jpg,2,21.7,16–32 px,0.011,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,18,train/images/20260223_142309_55bbdecf_front_nobg_png.rf.6650a963e7594e33d675bd2567d5cf58.jpg,2,340.4,> 32 px,0.0028,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,19,train/images/20260223_142603_42f40d3d_front_nobg_png.rf.a6796831ea833eed86492b6bebf9ac14.jpg,3,401.2,> 32 px,0.0169,1,1,0,1,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,20,train/images/20260223_142755_a5f0a1c3_front_nobg_png.rf.20a29fc933004b539450264c3c3fcc50.jpg,1,619.8,> 32 px,0.0077,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,21,train/images/20260223_142936_95a2fc6d_front_nobg_png.rf.5cbbb4dc31f60d4b8d6ac24204ec08d9.jpg,9,226.8,> 32 px,0.0167,1,0,0,3,3
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,22,train/images/20260223_143309_78865461_front_nobg_png.rf.32106b432bcd1f4e92ece3fad807e686.jpg,1,47.9,> 32 px,0.0018,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,23,valid/images/20260225_121234_b9b9b0f7_front_nobg_png.rf.132e3a768fc506d3d08517a4640695ed.jpg,6,13.4,< 16 px,0.0015,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,24,train/images/20260225_122417_0ce23ccc_front_nobg_png.rf.7f7bf0246493726716ff3bfecfb985dd.jpg,2,226.7,> 32 px,0.0028,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,25,train/images/20260225_122645_65e04b38_front_nobg_png.rf.b91df21c5b160c7a44ef437e4f2880bf.jpg,2,8.7,< 16 px,0.0177,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,26,train/images/20260225_123012_a01b2691_front_nobg_png.rf.b3391447f217ed07fc1346cbfe53cdbe.jpg,3,21.7,16–32 px,0.0284,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,27,train/images/20260225_123304_92ec6924_front_nobg_png.rf.f803e343586aae267bffe3a30de87e77.jpg,7,17.4,16–32 px,0.0083,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,28,train/images/20260225_123445_fad5f6c0_front_nobg_png.rf.b4a1c2366736bd89a9abb2fb577b7415.jpg,11,55.5,> 32 px,0.0182,1,0,0,2,2
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,29,train/images/20260225_124303_f5066cea_front_nobg_png.rf.da3f5877ba5529b33efa01e58be3f7af.jpg,24,145.0,> 32 px,0.002,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,30,train/images/20260225_124534_9efb193f_front_nobg_png.rf.b69f83760fcf7a4a169102539c4dc8a4.jpg,3,84.3,> 32 px,0.0035,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,31,train/images/20260225_134127_8d09e884_front_nobg_png.rf.714de3e4ce3fc5064d6468fa57aa09b2.jpg,7,24.4,16–32 px,0.0165,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,32,train/images/20260225_140051_f7cbf65e_front_nobg_png.rf.9b1f9e4a784f0258b06e04fdb287c0eb.jpg,1,91.7,> 32 px,0.0023,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,33,train/images/20260225_140516_13b24674_front_nobg_png.rf.7aac8e70f1b29bb71ab9972572390119.jpg,1,42.9,> 32 px,0.016,1,1,0,4,2
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,34,train/images/20260225_140815_0923de8f_front_nobg_png.rf.e1852311efb19287cd18abcc3a2cc997.jpg,11,72.4,> 32 px,0.0107,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,35,train/images/20260225_141111_89a45196_front_nobg_png.rf.5151cea0583c21c578fcb5c5cc71ce77.jpg,1,29.8,16–32 px,0.0055,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,36,train/images/20260225_141602_602ed994_front_nobg_png.rf.b50df8bfce11c54beb97fbca41304e57.jpg,1,12.2,< 16 px,0.0,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,37,train/images/20260225_141742_a2aba1d6_front_nobg_png.rf.cb00d33e6e2e31dbb79b3902c8ca85da.jpg,1,6.4,< 16 px,0.0058,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,38,valid/images/20260225_142033_fc08de99_front_nobg_png.rf.8f86cc95aab30a3f94cea3f9d66fafc9.jpg,12,136.7,> 32 px,0.0184,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,39,train/images/20260225_142511_ff9853ca_front_nobg_png.rf.f5fb3b58e1960a0de11a58a7284e2eaf.jpg,3,472.2,> 32 px,0.0309,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,40,train/images/20260302_080321_d76ff524_front_nobg_png.rf.137f04f026da60efaf4fe3eed5890096.jpg,3,58.5,> 32 px,0.0016,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,41,train/images/20260302_080554_d8ce22df_front_nobg_png.rf.0ec4123c044fab740525e61d59d98ee1.jpg,2,23.8,16–32 px,0.0158,1,0,0,2,2
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,42,train/images/20260302_080808_79dd1714_front_nobg_png.rf.6039e5e5de6bbf0f01a0d84c7fbe39d5.jpg,1,68.2,> 32 px,0.0292,1,0,0,5,5
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,43,train/images/20260302_100014_9f671845_front_nobg_png.rf.0bfbd302bfed7856ec18ebae0d38147a.jpg,2,21.9,16–32 px,0.0015,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,44,train/images/20260302_123431_cce35b7e_front_nobg_png.rf.4525c44d50fddd2d909b3c7d81c86992.jpg,4,203.2,> 32 px,0.0301,1,0,0,2,2
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,45,train/images/20260302_123848_15296a19_front_nobg_png.rf.e125dc12457d7e2c8b5db15b59a27c22.jpg,2,31.2,16–32 px,0.013,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,46,valid/images/20260302_124043_e2857f8f_front_nobg_png.rf.7031bbaa26ac8692d54b20ac3a3fa28c.jpg,8,37.6,> 32 px,0.0184,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,47,train/images/20260302_124408_6c7c7dfe_front_nobg_png.rf.bc07f319cc77e149fae9ce8210864e86.jpg,2,173.3,> 32 px,0.016,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,48,train/images/20260302_124926_1743705d_front_nobg_png.rf.9b8a49c5b28753d37cdc12bcbfc9deec.jpg,8,161.4,> 32 px,0.0069,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,49,train/images/20260302_125853_1dd7717a_front_nobg_png.rf.ac075511d4e86a441851246e63af7cbe.jpg,1,69.3,> 32 px,0.0055,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,50,train/images/20260302_141323_05dbba62_front_nobg_png.rf.227209c0c6969f954ea23a5c6bf3a753.jpg,2,29.4,16–32 px,0.004,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,51,train/images/20260302_141910_4c48ab4d_front_nobg_png.rf.6eb491b5d7746f884f6f7c08ff2ee97f.jpg,1,25.2,16–32 px,0.0412,1,1,0,4,2
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,52,train/images/20260302_142233_30636ed3_front_nobg_png.rf.a0e2ed27aec1cf3c612c31087fca75c7.jpg,6,17.4,16–32 px,0.0163,1,0,0,3,3
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,53,train/images/20260302_142559_2ad14b34_front_nobg_png.rf.564db9d41b3b9e93f4e7209a4a11812a.jpg,12,61.9,> 32 px,0.0121,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,54,train/images/20260302_153811_988cd35a_front_nobg_png.rf.dd7f1105a7f8e615783e986344fac9d6.jpg,6,52.4,> 32 px,0.0405,1,1,1,3,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,55,valid/images/20260302_154139_20ef016a_front_nobg_png.rf.e6a3ef08c9ff77642e26848bc11c2df5.jpg,1,384.8,> 32 px,0.0131,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,56,train/images/20260302_154417_6141a475_front_nobg_png.rf.d8b467502cc75b79aba7257d3f5efa5d.jpg,1,25.2,16–32 px,0.0,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,57,train/images/20260302_154735_654cb03f_front_nobg_png.rf.9dbc78fe768f6768b4b0d857415c5e01.jpg,1,27.7,16–32 px,0.006,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,58,train/images/20260302_155018_d581be1e_front_nobg_png.rf.4712926e5b5cb51d8b48ad790693a037.jpg,11,74.7,> 32 px,0.0034,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,59,train/images/20260302_155205_17ad674e_front_nobg_png.rf.134e75e5d72b3a8bb00f4423d88453ac.jpg,12,48.7,> 32 px,0.0059,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,60,train/images/20260302_155410_7c59e3ab_front_nobg_png.rf.ca2d25788bf246fb7f10832444863794.jpg,5,290.6,> 32 px,0.0119,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,61,train/images/20260302_155611_35fbcce6_front_nobg_png.rf.a9590fc0a795fe88625b69b83262464e.jpg,1,379.5,> 32 px,0.0081,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,62,train/images/20260310_140636_a52a50ce_front_nobg_png.rf.c12fa60f48a7407c3a0bbced068b79e1.jpg,2,343.4,> 32 px,0.0148,1,0,0,1,1
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,63,train/images/20260310_141043_22092bd3_front_nobg_png.rf.3a5e9da2f341dbf5b356e86d41cdff4c.jpg,7,32.6,> 32 px,0.0078,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,64,train/images/20260310_141328_2434f571_front_nobg_png.rf.48e5c1c620c078a4c31f11f6704df033.jpg,1,232.8,> 32 px,0.0022,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,65,train/images/20260310_141522_64d75636_front_nobg_png.rf.e8bf8ef0bb98f2e0ed91aa2f42c6eba8.jpg,4,13.3,< 16 px,0.0012,0,0,0,0,0
+spots,test,A0,spots_A0_completa640__test_completa640,0.01,66,train/images/20260310_141654_df2aad25_front_nobg_png.rf.dc302751b2df5ca5a0e7f21503a46259.jpg,2,114.7,> 32 px,0.0013,0,0,0,0,0
