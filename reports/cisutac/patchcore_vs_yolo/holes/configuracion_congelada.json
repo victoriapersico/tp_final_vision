@@ -1,0 +1,112 @@
+{
+  "experimento": "E5",
+  "dataset": "holes",
+  "modo_prueba": false,
+  "split": "CISUTAC v1",
+  "sha256_manifiesto": "283675ebc43ea1636fc901c767f9fa61936075f98985933e21bf019f5d4230f7",
+  "tiles": {
+    "grilla_evaluacion_px": 256,
+    "solapamiento": 0.2,
+    "margen_sano_px": 64,
+    "tela_minima": 0.25,
+    "tela": "desvío local de gris > 3 en 9×9",
+    "defecto": "el tile contiene al menos la mitad de una caja"
+  },
+  "patchcore": {
+    "backbone": "resnet18",
+    "coreset": 0.01,
+    "entrada_px": 256,
+    "tiles_sanos": 1000,
+    "semilla": 2026,
+    "variantes_tile_px": {
+      "x1": 256,
+      "x0.5": 512
+    },
+    "bancos": {
+      "x1": {
+        "sha256_banco": "2f35061e8102784251eeb07176ec8919c2614e092987227b72d2e118d385f619",
+        "tamano_memoria": 10240,
+        "banco_completo": 1024000,
+        "fotos_en_el_banco": 300
+      },
+      "x0.5": {
+        "sha256_banco": "a47b48b25ca73a2164458a1286af4d4c03d505762c6e3e62cae7dd631799f6c3",
+        "tamano_memoria": 10240,
+        "banco_completo": 1024000,
+        "fotos_en_el_banco": 300
+      }
+    }
+  },
+  "criterios": {
+    "variante": "mayor AUROC por tile en valid; empate a 3 decimales: x0.5 (más barata)",
+    "tau": "percentiles [90, 95, 98, 99, 99.5, 99.9] del mapa en valid; mayor mAP@0.5; empate a 3 decimales: el τ más alto",
+    "umbral": "F1 máximo en valid (detection_eval.best_f1_threshold) sobre el puntaje normalizado",
+    "yolo": "predicciones y umbrales del bloque A, sin reentrenar ni volver a inferir"
+  },
+  "valid": {
+    "AUROC_tile": {
+      "PatchCore x1": 0.591701,
+      "PatchCore x0.5": 0.574594
+    },
+    "variante_elegida": "x1",
+    "tau_candidatos": [
+      {
+        "percentil": 90,
+        "tau": 2.301693,
+        "cajas": 6013,
+        "mAP@0.5": 1e-05
+      },
+      {
+        "percentil": 95,
+        "tau": 2.421273,
+        "cajas": 3959,
+        "mAP@0.5": 0.000113
+      },
+      {
+        "percentil": 98,
+        "tau": 2.6126,
+        "cajas": 1994,
+        "mAP@0.5": 0.000171
+      },
+      {
+        "percentil": 99,
+        "tau": 2.812436,
+        "cajas": 971,
+        "mAP@0.5": 3.4e-05
+      },
+      {
+        "percentil": 99.5,
+        "tau": 3.017712,
+        "cajas": 570,
+        "mAP@0.5": 0.0
+      },
+      {
+        "percentil": 99.9,
+        "tau": 3.454842,
+        "cajas": 106,
+        "mAP@0.5": 0.0
+      }
+    ]
+  },
+  "congelado": {
+    "variante": "x1",
+    "tau": 3.4548418521881104,
+    "escala_puntaje": 4.2291693687438965,
+    "umbral_patchcore": 0.0,
+    "yolo": {
+      "YOLO A3": {
+        "evaluacion": "holes_A3_tiles640_neg1__{split}_tiles640_o20",
+        "umbral": 0.18
+      },
+      "YOLO A0": {
+        "evaluacion": "holes_A0_completa640__{split}_completa640",
+        "umbral": 0.05
+      }
+    },
+    "yolo_filtro_de_fondo": {
+      "modelo": "YOLO A3",
+      "umbral": 0.18
+    },
+    "yolo_pendiente": "Parte de YOLO pendiente del issue #7: el modelo de test (checkpoint, YOLO11n o YOLO26n) y su umbral se fijan ahí. Los valores de 'yolo' y 'yolo_filtro_de_fondo' son los del bloque A y pueden cambiar. La parte de PatchCore (variante, tau, escala del puntaje y umbral) queda congelada. Test sin abrir."
+  }
+}

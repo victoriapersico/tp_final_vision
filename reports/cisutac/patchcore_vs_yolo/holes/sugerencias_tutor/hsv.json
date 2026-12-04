@@ -1,0 +1,147 @@
+{
+  "experimento": "E5 · sugerencias del tutor (exploratorio, sólo valid)",
+  "dataset": "holes",
+  "sugerencia": "hsv",
+  "cambio": "banco: los 1.000 tiles sanos del banco congelado más 2 copias de cada uno con jitter de brillo ×U(0,6; 1,4), saturación ×U(0,2; 1,8) y tono U(−0,5; 0,5) de vuelta completa (torchvision, en ese orden, semilla 2026); evaluación con tiles sin aumentar",
+  "escala_congelada": "x1",
+  "modo_prueba": false,
+  "presupuesto": "el coreset (1 %) recibe siempre un pool de 1.024.000 vectores. como el banco congelado; si el banco tiene más tiles. el pool es un subconjunto al azar de todas sus posiciones (semilla 2027). Memoria: 10.240 vectores. igual que la congelada.",
+  "banco": {
+    "tiles_en_el_banco": 3000,
+    "tiles_distintos": 1000,
+    "fotos_en_el_banco": 300,
+    "pool": 1024000,
+    "tamano_memoria": 10240,
+    "segundos_caracteristicas": 69.5,
+    "segundos_ajuste": 463.8,
+    "sha256_banco": "36562602b6cecaa0107bc30ddad0f16cba97d26caab25786ea9d9e46c8abdc6f"
+  },
+  "tiles_evaluados": {
+    "sanos": 2886,
+    "con_defecto": 77
+  },
+  "auroc_por_tile": {
+    "congelada": {
+      "AUROC_tile": 0.5917010917010916,
+      "ic95_AUROC_tile": [
+        0.5281779861919057,
+        0.6624380626039146
+      ],
+      "AUROC_dentro_de_foto": 0.6256587399317787,
+      "ic95_dentro_de_foto": [
+        0.5574171317528623,
+        0.6949650361469953
+      ],
+      "fotos_con_ambas_clases": 43
+    },
+    "hsv": {
+      "AUROC_tile": 0.5836483336483336,
+      "ic95_AUROC_tile": [
+        0.5226191638465891,
+        0.6533913166807839
+      ],
+      "AUROC_dentro_de_foto": 0.6210136231009483,
+      "ic95_dentro_de_foto": [
+        0.5599584390419924,
+        0.6892538516918749
+      ],
+      "fotos_con_ambas_clases": 43
+    }
+  },
+  "diferencia_sugerencia_menos_congelada": {
+    "valor": -0.008052758052758069,
+    "ic95": [
+      -0.019874614176923065,
+      0.004289328792746337
+    ]
+  },
+  "criterio_mejora_clara": "IC 95 % de la diferencia pareada (sugerencia − congelada) entero sobre 0; sólo entonces se calcula mAP",
+  "mejora_clara": false,
+  "disco_sintetico": {
+    "sugerencia": {
+      "tiles": 60,
+      "diametro_px": 20,
+      "maximo_sin_disco": 2.6075096130371094,
+      "maximo_con_disco": 3.7044763565063477,
+      "AUROC_con_vs_sin": 0.9913888888888889
+    },
+    "congelada": {
+      "tiles": 60,
+      "diametro_px": 20,
+      "maximo_sin_disco": 2.5415196418762207,
+      "maximo_con_disco": 3.7349750995635986,
+      "AUROC_con_vs_sin": 0.9919444444444444
+    }
+  },
+  "percentil_cajas": {
+    "sugerencia": [
+      {
+        "tamaño": "< 16 px",
+        "count": 19.0,
+        "25%": 81.02954372184703,
+        "50%": 90.23558298291312,
+        "75%": 96.6656861504884
+      },
+      {
+        "tamaño": "16–32 px",
+        "count": 16.0,
+        "25%": 88.97121752563747,
+        "50%": 96.6919150024573,
+        "75%": 98.5120521901733
+      },
+      {
+        "tamaño": "32–64 px",
+        "count": 19.0,
+        "25%": 88.36275073708646,
+        "50%": 94.61437454138184,
+        "75%": 97.01550005013891
+      },
+      {
+        "tamaño": "≥ 64 px",
+        "count": 17.0,
+        "25%": 95.24427345652873,
+        "50%": 98.5632943807136,
+        "75%": 99.51853150786457
+      }
+    ],
+    "congelada": [
+      {
+        "tamaño": "< 16 px",
+        "count": 19.0,
+        "25%": 82.79983329629468,
+        "50%": 88.99122003874362,
+        "75%": 96.88402155625988
+      },
+      {
+        "tamaño": "16–32 px",
+        "count": 16.0,
+        "25%": 91.81566379304732,
+        "50%": 95.99672712431259,
+        "75%": 98.58392115318824
+      },
+      {
+        "tamaño": "32–64 px",
+        "count": 19.0,
+        "25%": 88.89264429289778,
+        "50%": 93.6362036929758,
+        "75%": 97.8352188395599
+      },
+      {
+        "tamaño": "≥ 64 px",
+        "count": 17.0,
+        "25%": 96.20698147263843,
+        "50%": 98.53473229803058,
+        "75%": 99.4361547462315
+      }
+    ]
+  },
+  "deteccion": "no calculada: la mejora por tile no es clara",
+  "costo": {
+    "minutos_estimados": 13.3,
+    "minutos_reales": 11.3,
+    "mapas_valid": {
+      "segundos_por_foto": 4.43046511627907,
+      "tiles_por_foto": 112.30232558139535
+    }
+  }
+}

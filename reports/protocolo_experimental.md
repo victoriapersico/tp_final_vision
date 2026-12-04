@@ -18,7 +18,33 @@
 | E2 | Anomalías, RAW-FABRID | 14.196 patches `train/good` | 4.969 `test/good` + 687 `test/defect` | Puntaje por patch y mapa por píxel | AUROC patch, AUROC píxel y AUPRO |
 | E3 | Segmentación vs. anomalías, FabriD | Split agrupado; sólo 607 normales concordantes para PatchCore | Test común: 85 normales + 278 defectuosas | Puntaje por imagen y mapa binario por píxel | AUROC imagen/píxel, AUPRO, IoU y Dice binarios; métricas por clase sólo para el segmentador |
 | E4 | Transferencia a prendas, sin ajuste | Modelo industrial ya entrenado | Test congelado de CISUTAC | Salida convertida a cajas si corresponde | Mismas métricas de detección antes y después del cambio de dominio |
+| E5 | PatchCore vs. YOLO por tiles, CISUTAC Spots (Holes después del issue #7) | PatchCore: 1.000 tiles sanos de fotos de train. YOLO: el del E1-S, sin reentrenar | valid 59 (escala, τ y umbral de PatchCore); test 66, una vez | Puntaje por tile de 256 px y cajas por defecto | AUROC por tile y dentro de cada foto; mAP@0.5, AP_small y recall por tamaño a IoU 0,1/0,3/0,5 |
 | E6 | Verificador de segunda etapa sobre la A3, CISUTAC Holes y Spots | Candidatas de train fuera de pliegue (2 pliegues por fecha) | valid para el criterio; test una vez, junto con el issue #7 | Cajas por captura y por defecto (las de la A3, repuntuadas) | Diferencia pareada de mAP@0.5 contra la A3; AP_small, recall por tamaño y Δ mAP por tipo de error |
+
+Los manifiestos son `reports/cisutac/cis5_split_propuesto.csv` y `reports/fabrid/fab4_split_agrupado.csv`. Los originales y sus particiones oficiales no se modifican.
+
+### E5 — PatchCore contra YOLO en CISUTAC (agregado el 29/11/2026, antes de abrir test)
+
+Propuesta del tutor. CISUTAC no tiene prendas sanas, así que el tile hace de imagen: dentro de cada foto hay muchos tiles sin defectos. Código en `src/cisutac_patchcore.py` y `notebooks/06_patchcore_cisutac.ipynb`. Los valores elegidos en valid quedan en `reports/cisutac/patchcore_vs_yolo/<dataset>/configuracion_congelada.json`.
+
+- **Tiles.** Grilla de SAHI con 20 % de solapamiento.
+  - Tela: desvío local de gris mayor a 3 en una ventana de 9×9. El fondo de las fotos está difuminado y no tiene textura.
+  - Se descartan los tiles con menos de 25 % de tela, para los dos modelos.
+  - Tile **sano:** ninguna caja a menos de 64 px. Tile **con defecto:** contiene al menos la mitad de una caja. El resto no se usa.
+- **PatchCore.** `anomaly_baseline.PatchCore` sin cambios (ResNet18, coreset 1 %).
+  - El banco tiene 1.000 tiles sanos de **fotos de train**, repartidos entre fotos con semilla 2026.
+  - Dos escalas: tile de 256 a resolución nativa (×1) y tile de 512 reducido a 256 (×0,5).
+- **YOLO.** Las predicciones guardadas del E1-S (A3 tiles640 neg0, elegida en valid; A0 como referencia), con sus umbrales de valid. No se reentrena ni se vuelve a inferir.
+- **Criterios fijados antes de mirar test:**
+  1. Escala: la de mayor AUROC por tile en valid. Si empatan a 3 decimales, ×0,5, que es la más barata.
+  2. τ (umbral del mapa para formar cajas): entre los percentiles 90, 95, 98, 99, 99,5 y 99,9 del mapa en valid, el de mayor mAP@0.5. Si empatan a 3 decimales, el más alto.
+  3. Umbral de puntaje: F1 máximo en valid, como en el E1.
+  4. Control: YOLO con el mismo filtro de fondo aplicado a sus cajas, con umbral elegido en valid.
+- **Comparación 1, por tile.** Se evalúan los mismos tiles de 256 px para los dos modelos.
+  - Puntaje de PatchCore: máximo del mapa en el tile. Puntaje de YOLO: confianza máxima de sus cajas con centro en el tile, o 0 si no hay ninguna.
+  - Se reporta AUROC con IC por bootstrap agrupado por foto, la diferencia pareada con su IC y el AUROC dentro de cada foto.
+- **Comparación 2, por defecto.** Las componentes conexas del mapa ≥ τ se convierten en cajas y se evalúan con `detection_eval`, igual que el E1. Se suma recall a IoU 0,1 y 0,3, porque el mapa tiene una resolución de unos 8 px.
+- **Test:** una sola vez, después de commitear la configuración congelada y este apartado. El E5 no cambia el umbral ni la elección de YOLO del E1.
 
 ### E6 — Verificador de segunda etapa (agregado el 3/12/2026, antes de correrlo)
 
@@ -31,8 +57,6 @@ Motivación: el diagnóstico del issue #5 mostró que la A3 ve casi todos los ag
 - **Ablaciones (sólo explican, no eligen):** α = 1, recorte ×1,25 (sin contexto) y objetivo binario (IoU ≥ 0,5).
 - **Criterio:** la variante principal mejora si el IC 95 % de la diferencia pareada de mAP@0.5 por foto en valid (1.000 remuestreos de fotos) queda entero sobre 0. Si se cumple, se congela y se evalúa en test una sola vez, junto con el YOLO final del issue #7. Si no, se informa como resultado negativo.
 - **Resultado (4/12/2026, Holes, valid):** no se cumple. La A3 + verificador pasa de 0,226 a 0,241 de mAP@0.5, con una diferencia pareada de +0,015 (IC 95 %: −0,033 a +0,067). Baja el Δ mAP por alucinaciones (0,158 → 0,078) pero sube el de localización (0,095 → 0,166). No se evalúa en test ni se corre Spots. Detalle en `notebooks/ejecutados/02e_verificador_cisutac_ejecutado_holes.ipynb` y `reports/cisutac/verificador/holes/`.
-
-Los manifiestos son `reports/cisutac/cis5_split_propuesto.csv` y `reports/fabrid/fab4_split_agrupado.csv`. Los originales y sus particiones oficiales no se modifican.
 
 ## 3. Comparación principal de resolución
 
@@ -71,7 +95,7 @@ Como análisis comprensible, también se reportará el lado equivalente `sqrt(á
 
 ## 7. Cuándo una comparación es válida
 
-- Supervisado vs. PatchCore sólo se compara directamente en **FabriD**, con las mismas imágenes de test y mapas binarios compatibles.
+- Supervisado vs. PatchCore sólo se compara directamente en **FabriD**, con las mismas imágenes de test y mapas binarios compatibles, y en **CISUTAC por tiles (E5)**, con los mismos tiles y las mismas fotos de test.
 - `mAP` de un detector y `AUROC` de PatchCore contestan preguntas distintas; no se comparan como si una cifra mayor indicara un método mejor.
 - En transferencia FabriD → CISUTAC se mapean `hole → agujero` y `stain → mancha`. La salida segmentada puede convertirse a cajas y evaluarse sin *fine-tuning* con las métricas CISUTAC.
 - RAW-FABRID → CISUTAC queda exploratorio: al no tener prendas normales verificadas, CISUTAC no permite medir bien los falsos positivos de un detector de anomalías.
