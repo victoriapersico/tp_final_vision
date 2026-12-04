@@ -41,7 +41,6 @@
 
 ## 4. Material para el informe y el póster
 
-- `reports/resultados_preliminares.md`: resultados preliminares para el tutor, con la estructura del informe.
 
 - `reports/cisutac/borrador_informe_cisutac.md`: borrador de la sección de datos y resultados de CISUTAC.
 - `docs/guia_conceptual.md`: explicaciones de YOLO, tiles, métricas, anomalías y preguntas probables del oral.
