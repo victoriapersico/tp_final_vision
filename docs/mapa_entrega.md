@@ -15,9 +15,9 @@
 | Errores | ¿Por qué el mAP de la A3 es bajo? (issue #5) | — (scripts) | — | `reports/cisutac/errores/` | Terminado, sólo valid | El modelo ve el 87 % de los agujeros entre sus 100 candidatas; el problema son las alucinaciones y las cajas mal encuadradas | |
 | E1 · 02d | ¿Negativos difíciles (por tile) mejoran la A3? (Holes) | `02d_mejora_a3_cisutac` | `02d_mejora_a3_cisutac_ejecutado_holes` | Sólo en el notebook ejecutado | Terminado, sólo valid | No: A3 0,226; 100 % difíciles 0,134; 50 % difíciles 0,163 | |
 | E1 · 02f | ¿Negativos difíciles desde falsas alarmas por foto? (Holes) | `02f_mineria_falsas_alarmas_holes` | `02f_mineria_falsas_alarmas_holes_ejecutado` | `reports/cisutac/mineria_fotos/holes/` | Terminado, sólo valid (Victoria); falta `candidatos_train.csv` | No: A3 0,226; 50 % falsas alarmas por foto 0,186 | |
-| Checkpoint | Elegir checkpoint por mAP por foto en valid | `scripts/select_checkpoint.py` (sólo en la rama `seleccion-checkpoint`) | — | — | *A confirmar* si sigue en uso; el 02d lo menciona como paso siguiente | — | |
+| Checkpoint | Elegir checkpoint por mAP por foto en valid | `scripts/select_checkpoint.py` | — | — | Herramienta lista; no se usó en ningún resultado todavía (issue #7) | — | |
 | E2 | Anomalías en RAW-FABRID (clásico, PaDiM, PatchCore) | `03_anomalias_raw_fabrid` | `03_anomalias_raw_fabrid_resultados` | `reports/raw_fabrid/` | Terminado, valid y test | AUROC por patch en test: PatchCore 0,902; PaDiM 0,864; clásico 0,596 | |
-| E3 | YOLO11n-seg vs. PatchCore en FabriD | `04_comparacion_fabrid`, `04b_test_fabrid` | `04_ejecutado_validacion_fabrid.ipynb.ipynb`, `04b_ejecutado_test_fabrid` | `reports/fabrid/04_validacion_v3.json` | Terminado, valid y test | AUROC por imagen en test: YOLO-seg 0,874; PatchCore 0,643 (diferencia +0,231, IC 0,148–0,308) | |
+| E3 | YOLO11n-seg vs. PatchCore en FabriD | `04_comparacion_fabrid`, `04b_test_fabrid` | `04_ejecutado_validacion_fabrid`, `04b_ejecutado_test_fabrid` | `reports/fabrid/04_validacion_v3.json` | Terminado, valid y test | AUROC por imagen en test: YOLO-seg 0,874; PatchCore 0,643 (diferencia +0,231, IC 0,148–0,308) | |
 | E3 · 05 | ¿Por qué PatchCore rinde peor en FabriD? | `05_diagnostico_patchcore_fabrid` | **Falta** (*a confirmar*) | — | *A confirmar* | — | |
 | E4 | Transferencia FabriD → CISUTAC sin ajuste | `04_transferencia_fabrid_cisutac` (sólo en la rama `e4-transferencia`) | — | `reports/integracion/` (factibilidad) | *A confirmar* si sigue en el plan; no está integrado en `entrega` | — | |
 | E5 | PatchCore vs. YOLO por tiles en CISUTAC (propuesta del tutor) | `06_patchcore_cisutac` | `06_ejecutado_patchcore_spots`, `06_ejecutado_patchcore_holes` | `reports/cisutac/patchcore_vs_yolo/` | Spots: terminado, valid y test. Holes: sólo valid (test espera al issue #7) | Negativo para PatchCore. Spots test, AUROC por tile: PatchCore 0,490; YOLO A3 0,752 | |
@@ -30,17 +30,14 @@
 - **YOLO11n vs. YOLO26n:** el 02 eligió las variantes con YOLO11n; 02c, 02d, 02e y 02f usan YOLO26n. El informe tiene que decir qué número sale de qué modelo.
 - **Tabla comparativa** (`reports/tabla_comparativa.md`): es del 26/11; hay que regenerarla con `scripts/generate_comparison_table.py` para incluir semillas, E5 y E6.
 - **Faltantes del bloque A:** las predicciones de la 02b no están en `reports/cisutac/predicciones_bloque_a/` (lo indica su README).
-- **Ramas sin integrar:** `seleccion-checkpoint` y `e4-transferencia` (consultar a sus autoras). `Beresten` no se usa.
+- **Ramas sin integrar:** `e4-transferencia` (consultar a sus autoras). `Beresten` no se usa.
 
 ## 3. Orden y limpieza pendientes del repo
 
 - `README.md` desactualizado: dice que sólo está el EDA y que `results/` está vacío.
-- La consigna en PDF está dos veces (`Trabajo Práctico Final.pdf` con el acento codificado de dos formas distintas; los archivos son idénticos).
-- `notebooks/ejecutados/04_ejecutado_validacion_fabrid.ipynb.ipynb` tiene la extensión duplicada.
 - Lo que no entre en el informe puede ir a un anexo; el tag `antes-de-ordenar` guarda el estado previo.
 
 ## 4. Material para el informe y el póster
-
 
 - `reports/cisutac/borrador_informe_cisutac.md`: borrador de la sección de datos y resultados de CISUTAC.
 - `docs/guia_conceptual.md`: explicaciones de YOLO, tiles, métricas, anomalías y preguntas probables del oral.
