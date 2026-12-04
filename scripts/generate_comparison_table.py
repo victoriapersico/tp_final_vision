@@ -1,4 +1,4 @@
-"""Junta en una tabla las métricas de todos los experimentos (E1–E4) y la escribe en reports/.
+"""Junta en una tabla las métricas de todos los experimentos (E1–E7) y la escribe en reports/.
 
 Sólo lee archivos versionados en el repositorio (no hace falta tener datos ni GPU):
 
@@ -8,7 +8,13 @@ Sólo lee archivos versionados en el repositorio (no hace falta tener datos ni G
   el texto de sus conclusiones.
 - E3 (FabriD v3, segmentación vs. anomalías): reports/fabrid/04_validacion_v3.json (valid) y las tablas de
   salida del notebook ejecutado 04b (test).
-- Resultados que todavía no existen (test de Holes, YOLO26n, E4): lista PENDIENTES, sin números.
+- E1 con YOLO26n y tres semillas (notebook 02c): reports/cisutac/semillas/<dataset>_resumen.csv (media) y
+  <dataset>_por_semilla.csv (controles).
+- Mejoras sobre la A3 de Holes (sólo valid, YOLO26n, semilla 0): salidas del notebook ejecutado 02d,
+  reports/cisutac/mineria_fotos/holes/ (02f) y reports/cisutac/verificador/holes/ (E6).
+- E5 (PatchCore vs. YOLO por tiles en CISUTAC): reports/cisutac/patchcore_vs_yolo/<dataset>/resultados_*.json.
+- E7 (alerta por imagen en CISUTAC): reports/cisutac/alerta_por_imagen/resumen.csv.
+- Resultados que todavía no existen (modelo final y test de Holes, E4, E7 en FabriD): lista PENDIENTES.
 
 Las celdas de los notebooks se buscan por su código, no por su número. Antes de escribir se controlan
 conteos, umbrales y coherencia entre fuentes; si algo no coincide, el script se detiene y dice qué falló.
@@ -39,6 +45,12 @@ NB_02B = EJECUTADOS / "02b_ejecutado_a3_extendida_holes.ipynb"
 NB_03 = EJECUTADOS / "03_anomalias_raw_fabrid_resultados.ipynb"
 NB_04B = EJECUTADOS / "04b_ejecutado_test_fabrid.ipynb"
 JSON_04 = REPORTS / "fabrid" / "04_validacion_v3.json"
+NB_02D = EJECUTADOS / "02d_mejora_a3_cisutac_ejecutado_holes.ipynb"
+SEMILLAS = REPORTS / "cisutac" / "semillas"
+MINERIA_02F = REPORTS / "cisutac" / "mineria_fotos" / "holes"
+VERIFICADOR = REPORTS / "cisutac" / "verificador" / "holes"
+E5 = REPORTS / "cisutac" / "patchcore_vs_yolo"
+E7 = REPORTS / "cisutac" / "alerta_por_imagen" / "resumen.csv"
 SALIDA_CSV = REPORTS / "tabla_comparativa.csv"
 SALIDA_MD = REPORTS / "tabla_comparativa.md"
 
@@ -53,6 +65,10 @@ COLUMNAS = [
     "auroc_patch", "auroc_patch_ic95_inf", "auroc_patch_ic95_sup", "auroc_imagen", "auroc_imagen_ic95_inf",
     "auroc_imagen_ic95_sup", "auroc_pixel", "aupro_0.3", "precision_patch", "recall_patch", "f1_patch",
     "dice_micro", "iou_micro",
+    # E5: AUROC por tile calculado dentro de cada foto. E7: proporción de imágenes con alerta y con el defecto
+    # encontrado (alguna predicción sobre el umbral con IoU >= 0,1 con una caja anotada).
+    "auroc_dentro_foto", "imagenes_con_alerta", "imagenes_defecto_encontrado",
+    "imagenes_defecto_encontrado_ic95_inf", "imagenes_defecto_encontrado_ic95_sup",
     "segundos_por_unidad", "fuente", "nota",
 ]
 
@@ -91,13 +107,16 @@ VARIANTES_E2 = {
 _E1_H = {"experimento": "E1-H", "dataset": "CISUTAC Holes", "tarea": "detección con cajas",
          "paradigma": "supervisado", "unidad_evaluacion": UNIDAD_CAJA}
 PENDIENTES = [
-    {**_E1_H, "modelo": "YOLO26n", "variante_id": "A3", "variante": "Tiles 640, 1 negativo por positivo",
-     "split": "valid", "fue_a_test": "a definir (issue #7)", "nota": ["En curso en el issue #6."]},
-    {**_E1_H, "modelo": "YOLO11n", "variante_id": "A0", "variante": "Foto completa 640", "split": "test",
-     "nota": ["Test de Holes todavía no evaluado."]},
-    {**_E1_H, "modelo": "YOLO11n o YOLO26n", "variante_id": "A3",
+    {**_E1_H, "modelo": "YOLO26n, modelo final", "variante_id": "A3",
      "variante": "Elegida en el issue #7, con selección de checkpoint según el diagnóstico del issue #5",
-     "split": "test", "nota": ["Test de Holes todavía no evaluado."]},
+     "split": "test", "nota": ["Falta cerrar el issue #7."]},
+    {"experimento": "E5 Holes", "dataset": "CISUTAC Holes", "tarea": "anomalías por tile vs. detección",
+     "paradigma": "anomalías", "modelo": "PatchCore", "variante_id": "", "variante": "PatchCore x1",
+     "split": "test", "unidad_evaluacion": "tile de 256 px", "nota": ["Test de Holes cerrado hasta el issue #7."]},
+    {"experimento": "E7", "dataset": "FabriD v3", "tarea": "alerta por imagen", "paradigma": "supervisado y anomalías",
+     "modelo": "YOLO11n-seg y PatchCore de E3", "variante_id": "", "variante": "Umbral de valid del E3",
+     "split": "test", "unidad_evaluacion": "imagen",
+     "nota": ["Faltan los puntajes y máscaras por imagen del 04b (están en Kaggle)."]},
     {"experimento": "E4", "dataset": "FabriD v3 → CISUTAC (test congelado)", "tarea": "detección con cajas",
      "paradigma": "supervisado", "modelo": "YOLO11n-seg de E3", "variante_id": "",
      "variante": "Transferencia sin ajuste, máscaras convertidas a cajas: hole → agujero, stain → mancha",
@@ -453,15 +472,221 @@ def cargar_e3():
 
 
 # ---------------------------------------------------------------------------------------------------------
+# E1 con YOLO26n y tres semillas (notebook 02c)
+
+def _leer_csv(path):
+    exigir(path.is_file(), f"no existe {path.relative_to(ROOT)}")
+    with path.open(encoding="utf-8") as archivo:
+        return list(csv.DictReader(archivo))
+
+
+def _resumen_semillas(path):
+    """CSV de pandas con encabezado de dos niveles (métrica, estadístico) → {(split, variante): {métrica: {est: v}}}."""
+    with path.open(encoding="utf-8") as archivo:
+        filas = list(csv.reader(archivo))
+    metricas, estadisticos = filas[0], filas[1]
+    resultado = {}
+    for f in filas[3:]:
+        datos = resultado.setdefault((f[0], f[1]), {})
+        for m, e, v in zip(metricas[2:], estadisticos[2:], f[2:]):
+            datos.setdefault(m, {})[e] = float(v)
+    return resultado
+
+
+def cargar_e1_semillas():
+    filas = []
+    for dataset in ("holes", "spots"):
+        por_semilla = _leer_csv(SEMILLAS / f"{dataset}_por_semilla.csv")
+        resumen = _resumen_semillas(SEMILLAS / f"{dataset}_resumen.csv")
+        experimento = EXPERIMENTO_E1[dataset]
+        for (split, variante), datos in sorted(resumen.items()):
+            corridas = [r for r in por_semilla if (r["split"], r["variante"]) == (split, variante)]
+            media = sum(float(r["mAP@0.5"]) for r in corridas) / len(corridas)
+            control(sorted(r["semilla"] for r in corridas) == ["0", "1", "2"]
+                    and math.isclose(media, datos["mAP@0.5"]["mean"], abs_tol=6e-4),
+                    f"E1 YOLO26n {dataset} {split} {variante}: tres semillas y la media coincide con el resumen")
+            imagenes = {r["imagenes"] for r in corridas}
+            exigir(len(imagenes) == 1, f"E1 YOLO26n {dataset} {split}: distinta cantidad de imágenes por semilla")
+            if split == "test" and dataset == "holes":
+                DETALLES.setdefault(f"{experimento}/test",
+                                    f"{imagenes.pop()} capturas originales, {corridas[0]['cajas_reales']} cajas reales")
+            descripcion = {"A0": "Foto completa 640", "A1": "Foto completa 1280",
+                           "A3": "Tiles 640, 1 negativo por positivo" if dataset == "holes"
+                           else "Tiles 640, sin negativos"}[variante]
+            m ={k: datos[k]["mean"] for k in datos}
+            filas.append(fila({
+                "experimento": experimento, "dataset": DATASET_E1[dataset], "tarea": "detección con cajas",
+                "paradigma": "supervisado", "modelo": "YOLO26n, media de 3 semillas", "variante_id": variante,
+                "variante": descripcion, "split": split, "estado": "evaluado", "unidad_evaluacion": UNIDAD_CAJA,
+                "n_evaluadas": int(corridas[0]["imagenes"]), "map50": m["mAP@0.5"], "map50_95": m["mAP@0.5:0.95"],
+                "ap_small": m["AP_small"], "precision_caja": m["precision"], "recall_caja": m["recall"],
+                "f1_caja": m["f1"], "segundos_por_unidad": m["segundos_por_imagen"],
+                "fue_a_test": "sí" if split == "valid" else None,
+                "fuente": (SEMILLAS / f"{dataset}_resumen.csv").relative_to(ROOT).as_posix(),
+                "nota": [f"Media de 3 semillas (02c); desvío del mAP@0.5 {datos['mAP@0.5']['std']:.3f}. "
+                         "Umbral elegido en valid por cada semilla."],
+            }))
+    return filas
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Mejoras sobre la A3 de Holes (sólo valid, YOLO26n, semilla 0)
+
+def _fila_mejora(variante_id, variante, m, deltas, fuente, nota=()):
+    alucinaciones, localizacion = deltas
+    return fila({
+        "experimento": "E1-H mejoras", "dataset": "CISUTAC Holes", "tarea": "detección con cajas",
+        "paradigma": "supervisado", "modelo": "YOLO26n", "variante_id": variante_id, "variante": variante,
+        "split": "valid", "estado": "evaluado", "unidad_evaluacion": UNIDAD_CAJA, "n_evaluadas": 43,
+        "map50": m["mAP@0.5"], "map50_95": m["mAP@0.5:0.95"], "ap_small": m["AP_small"],
+        "precision_caja": m["precision"], "recall_caja": m["recall"], "f1_caja": m["f1"],
+        "umbral_confianza": m["umbral_confianza"], "fue_a_test": "no", "fuente": fuente,
+        "nota": [f"Ganancia de mAP@0.5 si se corrigieran sólo las alucinaciones: {alucinaciones:.3f}; sólo la "
+                 f"localización: {localizacion:.3f}.", *nota],
+    })
+
+
+def cargar_mejoras():
+    numerico = lambda d: {k: (numero(v) if k not in ("modo", "recall (IC 95 %)", "") else v) for k, v in d.items()}
+    filas = []
+
+    # 02f y la referencia A3 (misma corrida que en 02d, 02e y la semilla 0 del 02c)
+    metricas_02f = {r[""]: numerico(r) for r in _leer_csv(MINERIA_02F / "metricas_valid.csv")}
+    deltas_02f = {r["variante"]: r for r in _leer_csv(MINERIA_02F / "delta_map_valid.csv")}
+    referencia = metricas_02f["A3 (sorteados)"]
+    d = deltas_02f["A3 (sorteados)"]
+    filas.append(_fila_mejora("A3", "Referencia: negativos sorteados", referencia,
+                              (float(d["delta_alucinaciones"]), float(d["delta_localizacion"])),
+                              (MINERIA_02F / "metricas_valid.csv").relative_to(ROOT).as_posix()))
+
+    # 02d: tablas de salida del notebook ejecutado
+    n_eval, celda_eval = buscar_celda(NB_02D, 'evals = {"A3 (sorteados)": eval_base}')
+    tabla_eval = next(t for t in tablas_html(celda_eval) if "M2-50% difíciles" in t)
+    n_err, celda_err = buscar_celda(NB_02D, "corridas = [ade.load_run(")
+    tabla_err = next(t for t in tablas_html(celda_err) if any("delta_alucinaciones" in f for f in t.values()))
+    control(math.isclose(numero(tabla_eval["A3 (sorteados)"]["mAP@0.5"]), referencia["mAP@0.5"], abs_tol=1e-3),
+            "Mejoras: la A3 de referencia del 02d y del 02f es la misma corrida (mAP@0.5 igual)")
+    for nombre, fraccion in (("M2-100% difíciles", "1"), ("M2-50% difíciles", "0.5")):
+        m = numerico(tabla_eval[nombre])
+        r = next(v for k, v in tabla_err.items() if f"dificiles{fraccion}_" in k)
+        filas.append(_fila_mejora("M-02d", f"Negativos difíciles por tile ({nombre.split('-')[1]})", m,
+                                  (numero(r["delta_alucinaciones"]), numero(r["delta_localizacion"])),
+                                  fuente_notebook(NB_02D, n_eval)))
+
+    m = metricas_02f["50 % falsas alarmas por foto"]
+    d = deltas_02f["50 % falsas alarmas por foto"]
+    filas.append(_fila_mejora("M-02f", "Negativos difíciles desde falsas alarmas por foto (50 %)", m,
+                              (float(d["delta_alucinaciones"]), float(d["delta_localizacion"])),
+                              (MINERIA_02F / "metricas_valid.csv").relative_to(ROOT).as_posix(),
+                              ["67 candidatos excluidos tras revisión visual."]))
+
+    # E6: verificador de segunda etapa
+    metricas_e6 = {r[""]: numerico(r) for r in _leer_csv(VERIFICADOR / "metricas_valid.csv")}
+    deltas_e6 = {r["corrida"].split("__")[-1]: r for r in _leer_csv(VERIFICADOR / "delta_map.csv")}
+    control(math.isclose(metricas_e6["A3"]["mAP@0.5"], referencia["mAP@0.5"], abs_tol=1e-3),
+            "Mejoras: la A3 de referencia del E6 es la misma corrida que en 02d y 02f")
+    for nombre, clave, variante_id, texto_variante in (
+            ("A3 + verificador", "ver_principal_a0.5", "M-E6", "Verificador de segunda etapa (E6, principal)"),
+            ("A3 + sólo verificador (α = 1)", "ver_principal_a1", "M-E6-abl", "Verificador sin la confianza de YOLO (α = 1)"),
+            ("A3 + verificador sin_contexto", "ver_sin_contexto_a0.5", "M-E6-abl", "Verificador sin contexto (recorte ×1,25)")):
+        d = deltas_e6[clave]
+        nota = []
+        if variante_id == "M-E6":
+            nota.append("Criterio del E6 no cumplido (ver reports/cisutac/verificador/).")
+        filas.append(_fila_mejora(variante_id, texto_variante, metricas_e6[nombre],
+                                  (float(d["delta_alucinaciones"]), float(d["delta_localizacion"])),
+                                  (VERIFICADOR / "metricas_valid.csv").relative_to(ROOT).as_posix(), nota))
+    DETALLES["E1-H mejoras/valid"] = "43 capturas originales, 71 cajas reales; semilla 0"
+    return filas
+
+
+# ---------------------------------------------------------------------------------------------------------
+# E5 — PatchCore vs. YOLO por tiles en CISUTAC
+
+def _e5_fue_a_test(dataset, modelo):
+    test = E5 / dataset / "resultados_test.json"
+    if not test.is_file():
+        return "pendiente (issue #7)"
+    return "sí" if modelo in json.loads(test.read_text(encoding="utf-8"))["auroc_por_tile"] else "no"
+
+
+def cargar_e5():
+    filas = []
+    for dataset in ("spots", "holes"):
+        congelada = json.loads((E5 / dataset / "configuracion_congelada.json").read_text(encoding="utf-8"))
+        for split in ("valid", "test"):
+            path = E5 / dataset / f"resultados_{split}.json"
+            if not path.is_file():
+                continue
+            r = json.loads(path.read_text(encoding="utf-8"))
+            tiles = r["tiles_evaluados"]
+            DETALLES[f"E5 {DATASET_E1[dataset].split()[1]}/{split}"] = (
+                f"{tiles['sanos']} tiles sanos y {tiles['con_defecto']} con defecto")
+            if split == "test":
+                control(bool(r.get("configuracion_commit")),
+                        f"E5 {dataset} test: registra el commit de la configuración congelada antes de abrir test")
+            for modelo, a in r["auroc_por_tile"].items():
+                det = r["deteccion"].get(modelo, {})
+                nota = []
+                clave = next((k for k in a if k.startswith("diferencia_")), None)
+                if clave:
+                    lo, hi = a["ic95_diferencia"]
+                    elegido = clave.removeprefix("diferencia_").removesuffix("_menos_este")
+                    nota.append(f"Diferencia pareada {elegido} − {modelo}: {a[clave]:+.3f} "
+                                f"(IC 95 %: {lo:+.3f} a {hi:+.3f}).")
+                filas.append(fila({
+                    "experimento": f"E5 {DATASET_E1[dataset].split()[1]}", "dataset": DATASET_E1[dataset],
+                    "tarea": "anomalías por tile vs. detección", "paradigma": "anomalías" if modelo.startswith("PatchCore")
+                    else "supervisado", "modelo": modelo.split()[0] if modelo.startswith("PatchCore") else "YOLO11n",
+                    "variante_id": "", "variante": modelo, "split": split, "estado": "evaluado",
+                    "unidad_evaluacion": "tile de 256 px (AUROC) y caja (mAP)", "n_evaluadas": tiles["sanos"] + tiles["con_defecto"],
+                    "auroc_patch": a["AUROC_tile"], "auroc_patch_ic95_inf": a["ic95_AUROC_tile"][0],
+                    "auroc_patch_ic95_sup": a["ic95_AUROC_tile"][1], "auroc_dentro_foto": a["AUROC_dentro_de_foto"],
+                    "map50": det.get("mAP@0.5"), "ap_small": det.get("AP_small"), "recall_caja": det.get("recall"),
+                    "fue_a_test": _e5_fue_a_test(dataset, modelo) if split == "valid" else None,
+                    "fuente": path.relative_to(ROOT).as_posix(), "nota": nota,
+                }))
+        control(congelada is not None, f"E5 {dataset}: configuración congelada versionada antes de test")
+    return filas
+
+
+# ---------------------------------------------------------------------------------------------------------
+# E7 — alerta por imagen en CISUTAC
+
+def cargar_e7():
+    filas = []
+    for r in _leer_csv(E7):
+        experimento = "E7"
+        dataset = DATASET_E1[r["dataset"]]
+        filas.append(fila({
+            "experimento": experimento, "dataset": dataset, "tarea": "alerta por imagen", "paradigma": "supervisado",
+            "modelo": "YOLO11n", "variante_id": r["variante"],
+            "variante": f"{dataset.split()[1]}: " + ("tiles 640" if r["variante"] == "A3" else "foto completa 640"),
+            "corrida": r["corrida"], "split": r["split"], "estado": "evaluado", "unidad_evaluacion": "imagen",
+            "n_evaluadas": int(r["imagenes"]), "umbral_confianza": float(r["umbral"]),
+            "imagenes_con_alerta": float(r["alerta"]), "imagenes_defecto_encontrado": float(r["encontrado_iou01"]),
+            "imagenes_defecto_encontrado_ic95_inf": float(r["encontrado_iou01_ic_inf"]),
+            "imagenes_defecto_encontrado_ic95_sup": float(r["encontrado_iou01_ic_sup"]),
+            "fuente": E7.relative_to(ROOT).as_posix(),
+            "fue_a_test": (("sí" if r["dataset"] == "spots" else "pendiente (issue #7)") if r["split"] == "valid"
+                           else None),
+            "nota": ["Umbral de confianza del E1, elegido en valid; no se eligió uno nuevo."],
+        }))
+    control(len(filas) == 6, "E7: seis corridas (A3 y A0; Holes valid, Spots valid y test)")
+    return filas
+
+# ---------------------------------------------------------------------------------------------------------
 # Salidas
 
-ORDEN_EXPERIMENTO = {"E1-H": 0, "E1-S": 1, "E2": 2, "E3": 3, "E4": 4}
-ORDEN_ID = {"A0": 0, "A1": 1, "A2": 2, "A3": 3, "A3-abl": 4, "B0": 0, "B1": 1, "B2": 2, "B2-abl": 3, "": 0}
+ORDEN_EXPERIMENTO = {"E1-H": 0, "E1-S": 1, "E1-H mejoras": 2, "E2": 3, "E3": 4, "E4": 5, "E5 Spots": 6,
+                     "E5 Holes": 7, "E5": 8, "E7": 9}
+ORDEN_ID = {"A0": 0, "A1": 1, "A2": 2, "A3": 3, "A3-abl": 4, "M-02d": 5, "M-02f": 6, "M-E6": 7, "M-E6-abl": 8,
+            "B0": 0, "B1": 1, "B2": 2, "B2-abl": 3, "": 0}
 
 
 def ordenar(filas):
     return sorted(filas, key=lambda f: (ORDEN_EXPERIMENTO[f["experimento"]], f["split"] != "valid",
-                                        ORDEN_ID[f["variante_id"]], f["estado"] == "pendiente"))
+                                        f["estado"] == "pendiente", ORDEN_ID[f["variante_id"]]))
 
 
 def escribir_csv(filas):
@@ -506,24 +731,58 @@ COLUMNAS_E3 = [
     metrica("AUPRO@0.3", "aupro_0.3"), metrica("Dice", "dice_micro"), metrica("IoU", "iou_micro"),
     metrica("s/imagen", "segundos_por_unidad", negrita=False),
 ]
+COLUMNAS_MEJORAS = [
+    texto("ID", "variante_id"), texto("Variante", "variante"),
+    metrica("mAP@0.5", "map50"), metrica("mAP@0.5:0.95", "map50_95"), metrica("AP_small", "ap_small"),
+    metrica("Precisión", "precision_caja"), metrica("Recall", "recall_caja"), metrica("F1", "f1_caja"),
+    metrica("Umbral conf.", "umbral_confianza", negrita=False, decimales=2),
+]
+COLUMNAS_E5 = [
+    texto("Modelo", "variante"), texto("Paradigma", "paradigma"),
+    metrica("AUROC por tile (IC 95 %)", "auroc_patch", IC_AUROC_PATCH), metrica("AUROC dentro de cada foto", "auroc_dentro_foto"),
+    metrica("mAP@0.5", "map50"), metrica("AP_small", "ap_small"), metrica("Recall de cajas", "recall_caja"),
+]
+COLUMNAS_E7 = [
+    texto("ID", "variante_id"), texto("Variante", "variante"),
+    metrica("Umbral conf.", "umbral_confianza", negrita=False, decimales=2),
+    metrica("Imágenes con alerta", "imagenes_con_alerta", negrita=False),
+    metrica("Defecto encontrado, IoU ≥ 0,1 (IC 95 %)", "imagenes_defecto_encontrado",
+            ("imagenes_defecto_encontrado_ic95_inf", "imagenes_defecto_encontrado_ic95_sup")),
+]
 COLUMNAS_E4 = [texto("Modelo", "modelo"), texto("Variante", "variante"), metrica("mAP@0.5", "map50"),
                metrica("AP_small", "ap_small"), metrica("Recall (IC 95 %)", "recall_caja", IC_RECALL)]
 
 SECCIONES = [
     ("E1-H", "E1-H — CISUTAC Holes: detección de agujeros con cajas (supervisado)", COLUMNAS_E1),
     ("E1-S", "E1-S — CISUTAC Spots: detección de manchas con cajas (supervisado)", COLUMNAS_E1),
+    ("E1-H mejoras", "Mejoras sobre la A3 de Holes (sólo valid)", COLUMNAS_MEJORAS),
     ("E2", "E2 — RAW-FABRID: detección de anomalías (entrenamiento sólo con tela normal)", COLUMNAS_E2),
     ("E3", "E3 — FabriD v3: segmentación supervisada vs. anomalías", COLUMNAS_E3),
     ("E4", "E4 — Transferencia FabriD → CISUTAC sin ajuste", COLUMNAS_E4),
+    ("E5 Spots", "E5 — CISUTAC Spots: PatchCore vs. YOLO sobre los mismos tiles", COLUMNAS_E5),
+    ("E5 Holes", "E5 — CISUTAC Holes: PatchCore vs. YOLO sobre los mismos tiles", COLUMNAS_E5),
+    ("E7", "E7 — Alerta por imagen, «posible defecto, revisar imagen» (análisis adicional)", COLUMNAS_E7),
 ]
 INTRO_SECCION = {
-    "E1-H": "YOLO11n preentrenado en COCO. Compara reducir la foto completa (A0, A1) con recorrerla en tiles (A2, A3).",
+    "E1-H": ("YOLO preentrenado en COCO. Compara reducir la foto completa (A0, A1) con recorrerla en tiles (A2, A3). "
+             "Las filas YOLO11n son del notebook 02, donde se eligieron las variantes en valid; las filas YOLO26n son "
+             "la media de tres semillas del 02c, con las mismas configuraciones."),
     "E1-S": "Mismo diseño que E1-H, con manchas.",
     "E2": "Ningún método ve defectos en entrenamiento. Comparación con un método clásico (B0) y con PaDiM (B1).",
     "E3": ("**Única comparación directa entre paradigmas:** mismas imágenes de test, mismos mapas binarios por "
            "píxel y umbral de cada método fijado en valid. Las métricas por clase del segmentador previstas en el "
            "protocolo todavía no se calcularon."),
     "E4": "Modelo de E3 aplicado sin ajuste al test de CISUTAC, con las métricas de detección de E1.",
+    "E1-H mejoras": ("Intentos de mejorar la A3 de Holes con YOLO26n, semilla 0, sólo valid: negativos difíciles (02d y "
+                     "02f) y verificador de segunda etapa (E6). Ninguno superó a la referencia por el criterio fijado "
+                     "antes de correrlos, así que ninguno fue a test."),
+    "E5 Spots": ("Propuesta del tutor. El tile hace de imagen porque CISUTAC no tiene prendas sanas. YOLO usa las "
+                 "predicciones guardadas del E1 (YOLO11n), sin reentrenar. Configuración de PatchCore congelada en valid."),
+    "E5 Holes": "Mismo diseño que E5 Spots. Test cerrado hasta que se fije el YOLO final de Holes (issue #7).",
+    "E5": "Filas pendientes del E5.",
+    "E7": ("Una imagen recibe alerta si alguna predicción supera el umbral del E1. Cuenta como defecto encontrado si "
+           "alguna de esas predicciones tiene IoU ≥ 0,1 con una caja anotada. CISUTAC no tiene prendas sanas: no se "
+           "mide la tasa de falsas alarmas."),
 }
 # Métricas del resumen de test: (clave, nombre, intervalo). Para E1 el mAP no tiene IC, así que se suma recall.
 RESUMEN = {
@@ -533,6 +792,12 @@ RESUMEN = {
     "E3": [("aupro_0.3", "AUPRO@0.3 (criterio de selección en valid, sin IC)", None),
            ("auroc_imagen", "AUROC por imagen", IC_AUROC_IMAGEN)],
     "E4": [],
+    "E1-H mejoras": [],
+    "E5 Spots": [("auroc_patch", "AUROC por tile", IC_AUROC_PATCH)],
+    "E5 Holes": [],
+    "E5": [],
+    "E7": [("imagenes_defecto_encontrado", "Imágenes con el defecto encontrado",
+            ("imagenes_defecto_encontrado_ic95_inf", "imagenes_defecto_encontrado_ic95_sup"))],
 }
 
 
@@ -586,7 +851,11 @@ def minuscula(frase):
 
 
 def nombre_corto(f):
-    return f"{f['variante_id']} ({f['variante']})" if f["experimento"].startswith("E1") else f"{f['modelo']} ({f['variante']})"
+    if f["experimento"].startswith(("E1", "E7")):
+        return f"{f['variante_id']} ({f['variante']})"
+    if f["experimento"].startswith("E5"):
+        return f["variante"]
+    return f"{f['modelo']} ({f['variante']})"
 
 
 def valor_con_ic(f, clave, ic):
@@ -600,26 +869,33 @@ def resumen_test(experimento, filas):
     pendientes = [f for f in test if f["estado"] == "pendiente"]
     titulo = next(t for e, t, _ in SECCIONES if e == experimento).split(":")[0]
     partes = []
+    modelos = sorted({f["modelo"] for f in evaluadas}, key=lambda m: [f["modelo"] for f in evaluadas].index(m))
     for clave, nombre, ic in RESUMEN[experimento]:
-        if len(evaluadas) < 2:
-            break
-        mejor, *otras = sorted(evaluadas, key=lambda f: -f[clave])
-        comparaciones = []
-        for o in otras:
-            frase = f"{nombre_corto(o)} {valor_con_ic(o, clave, ic)}"
-            if ic:
-                superponen = mejor[ic[0]] <= o[ic[1]] and o[ic[0]] <= mejor[ic[1]]
-                frase += f": los IC {'se superponen' if superponen else 'no se superponen'}"
-            comparaciones.append(frase)
-        partes.append(f"{nombre}: mayor en {nombre_corto(mejor)} {valor_con_ic(mejor, clave, ic)}, frente a "
-                      + "; frente a ".join(comparaciones) + ".")
+        # Se compara dentro de un mismo modelo (en E1 conviven YOLO11n y la media de YOLO26n con 3 semillas).
+        for modelo in modelos:
+            grupo = [f for f in evaluadas if f[clave] is not None and (f["modelo"] == modelo or experimento.startswith("E5"))]
+            if len(grupo) < 2:
+                continue
+            mejor, *otras = sorted(grupo, key=lambda f: -f[clave])
+            comparaciones = []
+            for o in otras:
+                frase = f"{nombre_corto(o)} {valor_con_ic(o, clave, ic)}"
+                if ic and mejor[ic[0]] is not None and o[ic[0]] is not None:
+                    superponen = mejor[ic[0]] <= o[ic[1]] and o[ic[0]] <= mejor[ic[1]]
+                    frase += f": los IC {'se superponen' if superponen else 'no se superponen'}"
+                comparaciones.append(frase)
+            prefijo = f"{nombre}, {modelo}" if len(modelos) > 1 and not experimento.startswith("E5") else nombre
+            partes.append(f"{prefijo}: mayor en {nombre_corto(mejor)} {valor_con_ic(mejor, clave, ic)}, frente a "
+                          + "; frente a ".join(comparaciones) + ".")
+            if experimento.startswith("E5"):
+                break
     if experimento in DIFERENCIAS:
         partes.append(DIFERENCIAS[experimento])
     por_motivo = {}
     for f in pendientes:
         por_motivo.setdefault(minuscula(" ".join(f["nota"]).rstrip(".")), []).append(etiqueta(f))
     partes += [f"Pendiente, {motivo}: {'; '.join(etiquetas)}." for motivo, etiquetas in por_motivo.items()]
-    return f"- **{titulo}.** " + " ".join(partes)
+    return f"- **{titulo}.** " + " ".join(partes) if partes else None
 
 
 def nota_a1(filas):
@@ -630,9 +906,9 @@ def nota_a1(filas):
         a1 = next(f for f in valid if f["variante_id"] == "A1")
         tiles = max((f for f in valid if f["variante_id"].startswith("A3")), key=lambda f: f["map50"])
         partes.append(f"{dataset}: A1 {a1['map50']:.3f} frente a {tiles['map50']:.3f} de {nombre_corto(tiles)}")
-    return ("> **Nota sobre E1.** La A1 (foto completa a 1280) quedó cerca de la A3 en valid pero no fue a test, así "
-            "que todavía no se puede afirmar que los tiles le ganen a subir la resolución. mAP@0.5 en valid — "
-            + "; ".join(partes) + ".")
+    return ("> **Nota sobre E1.** Con YOLO11n (notebook 02), la A1 (foto completa a 1280) no fue a test. mAP@0.5 en "
+            "valid — " + "; ".join(partes) + ". La comparación A3 contra A1 en test está en las filas YOLO26n (02c, "
+            "media de tres semillas): la A3 supera a la A1 en cada semilla, en Holes y en Spots.")
 
 
 def escribir_md(filas):
@@ -648,7 +924,8 @@ def escribir_md(filas):
         "split** (columna `grupo_comparacion` del CSV).",
         "- mAP (cajas, E1), AUROC por patch (E2) y AUROC por imagen o píxel (E3) responden preguntas distintas: un "
         "número mayor en un experimento no indica un método mejor que otro de otro experimento.",
-        "- Supervisado vs. anomalías sólo se compara directamente en **E3 (FabriD)**, con las mismas imágenes de test.",
+        "- Supervisado vs. anomalías se compara directamente en **E3 (FabriD)**, con las mismas imágenes de test, y en "
+        "**E5 (CISUTAC)**, con los mismos tiles. E7 mide por imagen, no por caja.",
         "- Valid se usó para elegir variantes, umbrales y épocas; test se evaluó una sola vez con lo elegido en valid.",
         "- IC 95 % por bootstrap: E1 remuestrea capturas (recall y F1), E2 agrupa por imagen madre (AUROC por patch) "
         "y E3 está pareado por `source_id` (AUROC por imagen, sólo test). Si los IC individuales se superponen no se "
@@ -660,7 +937,7 @@ def escribir_md(filas):
         "## Resumen de test",
         "",
     ]
-    lineas += [resumen_test(e, filas) for e, _, _ in SECCIONES]
+    lineas += [linea for linea in (resumen_test(e, filas) for e, _, _ in SECCIONES) if linea]
     lineas += ["", nota_a1(filas)]
     for experimento, titulo, columnas in SECCIONES:
         lineas += ["", f"## {titulo}", "", INTRO_SECCION[experimento]]
@@ -681,7 +958,8 @@ def escribir_md(filas):
 
 
 def main():
-    filas = cargar_e1() + cargar_e2() + cargar_e3() + [fila({**p, "estado": "pendiente"}) for p in PENDIENTES]
+    filas = (cargar_e1() + cargar_e1_semillas() + cargar_mejoras() + cargar_e2() + cargar_e3() + cargar_e5()
+             + cargar_e7() + [fila({**p, "estado": "pendiente"}) for p in PENDIENTES])
     claves = [(f["grupo_comparacion"], f["modelo"], f["variante_id"], f["variante"]) for f in filas]
     control(len(claves) == len(set(claves)), f"{len(filas)} filas sin repetir modelo y variante dentro de un grupo")
     filas = ordenar(filas)
