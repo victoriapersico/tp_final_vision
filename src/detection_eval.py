@@ -272,8 +272,12 @@ SIZE_RATIO_RANGE = (0.5, 2.0)
 
 
 def size_ratio(pred_box, true_box):
-    """Lado equivalente de la predicción dividido por el del defecto real (sqrt(ancho·alto) de cada caja)."""
-    return math.sqrt(pred_box[2] * pred_box[3]) / math.sqrt(true_box[2] * true_box[3])
+    """Lado equivalente de la predicción dividido por el del defecto real (sqrt(ancho·alto) de cada caja).
+
+    Una predicción degenerada (ancho o alto ≤ 0; YOLO26n da unas pocas, con confianza muy baja) tiene lado 0, así
+    que nunca cumple el criterio "centro + tamaño" (si su área es negativa, además se ignora; `match_by_criterion`).
+    """
+    return math.sqrt(max(pred_box[2], 0) * max(pred_box[3], 0)) / math.sqrt(true_box[2] * true_box[3])
 
 
 def match_by_criterion(gt, predictions, criterion="centro", threshold=0.5, score_threshold=0.0, max_dets=100):
@@ -285,8 +289,10 @@ def match_by_criterion(gt, predictions, criterion="centro", threshold=0.5, score
     - "iou": IoU ≥ `threshold`; entre los que cumplen, el de mayor IoU (el emparejamiento de pycocotools);
     - "centro": `center_distance` ≤ `threshold` (el k); entre los que cumplen, el de centro más cercano;
     - "centro_tamano": como "centro", y además `size_ratio` dentro de `SIZE_RATIO_RANGE` (extremos incluidos).
-    Devuelve por foto, en ese orden, la confianza, el índice en `predictions` y si fue acierto cada predicción,
-    la cantidad de defectos reales y si cada uno (en el orden de `gt`) quedó encontrado.
+    Como en pycocotools, una predicción que no acierta y tiene área ancho·alto negativa (caja degenerada) queda
+    fuera del rango de áreas y se ignora: no cuenta como falso positivo.
+    Devuelve por foto, en ese orden, la confianza, el índice en `predictions`, si fue acierto y si se ignora cada
+    predicción, la cantidad de defectos reales y si cada uno (en el orden de `gt`) quedó encontrado.
     """
     if criterion not in ("iou", "centro", "centro_tamano"):
         raise ValueError(f"criterio desconocido: {criterion}")
@@ -320,8 +326,9 @@ def match_by_criterion(gt, predictions, criterion="centro", threshold=0.5, score
             if best is not None:
                 found[best] = True
             hits.append(best is not None)
+        ignored = [not hit and p["bbox"][2] * p["bbox"][3] < 0 for hit, (_, p) in zip(hits, ranked)]
         matched[image_id] = {"puntajes": [p["score"] for _, p in ranked], "indices": [i for i, _ in ranked],
-                             "aciertos": hits, "defectos": len(boxes), "encontrados": found}
+                             "aciertos": hits, "ignoradas": ignored, "defectos": len(boxes), "encontrados": found}
     return matched
 
 
@@ -337,8 +344,11 @@ def average_precision(matched, image_ids=None):
     n_true = sum(matched[i]["defectos"] for i in image_ids)
     if not n_true:
         return None
-    scores = np.array([s for i in image_ids for s in matched[i]["puntajes"]], dtype=float)
-    hits = np.array([h for i in image_ids for h in matched[i]["aciertos"]], dtype=bool)
+    kept = [(s, h) for i in image_ids
+            for s, h, ignored in zip(matched[i]["puntajes"], matched[i]["aciertos"], matched[i]["ignoradas"])
+            if not ignored]
+    scores = np.array([s for s, _ in kept], dtype=float)
+    hits = np.array([h for _, h in kept], dtype=bool)
     if not len(scores):
         return 0.0
     order = np.argsort(-scores, kind="mergesort")

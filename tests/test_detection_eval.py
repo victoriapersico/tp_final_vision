@@ -96,10 +96,19 @@ def test_centro_tamano_exige_lado_entre_la_mitad_y_el_doble():
         predictions = [{"image_id": 1, "bbox": [110 - side / 2, 110 - side / 2, side, side], "score": 0.8}]
         assert close(center_distance_ap(gt, predictions, 0.5), 1.0)
         assert close(center_distance_ap(gt, predictions, 0.5, check_size=True), 1.0 if hit else 0.0)
+    # Una caja degenerada (alto negativo) con el centro en el defecto acierta por distancia, pero no por tamaño.
+    predictions = [{"image_id": 1, "bbox": [100, 111, 20, -2], "score": 0.8}]
+    assert close(center_distance_ap(gt, predictions, 0.5), 1.0)
+    assert close(center_distance_ap(gt, predictions, 0.5, check_size=True), 0.0)
 
 
 def test_ap_por_iou_coincide_con_pycocotools():
     gt, predictions = synthetic(0)
+    # Cajas degeneradas como las que da a veces YOLO26n: pycocotools ignora las de área negativa.
+    first = gt["annotations"][0]
+    predictions += [{"image_id": first["image_id"], "bbox": [*first["bbox"][:3], -2.0], "score": 0.95},
+                    {"image_id": 2, "bbox": [500, 500, -3.0, 10.0], "score": 0.9},
+                    {"image_id": 3, "bbox": [400, 400, 0.0, 10.0], "score": 0.85}]
     assert abs(iou_ap(gt, predictions) - coco_ap(gt, predictions)["mAP@0.5"]) < 1e-12
 
 
