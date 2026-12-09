@@ -1,4 +1,4 @@
-"""Tests chicos de la métrica por distancia entre centros (src/detection_eval.py).
+"""Tests chicos de la métrica por distancia entre centros y su bootstrap pareado (src/detection_eval.py).
 
 Corren sin pytest: python tests/test_detection_eval.py (con pytest también: python -m pytest tests).
 """
@@ -9,8 +9,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from detection_eval import (average_precision, center_distance, center_distance_ap, coco_ap, match_by_criterion,
-                            xywh_to_xyxy)
+                            paired_bootstrap_ap, xywh_to_xyxy)
 from eda_utils import box_iou
+from verificador import paired_bootstrap_map
 
 
 def make_gt(boxes_by_image):
@@ -28,6 +29,27 @@ def iou_ap(gt, predictions):
 def close(a, b):
     # Como pycocotools, la precisión es tp / (tp + fp + ε): con una sola predicción el AP es 1 − 2e-16.
     return abs(a - b) < 1e-9
+
+
+def synthetic(seed, n_images=15, crowded_image=1):
+    """Defectos al azar y predicciones con aciertos, cajas corridas, duplicados y falsas alarmas.
+
+    La foto `crowded_image` tiene 150 falsas alarmas, para pasar el tope de 100 predicciones por foto de COCO.
+    """
+    rng = random.Random(seed)
+    boxes = {i: [[rng.uniform(0, 800), rng.uniform(0, 800), rng.uniform(4, 120), rng.uniform(4, 120)]
+                 for _ in range(rng.randint(0, 6))] for i in range(1, n_images + 1)}
+    predictions = []
+    for i, bs in boxes.items():
+        for b in bs:
+            for _ in range(rng.randint(0, 3)):
+                jitter = [b[0] + rng.gauss(0, b[2] / 4), b[1] + rng.gauss(0, b[3] / 4),
+                          b[2] * rng.uniform(0.6, 1.5), b[3] * rng.uniform(0.6, 1.5)]
+                predictions.append({"image_id": i, "bbox": jitter, "score": round(rng.random(), 2)})
+        for _ in range(150 if i == crowded_image else rng.randint(0, 8)):
+            predictions.append({"image_id": i, "score": round(rng.random(), 2),
+                                "bbox": [rng.uniform(0, 900), rng.uniform(0, 900), rng.uniform(4, 80), rng.uniform(4, 80)]})
+    return make_gt(boxes), predictions
 
 
 def test_predicciones_perfectas_dan_ap_1():
@@ -67,24 +89,36 @@ def test_cada_defecto_se_usa_una_vez():
     assert close(coco_ap(gt, predictions)["mAP@0.5"], expected)
 
 
+def test_centro_tamano_exige_lado_entre_la_mitad_y_el_doble():
+    # Defecto de 20 × 20 px; las tres predicciones tienen el mismo centro (distancia 0) y lado 1,5, 2 y 3 veces.
+    gt = make_gt({1: [[100, 100, 20, 20]]})
+    for side, hit in ((30, True), (40, True), (60, False)):
+        predictions = [{"image_id": 1, "bbox": [110 - side / 2, 110 - side / 2, side, side], "score": 0.8}]
+        assert close(center_distance_ap(gt, predictions, 0.5), 1.0)
+        assert close(center_distance_ap(gt, predictions, 0.5, check_size=True), 1.0 if hit else 0.0)
+
+
 def test_ap_por_iou_coincide_con_pycocotools():
-    # Datos sintéticos con aciertos, cajas corridas, duplicados, falsas alarmas y una foto con 150 predicciones
-    # (el tope de COCO es 100 por foto).
-    rng = random.Random(0)
-    boxes = {i: [[rng.uniform(0, 800), rng.uniform(0, 800), rng.uniform(4, 120), rng.uniform(4, 120)]
-                 for _ in range(rng.randint(0, 6))] for i in range(1, 16)}
-    gt = make_gt(boxes)
-    predictions = []
-    for i, bs in boxes.items():
-        for b in bs:
-            for _ in range(rng.randint(0, 3)):
-                jitter = [b[0] + rng.gauss(0, b[2] / 4), b[1] + rng.gauss(0, b[3] / 4),
-                          b[2] * rng.uniform(0.6, 1.5), b[3] * rng.uniform(0.6, 1.5)]
-                predictions.append({"image_id": i, "bbox": jitter, "score": round(rng.random(), 2)})
-        for _ in range(150 if i == 1 else rng.randint(0, 8)):
-            predictions.append({"image_id": i, "score": round(rng.random(), 2),
-                                "bbox": [rng.uniform(0, 900), rng.uniform(0, 900), rng.uniform(4, 80), rng.uniform(4, 80)]})
+    gt, predictions = synthetic(0)
     assert abs(iou_ap(gt, predictions) - coco_ap(gt, predictions)["mAP@0.5"]) < 1e-12
+
+
+def test_bootstrap_pareado_replica_paired_bootstrap_map():
+    # Con el criterio IoU, paired_bootstrap_ap tiene que dar lo mismo que paired_bootstrap_map (pycocotools).
+    gt, predictions_a = synthetic(1)
+    _, predictions_b = synthetic(1)  # mismos defectos
+    rng = random.Random(2)
+    # Otra variante: las mismas cajas con otras confianzas (entre 0 y 1, como las de YOLO).
+    predictions_b = [dict(p, score=min(1.0, max(0.0, p["score"] + rng.uniform(-0.3, 0.3)))) for p in predictions_b]
+    expected = paired_bootstrap_map(gt, predictions_a, predictions_b, n=30, seed=0)
+    result = paired_bootstrap_ap(match_by_criterion(gt, predictions_a, "iou", 0.5),
+                                 match_by_criterion(gt, predictions_b, "iou", 0.5), n=30, seed=0)
+    assert result["remuestreos"] == expected["remuestreos"]
+    assert result["fraccion_mayor_a_0"] == expected["fraccion_mayor_a_0"]
+    for key in ("diferencia", "ic95"):
+        for got, want in zip([result[key]] if key == "diferencia" else result[key],
+                             [expected[key]] if key == "diferencia" else expected[key]):
+            assert abs(got - want) < 1e-12, (key, got, want)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,9 @@ recall por rango de tamaño, intervalos por bootstrap de imágenes y la descompo
 Como alternativa al IoU, `center_distance_ap` da el AP con un criterio de acierto por distancia entre
 centros (el centro predicho a ≤ k·l del centro del defecto, con l = sqrt(ancho·alto) de la caja real), con
 el mismo emparejamiento y la misma interpolación que pycocotools (`match_by_criterion`, `average_precision`).
+Como criterio secundario, "centro + tamaño" exige además que el lado de la predicción esté entre 0,5 y 2 veces
+el del defecto. `paired_bootstrap_ap` compara dos variantes con el bootstrap pareado por foto de
+`verificador.paired_bootstrap_map`.
 """
 
 from __future__ import annotations
@@ -263,6 +266,16 @@ def center_distance(pred_box, true_box):
     return math.hypot(dx, dy) / math.sqrt(true_box[2] * true_box[3])
 
 
+# Criterio secundario "centro + tamaño" (fijado antes de mirar test): además de la distancia entre centros, el
+# lado equivalente de la predicción tiene que estar entre la mitad y el doble del lado del defecto.
+SIZE_RATIO_RANGE = (0.5, 2.0)
+
+
+def size_ratio(pred_box, true_box):
+    """Lado equivalente de la predicción dividido por el del defecto real (sqrt(ancho·alto) de cada caja)."""
+    return math.sqrt(pred_box[2] * pred_box[3]) / math.sqrt(true_box[2] * true_box[3])
+
+
 def match_by_criterion(gt, predictions, criterion="centro", threshold=0.5, score_threshold=0.0, max_dets=100):
     """Empareja como COCO, con IoU o con distancia entre centros, y guarda la confianza de cada predicción.
 
@@ -270,12 +283,14 @@ def match_by_criterion(gt, predictions, criterion="centro", threshold=0.5, score
     recorren de mayor a menor confianza. Cada una se queda con el defecto real todavía libre que mejor cumpla
     el criterio, y cada defecto se usa una sola vez:
     - "iou": IoU ≥ `threshold`; entre los que cumplen, el de mayor IoU (el emparejamiento de pycocotools);
-    - "centro": `center_distance` ≤ `threshold` (el k); entre los que cumplen, el de centro más cercano.
+    - "centro": `center_distance` ≤ `threshold` (el k); entre los que cumplen, el de centro más cercano;
+    - "centro_tamano": como "centro", y además `size_ratio` dentro de `SIZE_RATIO_RANGE` (extremos incluidos).
     Devuelve por foto, en ese orden, la confianza, el índice en `predictions` y si fue acierto cada predicción,
     la cantidad de defectos reales y si cada uno (en el orden de `gt`) quedó encontrado.
     """
-    if criterion not in ("iou", "centro"):
+    if criterion not in ("iou", "centro", "centro_tamano"):
         raise ValueError(f"criterio desconocido: {criterion}")
+    low, high = SIZE_RATIO_RANGE
     truths, preds = defaultdict(list), defaultdict(list)
     for a in gt["annotations"]:
         truths[a["image_id"]].append(a["bbox"])
@@ -290,12 +305,15 @@ def match_by_criterion(gt, predictions, criterion="centro", threshold=0.5, score
         ranked = sorted(preds[image_id], key=lambda item: -item[1]["score"])[:max_dets]  # estable, como COCO
         hits = []
         for _, p in ranked:
-            # Similitud: mayor es mejor. Para el centro se usa la distancia con signo menos.
+            # Similitud: mayor es mejor. Para el centro se usa la distancia con signo menos; con "centro_tamano",
+            # un defecto de tamaño fuera de rango queda en -inf para que nunca cumpla.
             if criterion == "iou":
                 similarity = [box_iou(xywh_to_xyxy(p["bbox"]), xywh_to_xyxy(b)) for b in boxes]
                 limit = threshold
             else:
-                similarity = [-center_distance(p["bbox"], b) for b in boxes]
+                similarity = [-center_distance(p["bbox"], b)
+                              if criterion == "centro" or low <= size_ratio(p["bbox"], b) <= high else -math.inf
+                              for b in boxes]
                 limit = -threshold
             free = [j for j in range(len(boxes)) if not found[j] and similarity[j] >= limit]
             best = max(free, key=similarity.__getitem__, default=None)
@@ -333,11 +351,36 @@ def average_precision(matched, image_ids=None):
     return float(np.where(reached, precision[np.minimum(positions, len(precision) - 1)], 0.0).mean())
 
 
-def center_distance_ap(gt, predictions, k=0.5, max_dets=100):
+def center_distance_ap(gt, predictions, k=0.5, max_dets=100, check_size=False):
     """AP por distancia entre centros: una predicción acierta si su centro está a ≤ k·l del de un defecto libre.
 
     Mismo emparejamiento voraz, mismo tope de predicciones por foto y misma interpolación que el mAP@0.5 de
     `coco_ap`; sólo cambia el criterio de acierto. El mAP@0.5 con este mismo código es
-    `average_precision(match_by_criterion(gt, predictions, "iou", 0.5))`.
+    `average_precision(match_by_criterion(gt, predictions, "iou", 0.5))`. Con `check_size`, el criterio
+    secundario "centro + tamaño" (`SIZE_RATIO_RANGE`).
     """
-    return average_precision(match_by_criterion(gt, predictions, "centro", k, max_dets=max_dets))
+    criterion = "centro_tamano" if check_size else "centro"
+    return average_precision(match_by_criterion(gt, predictions, criterion, k, max_dets=max_dets))
+
+
+def paired_bootstrap_ap(matched_a, matched_b, n=1000, seed=0):
+    """Diferencia AP(b) − AP(a) con intervalo del 95 %, remuestreando fotos (las mismas para las dos variantes).
+
+    Replica el procedimiento de `verificador.paired_bootstrap_map` (mismo generador, mismas fotos sorteadas,
+    remuestreos sin defectos descartados, intervalo percentil), pero sobre emparejamientos de
+    `match_by_criterion` (de las dos variantes, con el mismo `gt` y el mismo criterio), así sirve para el AP por
+    distancia entre centros. Una foto repetida cuenta dos veces, como en un test más grande.
+    """
+    rng = random.Random(seed)
+    ids = list(matched_a)  # el orden de gt["images"], como paired_bootstrap_map
+    point = average_precision(matched_b) - average_precision(matched_a)
+    diffs = []
+    for _ in range(n):
+        sample = rng.choices(ids, k=len(ids))
+        if not sum(matched_a[i]["defectos"] for i in sample):
+            continue
+        diffs.append(average_precision(matched_b, sample) - average_precision(matched_a, sample))
+    diffs.sort()
+    return {"diferencia": point,
+            "ic95": (diffs[int(0.025 * len(diffs))], diffs[min(int(0.975 * len(diffs)), len(diffs) - 1)]),
+            "remuestreos": len(diffs), "fraccion_mayor_a_0": sum(d > 0 for d in diffs) / len(diffs)}
