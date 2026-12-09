@@ -7,14 +7,24 @@ mAP@0.5, mAP@0.5:0.95 y AP_small se calculan con pycocotools (implementación de
 El resto agrega lo que pycocotools no reporta: precisión/recall/F1 con un umbral de confianza fijo,
 recall por rango de tamaño, intervalos por bootstrap de imágenes y la descomposición de errores
 (`error_breakdown`, `error_deltas`).
+
+Como alternativa al IoU, `center_distance_ap` da el AP con un criterio de acierto por distancia entre
+centros (el centro predicho a ≤ k·l del centro del defecto, con l = sqrt(ancho·alto) de la caja real), con
+el mismo emparejamiento y la misma interpolación que pycocotools (`match_by_criterion`, `average_precision`).
+Como criterio secundario, "centro + tamaño" exige además que el lado de la predicción esté entre 0,5 y 2 veces
+el del defecto. `paired_bootstrap_ap` compara dos variantes con el bootstrap pareado por foto de
+`verificador.paired_bootstrap_map`.
 """
 
 from __future__ import annotations
 
 import contextlib
 import io
+import math
 import random
 from collections import Counter, defaultdict
+
+import numpy as np
 
 from eda_utils import SIZE_EDGES, box_iou
 
@@ -235,3 +245,152 @@ def error_deltas(gt, predictions, iou_threshold=0.5, background_iou=0.1, max_det
         # Sin cajas reales (p. ej. si no se detectó ninguna) el mAP no está definido.
         result[f"delta_{kind}"] = None if fixed is None or base is None else fixed - base
     return result
+
+
+# --------------------------------------------------------------------------------------------------
+# Distancia entre centros: alternativa al IoU como criterio de acierto
+# --------------------------------------------------------------------------------------------------
+
+# Los 101 puntos de recall (0, 0,01, ..., 1) en los que pycocotools promedia la precisión.
+RECALL_POINTS = np.linspace(0.0, 1.0, 101)
+
+
+def center_distance(pred_box, true_box):
+    """Distancia entre los centros de dos cajas [x, y, ancho, alto], medida en lados de la caja real.
+
+    El lado de la caja real es l = sqrt(ancho * alto). Un 0,5 quiere decir que el centro predicho está a medio
+    lado del centro del defecto, sin importar cuánto mida la caja predicha.
+    """
+    dx = (pred_box[0] + pred_box[2] / 2) - (true_box[0] + true_box[2] / 2)
+    dy = (pred_box[1] + pred_box[3] / 2) - (true_box[1] + true_box[3] / 2)
+    return math.hypot(dx, dy) / math.sqrt(true_box[2] * true_box[3])
+
+
+# Criterio secundario "centro + tamaño" (fijado antes de mirar test): además de la distancia entre centros, el
+# lado equivalente de la predicción tiene que estar entre la mitad y el doble del lado del defecto.
+SIZE_RATIO_RANGE = (0.5, 2.0)
+
+
+def size_ratio(pred_box, true_box):
+    """Lado equivalente de la predicción dividido por el del defecto real (sqrt(ancho·alto) de cada caja).
+
+    Una predicción degenerada (ancho o alto ≤ 0; YOLO26n da unas pocas, con confianza muy baja) tiene lado 0, así
+    que nunca cumple el criterio "centro + tamaño" (si su área es negativa, además se ignora; `match_by_criterion`).
+    """
+    return math.sqrt(max(pred_box[2], 0) * max(pred_box[3], 0)) / math.sqrt(true_box[2] * true_box[3])
+
+
+def match_by_criterion(gt, predictions, criterion="centro", threshold=0.5, score_threshold=0.0, max_dets=100):
+    """Empareja como COCO, con IoU o con distancia entre centros, y guarda la confianza de cada predicción.
+
+    En cada foto se toman las `max_dets` predicciones de mayor confianza (como COCO; None = todas) y se
+    recorren de mayor a menor confianza. Cada una se queda con el defecto real todavía libre que mejor cumpla
+    el criterio, y cada defecto se usa una sola vez:
+    - "iou": IoU ≥ `threshold`; entre los que cumplen, el de mayor IoU (el emparejamiento de pycocotools);
+    - "centro": `center_distance` ≤ `threshold` (el k); entre los que cumplen, el de centro más cercano;
+    - "centro_tamano": como "centro", y además `size_ratio` dentro de `SIZE_RATIO_RANGE` (extremos incluidos).
+    Como en pycocotools, una predicción que no acierta y tiene área ancho·alto negativa (caja degenerada) queda
+    fuera del rango de áreas y se ignora: no cuenta como falso positivo.
+    Devuelve por foto, en ese orden, la confianza, el índice en `predictions`, si fue acierto y si se ignora cada
+    predicción, la cantidad de defectos reales y si cada uno (en el orden de `gt`) quedó encontrado.
+    """
+    if criterion not in ("iou", "centro", "centro_tamano"):
+        raise ValueError(f"criterio desconocido: {criterion}")
+    low, high = SIZE_RATIO_RANGE
+    truths, preds = defaultdict(list), defaultdict(list)
+    for a in gt["annotations"]:
+        truths[a["image_id"]].append(a["bbox"])
+    for index, p in enumerate(predictions):
+        if p["score"] >= score_threshold:
+            preds[p["image_id"]].append((index, p))
+    matched = {}
+    for image in gt["images"]:
+        image_id = image["id"]
+        boxes = truths[image_id]
+        found = [False] * len(boxes)
+        ranked = sorted(preds[image_id], key=lambda item: -item[1]["score"])[:max_dets]  # estable, como COCO
+        hits = []
+        for _, p in ranked:
+            # Similitud: mayor es mejor. Para el centro se usa la distancia con signo menos; con "centro_tamano",
+            # un defecto de tamaño fuera de rango queda en -inf para que nunca cumpla.
+            if criterion == "iou":
+                similarity = [box_iou(xywh_to_xyxy(p["bbox"]), xywh_to_xyxy(b)) for b in boxes]
+                limit = threshold
+            else:
+                similarity = [-center_distance(p["bbox"], b)
+                              if criterion == "centro" or low <= size_ratio(p["bbox"], b) <= high else -math.inf
+                              for b in boxes]
+                limit = -threshold
+            free = [j for j in range(len(boxes)) if not found[j] and similarity[j] >= limit]
+            best = max(free, key=similarity.__getitem__, default=None)
+            if best is not None:
+                found[best] = True
+            hits.append(best is not None)
+        ignored = [not hit and p["bbox"][2] * p["bbox"][3] < 0 for hit, (_, p) in zip(hits, ranked)]
+        matched[image_id] = {"puntajes": [p["score"] for _, p in ranked], "indices": [i for i, _ in ranked],
+                             "aciertos": hits, "ignoradas": ignored, "defectos": len(boxes), "encontrados": found}
+    return matched
+
+
+def average_precision(matched, image_ids=None):
+    """AP con la interpolación de 101 puntos de recall de pycocotools (`COCOeval.accumulate`).
+
+    `matched` sale de `match_by_criterion`. Las predicciones de todas las fotos se ordenan por confianza, la
+    precisión se reemplaza por la mejor precisión a igual o mayor recall y se promedia en los 101 puntos
+    (0 donde el recall no llega). `image_ids` admite fotos repetidas, para un bootstrap por foto. Devuelve None
+    si no hay defectos reales, como pycocotools.
+    """
+    image_ids = sorted(matched) if image_ids is None else image_ids  # pycocotools recorre los ids ordenados
+    n_true = sum(matched[i]["defectos"] for i in image_ids)
+    if not n_true:
+        return None
+    kept = [(s, h) for i in image_ids
+            for s, h, ignored in zip(matched[i]["puntajes"], matched[i]["aciertos"], matched[i]["ignoradas"])
+            if not ignored]
+    scores = np.array([s for s, _ in kept], dtype=float)
+    hits = np.array([h for _, h in kept], dtype=bool)
+    if not len(scores):
+        return 0.0
+    order = np.argsort(-scores, kind="mergesort")
+    tp = np.cumsum(hits[order], dtype=float)
+    fp = np.cumsum(~hits[order], dtype=float)
+    recall = tp / n_true
+    precision = np.maximum.accumulate((tp / (tp + fp + np.spacing(1)))[::-1])[::-1]
+    positions = np.searchsorted(recall, RECALL_POINTS, side="left")
+    reached = positions < len(precision)
+    return float(np.where(reached, precision[np.minimum(positions, len(precision) - 1)], 0.0).mean())
+
+
+def center_distance_ap(gt, predictions, k=0.5, max_dets=100, check_size=False):
+    """AP por distancia entre centros: una predicción acierta si su centro está a ≤ k·l del de un defecto libre.
+
+    Mismo emparejamiento voraz, mismo tope de predicciones por foto y misma interpolación que el mAP@0.5 de
+    `coco_ap`; sólo cambia el criterio de acierto. El mAP@0.5 con este mismo código es
+    `average_precision(match_by_criterion(gt, predictions, "iou", 0.5))`. Con `check_size`, el criterio
+    secundario "centro + tamaño" (`SIZE_RATIO_RANGE`).
+    """
+    criterion = "centro_tamano" if check_size else "centro"
+    return average_precision(match_by_criterion(gt, predictions, criterion, k, max_dets=max_dets))
+
+
+def paired_bootstrap_ap(matched_a, matched_b, n=1000, seed=0):
+    """Diferencia AP(b) − AP(a) con intervalo del 95 %, remuestreando fotos (las mismas para las dos variantes).
+
+    Replica el procedimiento de `verificador.paired_bootstrap_map` (mismo generador, mismas fotos sorteadas,
+    remuestreos sin defectos descartados, intervalo percentil), pero sobre emparejamientos de
+    `match_by_criterion` (de las dos variantes, con el mismo `gt` y el mismo criterio), así sirve para el AP por
+    distancia entre centros. Una foto repetida cuenta dos veces, como en un test más grande.
+    """
+    rng = random.Random(seed)
+    ids = list(matched_a)  # el orden de gt["images"], como paired_bootstrap_map
+    point = average_precision(matched_b) - average_precision(matched_a)
+    diffs = []
+    for _ in range(n):
+        sample = rng.choices(ids, k=len(ids))
+        if not sum(matched_a[i]["defectos"] for i in sample):
+            continue
+        diffs.append(average_precision(matched_b, sample) - average_precision(matched_a, sample))
+    diffs.sort()
+    return {"diferencia": point,
+            "ic95": (diffs[int(0.025 * len(diffs))], diffs[min(int(0.975 * len(diffs)), len(diffs) - 1)]),
+            "remuestreos": len(diffs), "fraccion_mayor_a_0": sum(d > 0 for d in diffs) / len(diffs)}
