@@ -1,6 +1,6 @@
 # E5 · PatchCore contra YOLO en CISUTAC Holes (sólo valid)
 
-**Test sin abrir.** Se abre cuando se cierre el issue #7, que fija el YOLO final de Holes (checkpoint, YOLO11n o YOLO26n) y su umbral.
+**Test sin abrir.** El E5 de Holes se reporta sólo en validación: el modelo final de Holes quedó como la A3 con YOLO26n (media de tres semillas, E1).
 - **PatchCore:** su parte de la configuración quedó elegida en valid y congelada en [`configuracion_congelada.json`](configuracion_congelada.json).
 - **YOLO:** su parte está marcada como pendiente (`yolo_pendiente`). Mientras esa marca exista, el notebook se niega a evaluar test.
 

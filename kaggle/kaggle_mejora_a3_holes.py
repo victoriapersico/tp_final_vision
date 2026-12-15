@@ -2,7 +2,7 @@
 
 Sirve para lanzarlo desde un notebook nuevo de Kaggle con una sola celda:
 
-    import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/sofi/kaggle/kaggle_mejora_a3_holes.py').read().decode())
+    import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/entrega/kaggle/kaggle_mejora_a3_holes.py').read().decode())
 
 Ver kaggle/README.md.
 
@@ -21,7 +21,7 @@ Al terminar, en *Output*: `results_mejora_a3_holes.zip` (descomprimir en la raí
 # ===== Parámetros: ya fijados para la corrida real de Holes =====
 DATASET = "holes"
 MODO_PRUEBA = False      # corrida real
-RAMA = "sofi"            # rama del repo a usar
+RAMA = "entrega"            # rama del repo a usar
 
 
 NOTEBOOK = "02d_mejora_a3_cisutac.ipynb"

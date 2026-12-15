@@ -213,7 +213,7 @@ No aparece la percha, y el único cuello es el de piel.
 - **YOLO no se volvió a correr.** Se usan sus predicciones y umbrales de valid del bloque A, y su variante A3 se eligió en ese mismo valid en el notebook 02. Con PatchCore, valid sólo eligió escala, τ y umbral.
 - **Los dos puntajes por tile se agregan distinto:** máximo de un mapa contra máximo de cajas con centro en el tile. Los dos miden "la evidencia más fuerte dentro del tile", pero no son idénticos.
 - **Hardware distinto.** PatchCore ×0,5 tardó 1,6 s por foto en la CPU de una Mac M2, más 16 min por banco. YOLO A3 tardó 0,48 s por foto en la GPU de Kaggle. No son comparables directamente.
-- **Sólo Spots.** Holes queda para cuando se cierre el test del issue #7.
+- **Sólo Spots en test.** Holes se reporta sólo en validación (ver [`../holes/`](../holes/README.md)).
 
 ## Qué probaríamos después (no se corrió)
 

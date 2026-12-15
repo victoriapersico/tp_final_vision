@@ -2,7 +2,7 @@
 
 Sirve para lanzarlo desde un notebook nuevo de Kaggle con una sola celda:
 
-    import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/sofi/kaggle/kaggle_semillas_spots.py').read().decode())
+    import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/entrega/kaggle/kaggle_semillas_spots.py').read().decode())
 
 Ver kaggle/README.md.
 
@@ -26,7 +26,7 @@ Si una corrida se corta, agregar su Output con **Add Input** y volver a correr: 
 # ===== Parámetros: ya fijados para la corrida real de Spots =====
 DATASET = "spots"
 MODO_PRUEBA = False      # corrida real
-RAMA = "sofi"            # rama del repo a usar
+RAMA = "entrega"            # rama del repo a usar
 
 
 NOTEBOOK = "02c_semillas_cisutac.ipynb"

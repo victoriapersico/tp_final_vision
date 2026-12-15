@@ -13,7 +13,7 @@ Tarda unos segundos en CPU y necesita las fotos de CISUTAC en `data/` (ver `docs
 - **Alerta:** alguna predicción de la imagen tiene confianza ≥ τ. τ es el umbral que cada corrida ya eligió en valid en el E1; no se eligió uno nuevo.
 - **Defecto encontrado:** alguna predicción ≥ τ tiene IoU ≥ 0,1 con una caja anotada. IoU ≥ 0,5 queda como referencia.
 - **Marcas sin defecto:** predicciones ≥ τ con IoU < 0,1 con todas las cajas. Es lo más parecido a una falsa alarma que se puede medir, porque CISUTAC no tiene prendas sanas.
-- **Modelos:** YOLO11n del notebook 02. A3 es la variante por tiles elegida en valid; A0 es la foto completa a 640. Holes sólo tiene valid: no hay predicciones de test guardadas (issue #7).
+- **Modelos:** YOLO11n del notebook 02. A3 es la variante por tiles elegida en valid; A0 es la foto completa a 640. Holes sólo tiene valid: no hay predicciones de test guardadas.
 
 ## Resultados
 
@@ -54,10 +54,9 @@ La A0 casi no encuentra defectos chicos: 0 de 19 imágenes cuyo defecto más gra
 
 No se puede comparar dentro de CISUTAC. Todas las fotos tienen el fondo difuminado artificialmente (`nobg` en el nombre del archivo) y la prenda colgada en una percha, así que no hay variación que comparar. Separar fotos a mano crearía etiquetas nuevas, que quedan fuera del alcance del TP. `ejemplos_valid.jpg` muestra aciertos y fallos de la A3 en valid sólo como ilustración: los fallos incluyen agujeros muy chicos sobre estampados y defectos que se confunden con costuras o pliegues.
 
-## Pendiente
+## No se hizo
 
 - **FabriD:** misma regla con YOLO11n-seg y PatchCore, más las imágenes sanas con alerta. Hace falta exportar desde Kaggle los puntajes y máscaras por imagen del 04b.
-- **Holes test:** cuando se cierre el issue #7 y se guarden las predicciones de test del modelo final.
 - **YOLO26n:** estos números son de YOLO11n. Las corridas con YOLO26n (02c) no guardaron predicciones en el repo.
 
 ## Archivos

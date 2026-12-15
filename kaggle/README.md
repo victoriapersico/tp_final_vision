@@ -2,25 +2,25 @@
 
 Cada lanzador clona este repo (rama indicada en `RAMA`), baja los datos de su fuente oficial y ejecuta un notebook de `notebooks/` con papermill. No tienen lógica propia: para cambiar un experimento se edita el notebook, no el lanzador.
 
-## Corridas pendientes (rama `sofi`, YOLO26n)
+## Corridas con YOLO26n
 
-Corren en este orden de prioridad. Kaggle permite **2 sesiones con GPU a la vez**, así que conviene lanzar 1 y 2 juntas y la 3 cuando termine alguna.
+Las 1 a 4 ya se corrieron y sus resultados están en `reports/cisutac/` y `notebooks/ejecutados/`; la 5 (verificador en Spots) no se corrió. Kaggle permite **2 sesiones con GPU a la vez**.
 
 | # | Lanzador | Ejecuta | Qué produce | GPU estimada |
 |---|---|---|---|---|
-| 1 | `kaggle_semillas_holes.ipynb` | `notebooks/02c_semillas_cisutac.ipynb` con Holes | A0, A1 (1280) y A3 con semillas 0, 1 y 2, en valid y **test** (incluye el test de Holes que faltaba) | ~1–1,5 h |
+| 1 | `kaggle_semillas_holes.ipynb` | `notebooks/02c_semillas_cisutac.ipynb` con Holes | A0, A1 (1280) y A3 con semillas 0, 1 y 2, en valid y **test** | ~1–1,5 h |
 | 2 | `kaggle_semillas_spots.ipynb` | lo mismo con Spots | ídem | ~1–1,5 h |
 | 3 | `kaggle_mejora_a3_holes.ipynb` | `notebooks/02d_mejora_a3_cisutac.ipynb` con Holes | A3 con negativos sorteados vs. negativos difíciles (100 % y 50 %), sólo valid | < 1 h |
 | 4 | `kaggle_verificador_holes.ipynb` | `notebooks/02e_verificador_cisutac.ipynb` con Holes | Verificador de segunda etapa sobre la A3 (E6): dos A3 por pliegue, verificador y ablaciones, sólo valid | ~1–1,5 h |
 | 5 | `kaggle_verificador_spots.ipynb` | lo mismo con Spots | ídem | ~1–1,5 h |
 
-Todos ya tienen `MODO_PRUEBA = False` y `RAMA = "sofi"`: no hay que tocar nada.
+Todos tienen `MODO_PRUEBA = False` y `RAMA = "entrega"`, la rama final del trabajo.
 
 ## Cómo lanzarlos
 
 **Forma recomendada (la que usamos siempre):**
 
-1. Descargar el `.ipynb` del lanzador desde GitHub (rama `sofi`, carpeta `kaggle/`): botón *Download raw file*.
+1. Descargar el `.ipynb` del lanzador desde GitHub (rama `entrega`, carpeta `kaggle/`): botón *Download raw file*.
 2. En Kaggle: *Create → New Notebook → File → Import Notebook → File* y subir el archivo.
 3. Panel derecho → *Session options*: **Accelerator = GPU T4 x2** e **Internet = On**.
 4. *Save Version* → *Save & Run All (Commit)* → en *Advanced Settings* elegir *Run with GPU for this session* → *Save*. Sigue corriendo aunque se cierre la compu.
@@ -29,7 +29,7 @@ Todos ya tienen `MODO_PRUEBA = False` y `RAMA = "sofi"`: no hay que tocar nada.
 **Alternativa sin descargar archivos:** crear un notebook nuevo (*New Notebook*), borrar la celda de ejemplo y pegar una sola línea con el `.py` equivalente, por ejemplo para Holes:
 
 ```python
-import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/sofi/kaggle/kaggle_semillas_holes.py').read().decode())
+import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/entrega/kaggle/kaggle_semillas_holes.py').read().decode())
 ```
 
 (cambiar `kaggle_semillas_holes.py` por `kaggle_semillas_spots.py`, `kaggle_mejora_a3_holes.py` o `kaggle_verificador_<dataset>.py`). Después seguir desde el paso 3.
@@ -78,4 +78,3 @@ de esta prueba. Si los resultados de valid mejoran, repetir con más semillas an
 | `kaggle_bloque_a.ipynb` | notebook 02 (CISUTAC), con `DATASET` y `MODO_PRUEBA` a elegir |
 | `kaggle_bloque_a_spots.ipynb` | notebook 02 para Spots con evaluación en test |
 | `kaggle_bloque_b.ipynb` | notebook 03 (RAW-FABRID, CPU) |
-| `kaggle_semillas.ipynb` | notebook 02c con parámetros a elegir (por defecto `MODO_PRUEBA = True`) |

@@ -2,7 +2,7 @@
 
 Sirve para lanzarlo desde un notebook nuevo de Kaggle con una sola celda:
 
-    import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/sofi/kaggle/kaggle_verificador_holes.py').read().decode())
+    import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/victoriapersico/tp_final_vision/entrega/kaggle/kaggle_verificador_holes.py').read().decode())
 
 Ver kaggle/README.md.
 
@@ -22,7 +22,7 @@ Al terminar, en *Output*: `results_verificador_holes.zip` (descomprimir en la ra
 # ===== Parámetros: ya fijados para la corrida real de Holes =====
 DATASET = "holes"
 MODO_PRUEBA = False      # corrida real
-RAMA = "sofi"            # rama del repo a usar
+RAMA = "entrega"            # rama del repo a usar
 
 
 NOTEBOOK = "02e_verificador_cisutac.ipynb"

@@ -150,7 +150,7 @@ Entrenar más no mejoró la métrica que nos importa, y el criterio de selecció
 3. Quedarse con el checkpoint de mayor mAP@0.5 por foto y compararlo con la A3 (0,131) y la 02b (0,107). Además, correr este mismo análisis sobre sus predicciones para ver si bajó el Δ de alucinaciones.
 4. Test se abre una sola vez, después de congelar la variante, como pide `reports/protocolo_experimental.md`.
 
-**Si se elige el checkpoint mirando valid, el número de valid queda optimista** (es el mejor de unos 20 checkpoints medidos sobre sólo 43 fotos). **El resultado que vale es el del test del issue #7.**
+**Si se elige el checkpoint mirando valid, el número de valid queda optimista** (es el mejor de unos 20 checkpoints medidos sobre sólo 43 fotos). **El resultado que vale es el de test.** Al final no se eligió checkpoint: el modelo final de Holes es la A3 con YOLO26n, media de tres semillas (E1).
 
 Si esta selección no mejora la A3, el siguiente candidato es entrenar con tiles sanos *difíciles* (los que generan alucinaciones en train) en lugar de sorteados, porque la neg 3 muestra que sumar tiles sanos al azar no alcanza.
 

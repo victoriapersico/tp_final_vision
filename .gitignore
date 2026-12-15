@@ -50,3 +50,6 @@ Thumbs.db
 # Resultados futuros (conservar la carpeta)
 results/*
 !results/.gitkeep
+
+# R
+.Rhistory

@@ -23,7 +23,7 @@ Todas las cifras están en [`reports/tabla_comparativa.md`](reports/tabla_compar
 
 ## Mapa de experimentos
 
-Cada notebook tiene su versión ejecutada, con salidas y conclusiones, en `notebooks/ejecutados/`. Los resultados que se versionan están en `reports/`, cada carpeta con un README que explica cómo regenerarlos. El estado detallado y lo pendiente están en [`docs/mapa_entrega.md`](docs/mapa_entrega.md).
+Cada notebook tiene su versión ejecutada, con salidas y conclusiones, en `notebooks/ejecutados/`. Los resultados que se versionan están en `reports/`, cada carpeta con un README que explica cómo regenerarlos.
 
 | Exp. | Pregunta | Datos | Notebook o script | Resultados |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ El E4 (transferencia FabriD → CISUTAC sin ajuste) figura en el protocolo pero 
 
 ```text
 tp_final_vision/
-├── docs/        # datasets, guía conceptual para el oral, mapa de la entrega y consigna
+├── docs/        # datasets, guía conceptual para el oral y consigna
 ├── kaggle/      # lanzadores para correr los notebooks en Kaggle (GPU)
 ├── notebooks/   # un notebook por experimento; ejecutados/ guarda las versiones corridas
 ├── notes/       # pautas del equipo (AGENTS.md) y plan del EDA
